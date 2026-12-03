@@ -1879,43 +1879,72 @@
    "barva": "#1a1a1a"
   },
   {
+   "id": "konec-ohen-l",
+   "typ": "ohnostroj",
+   "x": 7070.0,
+   "y": 2340,
+   "sirka": 340,
+   "vyska": 640,
+   "pocet": 3,
+   "polomer": 140
+  },
+  {
+   "id": "konec-ohen-p",
+   "typ": "ohnostroj",
+   "x": 8210.0,
+   "y": 2340,
+   "sirka": 340,
+   "vyska": 640,
+   "pocet": 3,
+   "polomer": 140
+  },
+  {
    "id": "konec-diky",
    "typ": "text",
    "text": "Děkuji za pozornost",
    "x": 7640.0,
-   "y": 2280,
+   "y": 2130,
    "pismo": "nadpis",
    "vel": 96,
    "barva": "#1a1a1a"
   },
   {
-   "id": "konec-zdroj",
-   "typ": "text",
-   "text": "Zdroj: Lucie Saicová Římalová, Pragmatika (Karolinum, 2014)",
+   "id": "konec-kamil",
+   "typ": "obrazek",
+   "soubor": "obrazky/kamil.webp",
    "x": 7640.0,
-   "y": 2380,
+   "y": 2365,
+   "sirka": 473,
+   "vyska": 330
+  },
+  {
+   "id": "konec-yt1",
+   "typ": "text",
+   "text": "další videa:",
+   "x": 7640.0,
+   "y": 2610,
    "pismo": "text",
-   "vel": 34,
+   "vel": 44,
    "barva": "#1a1a1a"
   },
   {
    "id": "konec-yt",
    "typ": "text",
-   "text": "další videa: youtube.com/kopeckyk",
+   "text": "youtube.com/kopeckyk",
    "x": 7640.0,
-   "y": 2460,
-   "pismo": "text",
-   "vel": 46,
+   "y": 2680,
+   "pismo": "nadpis",
+   "vel": 56,
    "barva": "#f15a29"
   },
   {
-   "id": "konec-kk",
+   "id": "konec-zdroj",
    "typ": "text",
-   "text": "KK",
+   "text": "Zdroje: Lucie Saicová Římalová: Pragmatika · Milada Hirschová: Pragmatika v češtině",
    "x": 7640.0,
-   "y": 2620,
-   "pismo": "podpis",
-   "vel": 90,
+   "y": 2795,
+   "pismo": "text",
+   "vel": 30,
    "barva": "#1a1a1a"
   }
  ],
@@ -2423,12 +2452,15 @@
     "w": 1500
    },
    "prvky": [
+    "konec-ohen-l",
+    "konec-ohen-p",
     "konec-diky",
-    "konec-zdroj",
+    "konec-kamil",
+    "konec-yt1",
     "konec-yt",
-    "konec-kk"
+    "konec-zdroj"
    ],
-   "pauza": 3
+   "pauza": 6
   }
  ]
 }

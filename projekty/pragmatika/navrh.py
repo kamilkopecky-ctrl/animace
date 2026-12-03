@@ -438,13 +438,20 @@ zabery.append({"id": "prehled", "kamera": kam_box((mx0, my0, mx1, my1), okraj=1.
 
 # --- poděkování ---
 KX = mx1 + 1600
-konec = [add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=KX, y=CY - 120, pismo="nadpis", vel=96, barva=INK),
-         add(id="konec-zdroj", typ="text", text="Zdroj: Lucie Saicová Římalová, Pragmatika (Karolinum, 2014)", x=KX,
-             y=CY - 20, pismo="text", vel=34, barva=INK),
-         add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=KX, y=CY + 60, pismo="text", vel=46,
-             barva=ORANZ),
-         add(id="konec-kk", typ="text", text="KK", x=KX, y=CY + 220, pismo="podpis", vel=90, barva=INK)]
-zabery.append({"id": "konec", "kamera": kam(KX, CY + 40, 1500), "prvky": konec, "pauza": 3})
+kw, kh = velikost_obrazku("obrazky/kamil.webp", 600, 330)
+konec = [add(id="konec-ohen-l", typ="ohnostroj", x=KX - 570, y=CY - 60, sirka=340, vyska=640, pocet=3, polomer=140),
+         add(id="konec-ohen-p", typ="ohnostroj", x=KX + 570, y=CY - 60, sirka=340, vyska=640, pocet=3, polomer=140),
+         add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=KX, y=CY - 270, pismo="nadpis", vel=96, barva=INK),
+         add(id="konec-kamil", typ="obrazek", soubor="obrazky/kamil.webp", x=KX, y=round(CY - 200 + kh / 2), sirka=kw,
+             vyska=kh),
+         add(id="konec-yt1", typ="text", text="další videa:", x=KX, y=round(CY - 200 + kh + 80), pismo="text", vel=44,
+             barva=INK),
+         add(id="konec-yt", typ="text", text="youtube.com/kopeckyk", x=KX, y=round(CY - 200 + kh + 150), pismo="nadpis",
+             vel=56, barva=ORANZ),
+         add(id="konec-zdroj", typ="text",
+             text="Zdroje: Lucie Saicová Římalová: Pragmatika · Milada Hirschová: Pragmatika v češtině", x=KX,
+             y=CY + 395, pismo="text", vel=30, barva=INK)]
+zabery.append({"id": "konec", "kamera": kam(KX, CY + 40, 1500), "prvky": konec, "pauza": 6})
 
 # --- zápis ---
 hd = DIR / "hlas"

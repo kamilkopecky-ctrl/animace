@@ -47,7 +47,7 @@ Hodnotu tajemství po uložení už nikdo neuvidí, ani Claude; workflow ho jen 
 
 ### Formát `scena.json`
 - `prvky`: `text` (text, x, y, pismo: nadpis/text/psane/podpis, vel, barva; volitelně `zvyrazni` = seznam slov-příkladů a `barva_zvyrazneni` – ta slova se vypíšou jinou barvou), `pruh` (text, x, y, sirka, vyska, vel, barva),
-  `kresba` (x, y, mer, cary: [{d, barva}]), `sipka` (d, tloustka, barva, hrot, posun x/y), `podtrzeni` (k = id textu, cast = podtržená slova, barva), `ramecek` (text, x, y, sirka, vyska, vel, barva textu, tloustka, cara: plna/carkovana), `obrazek` (soubor = cesta v projektu, např. `obrazky/uvod.webp`, x, y = střed, sirka, vyska; ruka vede tahy po obrysech z `obrazky/<jmeno>.tahy.json` a obrázek se pod ní odkrývá; tahy počítá jednou `tools/obrysy.py`, automaticky v `nahled.sh`).
+  `kresba` (x, y, mer, cary: [{d, barva}]), `sipka` (d, tloustka, barva, hrot, posun x/y), `podtrzeni` (k = id textu, cast = podtržená slova, barva), `ramecek` (text, x, y, sirka, vyska, vel, barva textu, tloustka, cara: plna/carkovana), `ohnostroj` (x, y, sirka, vyska = oblast, kde vybuchuje; pocet výbuchů, polomer, barvy; kreslí se sám bez ruky a hraje dál až do konce), `obrazek` (soubor = cesta v projektu, např. `obrazky/uvod.webp`, x, y = střed, sirka, vyska; ruka vede tahy po obrysech z `obrazky/<jmeno>.tahy.json` a obrázek se pod ní odkrývá; tahy počítá jednou `tools/obrysy.py`, automaticky v `nahled.sh`).
 - hlavička: `ruka` (fix/tuzka/pero), `velikost_ruky` (podíl šířky obrazu), `chveni_ruky` (0 = klidná, 1 = jemné chvění), `odkaz`, `prejezd` (s).
 - `zabery`: `kamera` {x, y, w} (16:9), `prvky` = co se v záběru nakreslí (v tomto pořadí), `hlas` = soubor
   z `hlas/` (kreslení se roztáhne na délku nahrávky), `pauza` v sekundách.
