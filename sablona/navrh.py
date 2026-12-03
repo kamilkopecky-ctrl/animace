@@ -36,6 +36,8 @@ TEMA = {
     ],
     "hlas_zaver": "Shrnutí na závěr (při oddálení na celou mapu).",
     "e_bezpeci": None,  # pro E-Bezpečí hlavní odkaz tématu, např. "E-BEZPECI.CZ/PRORODICE"
+    # zdroje na závěrečný slajd: jen „Autor: Název“, bez nakladatelství a roku (ty patří do popisku videa)
+    "zdroje": ["Autor Příjmení: Název knihy"],
 }
 # =======================================================================================
 
@@ -120,23 +122,37 @@ for i, c in enumerate(K):
 # --- přehled celé mapy + závěr ---
 zabery.append({"id": "prehled", "hlas": hlas(n + 1, "zaver", TEMA["hlas_zaver"]), "kamera": PREHLED, "prvky": []})
 ZX = CX + RX + 1500
-konec = [add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=ZX, y=CY - 120, pismo="nadpis", vel=96, barva=INK)]
+# --- závěrečný slajd (stejný ve všech animacích, mění se jen zdroje) ---
+import shutil
+(DIR / "obrazky").mkdir(exist_ok=True)
+if not (DIR / "obrazky" / "kamil.webp").exists():
+    shutil.copy(DIR.parent.parent / "assets" / "kamil.webp", DIR / "obrazky" / "kamil.webp")
+KW, KH = 520, 363  # assets/kamil.webp (1000 × 698)
+konec = [add(id="konec-ohen-l", typ="ohnostroj", x=ZX - 570, y=CY - 60, sirka=340, vyska=640, pocet=3, polomer=140),
+         add(id="konec-ohen-p", typ="ohnostroj", x=ZX + 570, y=CY - 60, sirka=340, vyska=640, pocet=3, polomer=140),
+         add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=ZX, y=CY - 270, pismo="nadpis", vel=96, barva=INK),
+         add(id="konec-kamil", typ="obrazek", soubor="obrazky/kamil.webp", x=ZX, y=round(CY - 200 + KH / 2), sirka=KW,
+             vyska=KH)]
+Y = CY - 200 + KH
 if TEMA["e_bezpeci"]:
     konec += [
-        add(id="konec-odkaz", typ="text", text=TEMA["e_bezpeci"], x=ZX, y=CY - 10, pismo="nadpis", vel=60, barva=BARVY[0]),
-        add(id="konec-prac1", typ="text", text="E-Bezpečí, pracoviště Institutu výzkumu a vzdělávání v oblasti",
-            x=ZX, y=CY + 70, pismo="text", vel=30, barva=INK),
-        add(id="konec-prac2", typ="text", text="digitálních technologií a kyberbezpečnosti,",
-            x=ZX, y=CY + 110, pismo="text", vel=30, barva=INK),
-        add(id="konec-prac3", typ="text", text="Pedagogická fakulta Univerzity Palackého v Olomouci",
-            x=ZX, y=CY + 150, pismo="text", vel=30, barva=INK),
-        add(id="konec-inst", typ="text", text="INSTITUT.UPOL.CZ", x=ZX, y=CY + 215, pismo="nadpis", vel=40, barva=INK),
+        add(id="konec-odkaz", typ="text", text=TEMA["e_bezpeci"], x=ZX, y=Y + 75, pismo="nadpis", vel=56, barva=BARVY[0]),
+        add(id="konec-prac1", typ="text", text="E-Bezpečí, pracoviště Institutu výzkumu a vzdělávání v oblasti digitálních",
+            x=ZX, y=Y + 130, pismo="text", vel=28, barva=INK),
+        add(id="konec-prac2", typ="text", text="technologií a kyberbezpečnosti, Pedagogická fakulta Univerzity Palackého v Olomouci",
+            x=ZX, y=Y + 168, pismo="text", vel=28, barva=INK),
+        add(id="konec-inst", typ="text", text="INSTITUT.UPOL.CZ", x=ZX, y=Y + 220, pismo="nadpis", vel=36, barva=INK),
     ]
 else:
-    konec.append(add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=ZX, y=CY, pismo="text",
-                     vel=46, barva=BARVY[0]))
-konec.append(add(id="konec-kk", typ="text", text="KK", x=ZX, y=CY + 320, pismo="podpis", vel=90, barva=INK))
-zabery.append({"id": "konec", "kamera": kam(ZX, CY + 80, 1500), "prvky": konec, "pauza": 3})
+    konec += [
+        add(id="konec-yt1", typ="text", text="Další vzdělávací videa najdete na:", x=ZX, y=Y + 80, pismo="text", vel=44,
+            barva=INK),
+        add(id="konec-yt", typ="text", text="youtube.com/kopeckyk", x=ZX, y=Y + 150, pismo="nadpis", vel=56, barva=BARVY[0]),
+    ]
+if TEMA.get("zdroje"):
+    konec.append(add(id="konec-zdroj", typ="text", text=("Zdroj: " if len(TEMA["zdroje"]) == 1 else "Zdroje: ")
+                     + " · ".join(TEMA["zdroje"]), x=ZX, y=CY + 395, pismo="text", vel=30, barva=INK))
+zabery.append({"id": "konec", "kamera": kam(ZX, CY + 40, 1500), "prvky": konec, "pauza": 6})
 
 scena = {
     "nazev": TEMA["nazev"],

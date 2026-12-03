@@ -21,3 +21,21 @@
 | `hlas/` | texty k namluvení + nahrávky (20 úseků) |
 | `obrazky/` | komiksové obrázky z Drive (`pragmatika-*.png`) a Kamilova fotka, oříznuté do WebP, + tahy ruky `.tahy.json` |
 | `video/` | hotové MP4 (zatím žádné) |
+
+## Změny 3. 12. večer (Kamil je omylem zadával v obecném chatu – přeneseno sem)
+- Mapa (slajd 14): špendlík Olomouce přesunut z Čech na Moravu (`obrazky/mapa-olomouc.webp`, na Drive zůstal původní).
+- Manipulace: na plátně i v hlase „Přesvědčování hraje otevřeně: druhý se rozhodne sám. Manipulace mu volbu bere.“
+  (dřív nepřesné „přesvědčování dává důvody“ – důvody dává argumentace); obrana před manipulací má vlastní záběr
+  `manipulace-1b` (slajd 18) + nový úsek hlasu `05a2-manipulace`.
+- Deixe (slajd 24): začíná zprávami ve skupině, „Jízdenky na ten vlak už mám“ (místo autobusu); já/tady/zítra barevně.
+- Deixe (slajd 25): „Středem deixe bývá mluvčí, v našem příkladu Tereza“, „tady“ = místo, kde je Tereza,
+  „zítra“ = den po tom, co zprávu napsala; oslovení „paní učitelko“.
+- Výslovnost deixe → [dejkse] přes `assets/vyslovnost.json`; úseky 05a, 05a2, 07a, 07b přemluveny (v4).
+- Slajd 26: velký zoom na „Je tu zima.“; slajd 27: nadpis „ZAPAMATUJME SI“, uprostřed Tereza s rozpaženýma rukama
+  (`obrazky/tereza-prezentuje.webp`, Drive: pragmatika-tereza-prezentuje.png).
+- Poslední slajd: Děkuji za pozornost, obrázek Kamila, „Další vzdělávací videa najdete na:“ + youtube.com/kopeckyk,
+  zdroje dole (Saicová Římalová: Pragmatika · Hirschová: Pragmatika v češtině), ohňostroj.
+- Jednopísmenné předložky se nezalamují na konec řádku (`zalom()` v navrh.py).
+- **Otevřené:** Kamil chce otestovat hotové MP4 (`./tools/video.sh pragmatika`) a **popis videa na YouTube**
+  (sem patří i nakladatelství a rok zdrojů: Saicová Římalová, Pragmatika, Karolinum 2014; Hirschová, Pragmatika
+  v češtině – nakladatelství a rok ověřit).

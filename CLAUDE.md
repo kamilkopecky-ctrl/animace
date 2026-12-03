@@ -52,6 +52,14 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
   (a odstranit `<id>` z `hlas_upravy` ve scéně, pokud tam je), commit + push, workflow s
   `-f 'inputs[projekt]=<nazev>' -f 'inputs[useky]=<id>' -f 'inputs[force]=true'` (víc úseků oddělit čárkou),
   počkat, `git pull`, přestavět a zveřejnit náhled. Platí i tady: jen na Kamilovo vyžádání.
+- **Závěrečný slajd je ve všech animacích stejný** (Kamil, 3. 12.): „Děkuji za pozornost“, obrázek Kamila
+  (`assets/kamil.webp`), „Další vzdělávací videa najdete na:“ + **youtube.com/kopeckyk** na samostatném řádku
+  (u E-Bezpečí místo toho odkaz tématu + pracoviště), úplně dole zdroje jen ve tvaru „Autor: Název“ (nakladatelství
+  a rok až do popisku videa), po stranách ohňostroj. Mění se jen zdroje (`TEMA["zdroje"]` v šabloně).
+- **Výroba MP4:** `./tools/video.sh <nazev> [vystup.mp4]` – přehrávač v režimu `?render` s virtuálním časem
+  (Playwright + Chromium) vykreslí snímky, `tools/video_zvuk.py` přimíchá hlas a hudbu (ztišení pod hlasem,
+  doznění na konci). Trvá zhruba dvojnásobek délky videa. Písma jsou v `assets/fonty/` (náhled je nepotřebuje stahovat).
+- **Česká typografie:** jednopísmenné předložky a spojky (v, z, k, s, o, u, a, i) nenechávat na konci řádku.
 - **Každá animace = samostatný adresář `projekty/<nazev>/`** (krátký název bez diakritiky, např. `silne-heslo`):
   - `README.md` – téma, zdroj obsahu, stav (rozpracováno / hotovo), odkaz na náhled
   - `navrh.py` – první návrh plátna, `scena.json` – aktuální scéna (po Kamilových úpravách)

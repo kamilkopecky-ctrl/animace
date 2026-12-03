@@ -6,6 +6,20 @@
 <title>Animace: plátno a přehrávač</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atma:wght@600&family=Baloo+Da+2:wght@500;800&family=Caveat:wght@500&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>/* písma i bez internetu (náhled, výroba videa) */
+@font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:500;font-display:block;src:url(fonty/baloo-da-2-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:500;font-display:block;src:url(fonty/baloo-da-2-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:800;font-display:block;src:url(fonty/baloo-da-2-latin-800-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:800;font-display:block;src:url(fonty/baloo-da-2-latin-ext-800-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:block;src:url(fonty/caveat-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:block;src:url(fonty/caveat-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:block;src:url(fonty/rubik-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:block;src:url(fonty/rubik-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:block;src:url(fonty/rubik-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:block;src:url(fonty/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Atma';font-style:normal;font-weight:600;font-display:block;src:url(fonty/atma-latin-600-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Atma';font-style:normal;font-weight:600;font-display:block;src:url(fonty/atma-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
 <style>
 /*
 VOICE: klidný pracovní nástroj, ať vynikne bílé plátno videa
@@ -67,6 +81,8 @@ aside h2{font-size:14px;font-weight:500;margin:4px 0 8px;color:var(--mut)}
 .hint{font-size:12px;color:var(--mut);margin:8px 0 0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
 textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+body.render{background:#fff;overflow:hidden}body.render header,body.render nav,body.render aside,body.render #info,body.render #toast{display:none!important}
+body.render main{display:block;padding:0}body.render #stage{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -125,6 +141,7 @@ let S=null,RUKY=null,HLAS={},TAHY={},mode='edit',sel=null,selCam=null,view={x:0,
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||W).appendChild(e);return e}
 function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)}
+if(new URLSearchParams(location.search).has('render'))document.body.classList.add('render');
 function setView(v){view=v;sv.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.w*9/16}`);const h=stage.clientHeight;$('odkaz').style.fontSize=(h*0.0157)+'px'}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift()}
 function sync(){$('json').value=JSON.stringify(S,null,1);const t=$('texty');if(t&&!t.hidden)t.innerHTML=textyHtml()}
@@ -396,6 +413,7 @@ function hudbaStart(t){const h=hudbaCfg();clearInterval(MUSt);if(!h.soubor||!(h.
 function hudbaKonec(ms){if(!MUS||!MUSon)return;clearInterval(MUSt);MUSon=false;const v0=MUS.volume,t0=performance.now(),m=MUS;
  (function f(){const k=Math.min(1,(performance.now()-t0)/ms);m.volume=v0*(1-k);k<1?requestAnimationFrame(f):m.pause()})()}
 let only=null;
+window.__bezi=()=>running;window.__play=f=>play(f);window.__hudba=()=>hudbaCfg();
 window.__hud=()=>({v:MUS?+MUS.volume.toFixed(3):null,t:MUS?+MUS.currentTime.toFixed(1):null,hraje:MUS?!MUS.paused:false,mluvi:!!(audio&&!audio.paused&&!audio.ended)});
 async function playOne(i){only=i;await play(i)}
 /* klik na záběr během přehrávání: hraje se dál od něj (kamera skočí hned); při pauze se zastaví a ukáže záběr */
@@ -490,7 +508,7 @@ window.__S=()=>S;
  try{const r=await fetch(`hlas/${id}.timing.json`);if(!r.ok)throw 0;const t=await r.json();const a=new Audio(`hlas/${id}.mp3`);a.preload='auto';
   HLAS[id]={a,dur:t.character_end_times_seconds.at(-1),txt:tx0}}catch{try{const r=await fetch(`hlas/${id}.txt`);if(!r.ok)throw 0;const tx=(await r.text()).trim();
   HLAS[id]={a:null,dur:Math.max(2,tx.split(/\s+/).length*0.42+0.4),odhad:true,txt:tx}}catch{}}}));
- build();fit();overlay();zabList();sync()}
+ build();fit();overlay();zabList();sync();window.__nacteno=true}
  catch(e){$('nazev').textContent='Nepodařilo se načíst scénu';$('stav').textContent=String(e)}})();
 }
 </script>
