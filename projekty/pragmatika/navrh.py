@@ -253,8 +253,8 @@ KAPITOLY = [
 HLAS_UVOD_A = ("Představte si třídu, která plánuje společný školní výlet. Tereza, Ondra, Marek a Ema sedí v lavicích a "
                "otevřeným oknem dovnitř fouká. Tereza řekne: Je tu zima. Je to jen poznámka o teplotě? Nebo tím Tereza "
                "vlastně prosí, ať někdo okno zavře?")
-HLAS_UVOD_B = ("Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá "
-               "jazyk v užívání: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, "
+HLAS_UVOD_B = ("Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá, "
+               "jak jazyk používáme: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, "
                "co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci "
                "a s konkrétním záměrem.")
 HLAS_ZAVER_A = ("Vraťme se do třídy, kde Tereza řekla: Je tu zima. Teď už víme, že taková věta může popisovat počasí, "
@@ -279,7 +279,7 @@ ow, oh = velikost_obrazku("obrazky/trida-okno.webp", 680, 680)
 uvod_a = [add(id="uvod-obr", typ="obrazek", soubor="obrazky/trida-okno.webp", x=CX, y=CY - 440, sirka=ow, vyska=oh),
           add(id="nadpis", typ="ramecek", text="PRAGMATIKA ČEŠTINY", x=CX, y=CY + 10, sirka=1260, vyska=170, vel=100,
               barva=INK, tloustka=5),
-          add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=CX, y=CY + 150, pismo="text", vel=44,
+          add(id="podnadpis", typ="text", text="Jak jazyk používáme v kontextu", x=CX, y=CY + 150, pismo="text", vel=44,
               barva=INK)]
 # padající vločky v Terezině bublině (bublina v obrázku: střed cca 40 % šířky, 17 % výšky)
 def vlocka(cx, cy, r):

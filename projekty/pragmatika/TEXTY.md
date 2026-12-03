@@ -5,7 +5,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 1. uvod
 **Na obrazovce:**
 - PRAGMATIKA ČEŠTINY  _(nadpis v rámečku)_
-- Jak jazyk užíváme v kontextu  _(text)_
+- Jak jazyk používáme v kontextu  _(text)_
 
 **Hlas** (`hlas/00a-uvod.txt`):
 > Představte si třídu, která plánuje společný školní výlet. Tereza, Ondra, Marek a Ema sedí v lavicích a otevřeným oknem dovnitř fouká. Tereza řekne: Je tu zima. Je to jen poznámka o teplotě? Nebo tím Tereza vlastně prosí, ať někdo okno zavře?
@@ -20,7 +20,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - podtrženo: „v konkrétní situaci“
 
 **Hlas** (`hlas/00b-uvod.txt`):
-> Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá jazyk v užívání: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci a s konkrétním záměrem.
+> Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá, jak jazyk používáme: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci a s konkrétním záměrem.
 
 ## 3. mluvime-sipka
 **Na obrazovce:**
