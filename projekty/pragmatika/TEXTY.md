@@ -288,7 +288,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - Kde tedy?  _(text)_
 
 **Hlas** (`hlas/07b-deixe.txt`):
-> Jejich středem bývá mluvčí. Tady je místo, kde je Tereza, když zprávu píše, a zítra je den po tom, kdy ji píše. Kdo si zprávu přečte až druhý den, může přijít o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, vykání nebo oslovení paní učitelko. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra čeká u nádraží, Ema u školy. Kde tedy?
+> Jejich středem bývá mluvčí, v našem příkladu Tereza. Tady je místo, kde je Tereza, když zprávu píše, a zítra je den po tom, co ji napsala. Kdo si zprávu přečte až druhý den, může přijít o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, vykání nebo oslovení paní učitelko. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra čeká u nádraží, Ema u školy. Kde tedy?
 
 ## 26. zaver
 **Na obrazovce:**
@@ -322,4 +322,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 530, v mluveném slově: 1078.
+Celkem slov na obrazovce: 530, v mluveném slově: 1082.

@@ -276,8 +276,8 @@ KAPITOLY = [
                 "jen tehdy, když posluchač pozná, o který vlak jde. Tady to všichni vědí: o ten do Olomouce. Tereza "
                 "pak napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se "
                 "jim deiktické výrazy.",
-         hlas_b="Jejich středem bývá mluvčí. Tady je místo, kde je Tereza, když zprávu píše, a zítra je den po tom, kdy ji "
-                "píše. Kdo si zprávu přečte až druhý den, může přijít o den později. Do deixe patří i to, jak vyjadřujeme "
+         hlas_b="Jejich středem bývá mluvčí, v našem příkladu Tereza. Tady je místo, kde je Tereza, když zprávu píše, a "
+                "zítra je den po tom, co ji napsala. Kdo si zprávu přečte až druhý den, může přijít o den později. Do deixe patří i to, jak vyjadřujeme "
                 "vztahy: tykání, vykání nebo oslovení paní učitelko. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra "
                 "čeká u nádraží, Ema u školy. Kde tedy?"),
 ]
