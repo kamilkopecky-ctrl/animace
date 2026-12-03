@@ -8,6 +8,7 @@ mluvené slovo (ElevenLabs) a hudba v pozadí (Suno). Obrázky připravuje ChatG
 |---|---|
 | `styl/STYL.md` | grafický styl (převzatý z Kamilových animací) |
 | `assets/ruka-tuzka.png`, `assets/ruka-fix.png` | realistické ruce (tužka / fix), hroty v `assets/ruky.json` |
+| `projekty/<nazev>/` | jedna animace = jeden adresář (README, navrh.py, scena.json, hlas/, obrazky/, video/) |
 | `projekty/<nazev>/hlas/*.txt` | texty k namluvení, jeden soubor = jeden úsek |
 | `projekty/<nazev>/hlas/*.mp3` | hotové nahrávky (vytváří GitHub Actions) |
 | `projekty/<nazev>/hlas/*.timing.json` | časy znaků pro synchronizaci textu s hlasem |

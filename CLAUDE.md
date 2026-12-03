@@ -23,4 +23,10 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
      posouvá a upravuje v editoru; uložení = `projekty/<nazev>/scena.json`.
   3. **Animace**: pořadí kreslení, záběry kamery, časy navázané na hlas; náhled přehrávání.
   4. **Výroba MP4** až po odsouhlasení náhledu.
-- Každý projekt v `projekty/<nazev>/`.
+- **Každá animace = samostatný adresář `projekty/<nazev>/`** (krátký název bez diakritiky, např. `silne-heslo`):
+  - `README.md` – téma, zdroj obsahu, stav (rozpracováno / hotovo), odkaz na náhled
+  - `navrh.py` – první návrh plátna, `scena.json` – aktuální scéna (po Kamilových úpravách)
+  - `hlas/` – texty k namluvení + vygenerované `.mp3` a `.timing.json`
+  - `obrazky/` – obrázky použité v animaci (z databanky na Drive nebo na míru)
+  - `video/` – hotové MP4 (po schválení)
+  Nic z jedné animace nepatří do jiné; sdílené věci (ruce, nástroje, styl) jsou mimo `projekty/`.
