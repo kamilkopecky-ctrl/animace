@@ -43,8 +43,8 @@ add(id="zamek", typ="kresba", x=1600, y=650, mer=2.2, cary=[
     {"d": kruh(0, 38, 13), "barva": ORANZ},
     {"d": "M0 51 v28", "barva": ORANZ},
 ])
-add(id="nadpis", typ="text", text="SILNÉ HESLO", x=1600, y=1045, pismo="nadpis", vel=150, barva=INK)
-add(id="podnadpis", typ="text", text="jak ochránit svůj účet", x=1600, y=1115, pismo="text", vel=58, barva=ORANZ)
+add(id="nadpis", typ="ramecek", text="SILNÉ HESLO", x=1600, y=1000, sirka=900, vyska=170, vel=110, barva=INK, tloustka=5)
+add(id="podnadpis", typ="text", text="Jak ochránit svůj účet?", x=1600, y=1150, pismo="text", vel=44, barva=INK)
 
 # --- kapitoly ---
 KAP = [
@@ -54,14 +54,14 @@ KAP = [
              *[{"d": kruh(-95 + i * 38, 0, 9), "barva": ORANZ} for i in range(6)],
              {"d": "M-130 65 h260"}, {"d": "M-112 53 l-18 12 l18 12"}, {"d": "M112 53 l18 12 l-18 12"},
          ],
-         radky=[("text", "Čím delší, tím lepší."), ("text", "Aspoň 12 znaků, ideálně víc.")], podtrh=(2, "12 znaků")),
+         radky=[("def", "Čím delší heslo, tím hůř se prolamuje."), ("text", "Aspoň 12 znaků, ideálně víc.")], podtrh=(2, "12 znaků")),
     dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1920 640 Q2010 585 2065 525",
          ikona=[
              {"d": "M-110 -70 h220 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-130 l-45 38 v-38 h-45 "
                    "a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20 Z"},
              {"d": "M-85 -30 h170", "barva": MODRA}, {"d": "M-85 5 h120", "barva": MODRA},
          ],
-         radky=[("text", "Místo slova použij větu:"), ("psane", "kocour jí rohlík na střeše")]),
+         radky=[("def", "Místo jednoho slova použij celou větu:"), ("psane", "kocour jí rohlík na střeše")]),
     dict(k="kazdy-ucet", x=2500, y=1380, barva=ZELENA, nadpis="PRO KAŽDÝ ÚČET JINÉ",
          sipka="M1920 1150 Q2010 1205 2065 1265",
          ikona=[
@@ -69,7 +69,7 @@ KAP = [
              {"d": klic(0, 0, [(44, 14), (60, 24), (76, 12)]), "barva": ZELENA},
              {"d": klic(0, 60, [(50, 18), (72, 22)])},
          ],
-         radky=[("text", "Když jedno unikne,"), ("text", "ostatní jsou v bezpečí."), ("text", "Pomůže správce hesel.")], podtrh=(3, "správce hesel")),
+         radky=[("def", "Když jedno unikne, ostatní jsou v bezpečí."), ("text", "Pomůže správce hesel.")], podtrh=(2, "správce hesel")),
     dict(k="dvoufazove", x=700, y=1380, barva=RUZOVA, nadpis="DVOUFÁZOVÉ OVĚŘENÍ",
          sipka="M1280 1150 Q1190 1205 1135 1265",
          ikona=[
@@ -78,17 +78,24 @@ KAP = [
              {"d": "M-20 -80 h40"}, {"d": kruh(0, 78, 7)},
              {"d": "M-30 0 l20 22 l42 -48", "barva": RUZOVA},
          ],
-         radky=[("text", "Heslo + kód z mobilu."), ("text", "Samotné heslo útočníkovi nestačí.")], podtrh=(1, "kód z mobilu")),
+         radky=[("def", "Kromě hesla zadáš i kód z mobilu."), ("text", "Samotné heslo útočníkovi nestačí.")], podtrh=(2, "nestačí")),
 ]
 
 for c in KAP:
     k = c["k"]
-    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=12, barva=INK)
-    add(id=f"{k}-ikona", typ="kresba", x=c["x"], y=c["y"] - 215, mer=1.1, cary=c["ikona"])
-    add(id=f"{k}-pruh", typ="pruh", text=c["nadpis"], x=c["x"], y=c["y"], sirka=760, vyska=104, vel=60, barva=c["barva"])
+    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=6, barva=INK)
+    sirka = round(len(c["nadpis"]) * 34 + 110)
+    add(id=f"{k}-pruh", typ="ramecek", text=c["nadpis"], x=c["x"], y=c["y"], sirka=sirka, vyska=100, vel=54,
+        barva=c["barva"], tloustka=4)
+    y = c["y"] + 105
     for i, (pismo, t) in enumerate(c["radky"]):
-        add(id=f"{k}-r{i + 1}", typ="text", text=t, x=c["x"], y=c["y"] + 125 + i * 62,
-            pismo=pismo, vel=58 if pismo == "psane" else 44, barva=c["barva"] if pismo == "psane" else INK)
+        vel = {"def": 34, "text": 48, "psane": 60}[pismo]
+        y += vel * 1.35
+        add(id=f"{k}-r{i + 1}", typ="text", text=t, x=c["x"], y=round(y),
+            pismo="text" if pismo == "def" else pismo, vel=vel, barva=c["barva"] if pismo == "psane" else INK)
+        if pismo == "def":
+            y += 20
+    add(id=f"{k}-ikona", typ="kresba", x=c["x"], y=round(y + 150), mer=0.9, cary=c["ikona"])
     if c.get("podtrh"):
         r, slova = c["podtrh"]
         add(id=f"{k}-podtrh", typ="podtrzeni", k=f"{k}-r{r}", cast=slova, barva=c["barva"])
@@ -105,13 +112,13 @@ def kam(cx, cy, w):
 
 
 PREHLED = {"x": 300, "y": 120, "w": 2600}
-zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 790, 1300), "prvky": ["zamek", "nadpis", "podnadpis"]}]
+zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 800, 1400), "prvky": ["zamek", "nadpis", "podnadpis"]}]
 for i, c in enumerate(KAP, 1):
     k = c["k"]
     zabery.append({"id": f"{k}-sipka", "kamera": PREHLED, "prvky": [f"{k}-sipka"], "pauza": 0.3})
-    zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], c["y"] + 10, 1120),
-                   "prvky": [f"{k}-ikona", f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]
-                   + ([f"{k}-podtrh"] if c.get("podtrh") else [])})
+    zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], c["y"] + 190, 1150),
+                   "prvky": [f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]
+                   + ([f"{k}-podtrh"] if c.get("podtrh") else []) + [f"{k}-ikona"]})
 zabery.append({"id": "prehled", "hlas": "05-zaver", "kamera": {"x": 0, "y": 0, "w": 3200}, "prvky": ["podtrzeni"]})
 zabery.append({"id": "konec", "kamera": kam(4000, 930, 1150), "prvky": ["konec-diky", "konec-yt", "konec-kk"], "pauza": 3})
 

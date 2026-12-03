@@ -30,9 +30,15 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
 - Akcenty, každá kapitola jiná barva: oranžová `#f15a29` (nejčastější), modrá `#507dbf`,
   zelená `#5fbb46`, růžová `#ee3483`, červená `#d91b26`, fialová `#4f2b83`.
 
-## Blok kapitoly
-Obrázek nahoře → barevný pruh s nadpisem (bílé písmo, verzálky) → 2–4 krátké řádky popisu pod ním, vše na střed.
-Pruhy všech kapitol stejně vysoké. Po popisu pauza 2–3 s.
+## Blok kapitoly (podle Kamilových ukázek, 3. 12.)
+- **Nadpis kapitoly v bílém rámečku s tenkou černou linkou**, text VERZÁLKAMI Baloo Da 2 ExtraBold v barvě kapitoly
+  (prvek `ramecek`). Hlavní nadpis tématu: černý text v černém rámečku uprostřed.
+- Pod nadpisem **malým písmem definice** (1–2 řádky, černě), pod ní **větší příklady**; podstatná část příkladu
+  podtržená barvou kapitoly. Obrázek (barevná ilustrace) pod příklady nebo vedle.
+- Seznamy (typy, kategorie): řádky s **čárkovaným rámečkem** vlevo (`cara: "carkovana"`), věta s podtržením,
+  malý obrázek, vpravo vysvětlení černě a otázka VERZÁLKAMI oranžově. Skupinu lze sevřít šedou složenou závorkou.
+- Šipky tenké (cca 6 px), černé, s otevřeným hrotem, zakřivené od středového rámečku ke kapitolám.
+- Varianta z E-Bezpečí (9. 10.): obrázek nahoře → barevný pruh s bílým nadpisem (`pruh`) → popis; použít, jen když to Kamil řekne.
 
 ## Šipky
 Velké, tlusté, černé, ručně kreslené (zakřivené / rovné / čárkované). Délka zhruba čtvrtina až třetina

@@ -120,6 +120,14 @@ function build(){W.innerHTML='';parts={};
    if(T&&tp){const i=tp.text.indexOf(p.cast);if(i>=0){const n=p.cast.length,x1=T.getStartPositionOfChar(i).x,x2=T.getEndPositionOfChar(i+n-1).x,v=tp.vel,y=tp.y+v*0.24;
     const seg=Math.max(2,Math.round((x2-x1)/(v*1.6))),a=v*0.035;let d=`M${x1} ${y}`;for(let j=1;j<=seg;j++){const x=x1+(x2-x1)*j/seg;d+=` Q${x-(x2-x1)/seg/2} ${y+(j%2?a:-a)} ${x} ${y+(j===seg?-a*0.6:0)}`}
     const e=E('path',{d,fill:'none',stroke:p.barva||'#f15a29','stroke-width':v*0.11,'stroke-linecap':'round'},g);P.push({k:'path',e})}}}
+  else if(p.typ==='ramecek'){const x0=p.x-p.sirka/2,y0=p.y-p.vyska/2,x1=x0+p.sirka,y1=y0+p.vyska,tl=p.tloustka||4;let d;
+   if(p.cara==='carkovana'){const L=tl*4,G=tl*3;d='';const side=(ax,ay,bx,by)=>{const len=Math.hypot(bx-ax,by-ay),n=Math.floor((len+G)/(L+G));for(let i=0;i<n;i++){const t0=i*(L+G)/len,t1=Math.min(1,(i*(L+G)+L)/len);d+=`M${ax+(bx-ax)*t0} ${ay+(by-ay)*t0}L${ax+(bx-ax)*t1} ${ay+(by-ay)*t1}`}};
+    side(x0,y0,x1,y0);side(x1,y0,x1,y1);side(x1,y1,x0,y1);side(x0,y1,x0,y0)}else d=`M${x0} ${y0}H${x1}V${y1}H${x0}Z`;
+   E('rect',{x:x0,y:y0,width:p.sirka,height:p.vyska,fill:'#fff'},g);
+   const e=E('path',{d,fill:'none',stroke:p.ramecek_barva||'#1a1a1a','stroke-width':tl,'stroke-linecap':'square','stroke-linejoin':'miter'},g);P.push({k:'path',e});
+   const [f,wt]=FONT.nadpis;const t=document.createElementNS(NS,'text');
+   Object.entries({x:p.x,y:p.y+p.vel*0.36,'text-anchor':'middle',fill:p.barva||'#1a1a1a',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
+   t.textContent=p.text;const cr=clipFor(g,t);P.push({k:'text',e:t,r:cr})}
   else if(p.typ==='pruh'){const r=E('rect',{x:p.x-p.sirka/2,y:p.y-p.vyska/2,width:p.sirka,height:p.vyska,fill:p.barva,rx:4},g);P.push({k:'bar',e:r,w:p.sirka});
    const [f,wt]=FONT.nadpis;const t=document.createElementNS(NS,'text');
    Object.entries({x:p.x,y:p.y+p.vel*0.36,'text-anchor':'middle',fill:'#fff',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
@@ -157,12 +165,12 @@ function zabList(){$('zab').innerHTML=S.zabery.map((z,i)=>{const d=dur(z);return
 function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){el.innerHTML='<p class="hint">Klikněte na prvek na plátně.</p>';return}
  const F=[];const inp=(k,lab,type='number',step=1)=>F.push(`<label class="f"><span>${lab}</span><input data-k="${k}" type="${type}" step="${step}" value="${esc(p[k]??'')}"></label>`);
  F.push(`<p class="hint" style="margin:0 0 8px">${esc(p.typ)} · <b>${esc(p.id)}</b></p>`);
- if(p.typ==='text'||p.typ==='pruh')F.push(`<label class="f"><span>Text</span><textarea data-k="text" rows="2">${esc(p.text)}</textarea></label>`);
+ if(p.typ==='text'||p.typ==='pruh'||p.typ==='ramecek')F.push(`<label class="f"><span>Text</span><textarea data-k="text" rows="2">${esc(p.text)}</textarea></label>`);
  if(p.typ==='podtrzeni')F.push(`<label class="f"><span>Slova</span><input data-k="cast" type="text" value="${esc(p.cast)}"></label>`);
  if(p.typ==='text')F.push(`<label class="f"><span>Písmo</span><select data-k="pismo">${Object.keys(FONT).map(f=>`<option ${p.pismo===f?'selected':''}>${f}</option>`).join('')}</select></label>`);
  if(p.typ!=='podtrzeni'){inp('x','X');inp('y','Y')}
- if(p.typ==='text'||p.typ==='pruh')inp('vel','Velikost');
- if(p.typ==='pruh'){inp('sirka','Šířka');inp('vyska','Výška')}
+ if(p.typ==='text'||p.typ==='pruh'||p.typ==='ramecek')inp('vel','Velikost');
+ if(p.typ==='pruh'||p.typ==='ramecek'){inp('sirka','Šířka');inp('vyska','Výška')}
  if(p.typ==='kresba')inp('mer','Měřítko','number',0.05);
  if(p.typ==='sipka')inp('tloustka','Tloušťka');
  if(p.typ!=='kresba')F.push(`<label class="f"><span>Barva</span><input data-k="barva" type="color" value="${esc(p.barva||'#1a1a1a')}"></label>`);
@@ -171,7 +179,7 @@ $('props').addEventListener('input',e=>{if(e.target.dataset.k!=='text')return;co
 $('props').addEventListener('focusout',e=>{const p=S&&S.prvky.find(q=>q.id===sel);if(p){delete p._snap;sync()}});
 function editText(){drag=null;const p=S.prvky.find(q=>q.id===sel);if(!p||!('text' in p))return;props();overlay();
  const g=W.querySelector(`[data-id="${CSS.escape(sel)}"]`);const b=bboxW(g),k=stage.clientWidth/view.w;
- const [f,wt]=p.typ==='pruh'?FONT.nadpis:(FONT[p.pismo]||FONT.text);const pad=8;
+ const [f,wt]=(p.typ==='pruh'||p.typ==='ramecek')?FONT.nadpis:(FONT[p.pismo]||FONT.text);const pad=8;
  const ta=document.createElement('textarea');ta.id='inl';ta.value=p.text;ta.wrap='off';ta.spellcheck=false;let closed=false;
  const w=Math.max(b.width*k+40,160),cx=(p.x-view.x)*k;
  Object.assign(ta.style,{position:'absolute',left:(cx-w/2)+'px',top:((b.y-view.y)*k-pad)+'px',width:w+'px',height:(b.height*k+pad*2)+'px',

@@ -37,37 +37,71 @@
   },
   {
    "id": "nadpis",
-   "typ": "text",
+   "typ": "ramecek",
    "text": "SILNÉ HESLO",
    "x": 1600,
-   "y": 1045,
-   "pismo": "nadpis",
-   "vel": 150,
-   "barva": "#1a1a1a"
+   "y": 1000,
+   "sirka": 900,
+   "vyska": 170,
+   "vel": 110,
+   "barva": "#1a1a1a",
+   "tloustka": 5
   },
   {
    "id": "podnadpis",
    "typ": "text",
-   "text": "jak ochránit svůj účet",
+   "text": "Jak ochránit svůj účet?",
    "x": 1600,
-   "y": 1115,
+   "y": 1150,
    "pismo": "text",
-   "vel": 58,
-   "barva": "#f15a29"
+   "vel": 44,
+   "barva": "#1a1a1a"
   },
   {
    "id": "delka-sipka",
    "typ": "sipka",
    "d": "M1280 640 Q1190 585 1135 525",
-   "tloustka": 12,
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "delka-pruh",
+   "typ": "ramecek",
+   "text": "DÉLKA",
+   "x": 700,
+   "y": 450,
+   "sirka": 280,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#f15a29",
+   "tloustka": 4
+  },
+  {
+   "id": "delka-r1",
+   "typ": "text",
+   "text": "Čím delší heslo, tím hůř se prolamuje.",
+   "x": 700,
+   "y": 601,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "delka-r2",
+   "typ": "text",
+   "text": "Aspoň 12 znaků, ideálně víc.",
+   "x": 700,
+   "y": 686,
+   "pismo": "text",
+   "vel": 48,
    "barva": "#1a1a1a"
   },
   {
    "id": "delka-ikona",
    "typ": "kresba",
    "x": 700,
-   "y": 235,
-   "mer": 1.1,
+   "y": 836,
+   "mer": 0.9,
    "cary": [
     {
      "d": "M-130 -35 h260 v70 h-260 Z"
@@ -108,37 +142,6 @@
    ]
   },
   {
-   "id": "delka-pruh",
-   "typ": "pruh",
-   "text": "DÉLKA",
-   "x": 700,
-   "y": 450,
-   "sirka": 760,
-   "vyska": 104,
-   "vel": 60,
-   "barva": "#f15a29"
-  },
-  {
-   "id": "delka-r1",
-   "typ": "text",
-   "text": "Čím delší, tím lepší.",
-   "x": 700,
-   "y": 575,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "delka-r2",
-   "typ": "text",
-   "text": "Aspoň 12 znaků, ideálně víc.",
-   "x": 700,
-   "y": 637,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
    "id": "delka-podtrh",
    "typ": "podtrzeni",
    "k": "delka-r2",
@@ -149,15 +152,47 @@
    "id": "veta-sipka",
    "typ": "sipka",
    "d": "M1920 640 Q2010 585 2065 525",
-   "tloustka": 12,
+   "tloustka": 6,
    "barva": "#1a1a1a"
+  },
+  {
+   "id": "veta-pruh",
+   "typ": "ramecek",
+   "text": "CELÁ VĚTA",
+   "x": 2500,
+   "y": 450,
+   "sirka": 416,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#507dbf",
+   "tloustka": 4
+  },
+  {
+   "id": "veta-r1",
+   "typ": "text",
+   "text": "Místo jednoho slova použij celou větu:",
+   "x": 2500,
+   "y": 601,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "veta-r2",
+   "typ": "text",
+   "text": "kocour jí rohlík na střeše",
+   "x": 2500,
+   "y": 702,
+   "pismo": "psane",
+   "vel": 60,
+   "barva": "#507dbf"
   },
   {
    "id": "veta-ikona",
    "typ": "kresba",
    "x": 2500,
-   "y": 235,
-   "mer": 1.1,
+   "y": 852,
+   "mer": 0.9,
    "cary": [
     {
      "d": "M-110 -70 h220 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-130 l-45 38 v-38 h-45 a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20 Z"
@@ -173,49 +208,50 @@
    ]
   },
   {
-   "id": "veta-pruh",
-   "typ": "pruh",
-   "text": "CELÁ VĚTA",
-   "x": 2500,
-   "y": 450,
-   "sirka": 760,
-   "vyska": 104,
-   "vel": 60,
-   "barva": "#507dbf"
-  },
-  {
-   "id": "veta-r1",
-   "typ": "text",
-   "text": "Místo slova použij větu:",
-   "x": 2500,
-   "y": 575,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "veta-r2",
-   "typ": "text",
-   "text": "kocour jí rohlík na střeše",
-   "x": 2500,
-   "y": 637,
-   "pismo": "psane",
-   "vel": 58,
-   "barva": "#507dbf"
-  },
-  {
    "id": "kazdy-ucet-sipka",
    "typ": "sipka",
    "d": "M1920 1150 Q2010 1205 2065 1265",
-   "tloustka": 12,
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "kazdy-ucet-pruh",
+   "typ": "ramecek",
+   "text": "PRO KAŽDÝ ÚČET JINÉ",
+   "x": 2500,
+   "y": 1380,
+   "sirka": 756,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#5fbb46",
+   "tloustka": 4
+  },
+  {
+   "id": "kazdy-ucet-r1",
+   "typ": "text",
+   "text": "Když jedno unikne, ostatní jsou v bezpečí.",
+   "x": 2500,
+   "y": 1531,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "kazdy-ucet-r2",
+   "typ": "text",
+   "text": "Pomůže správce hesel.",
+   "x": 2500,
+   "y": 1616,
+   "pismo": "text",
+   "vel": 48,
    "barva": "#1a1a1a"
   },
   {
    "id": "kazdy-ucet-ikona",
    "typ": "kresba",
    "x": 2500,
-   "y": 1165,
-   "mer": 1.1,
+   "y": 1766,
+   "mer": 0.9,
    "cary": [
     {
      "d": "M-82 -60 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0 M-38 -60 h112 M52 -60 v22 M70 -60 v14"
@@ -230,50 +266,9 @@
    ]
   },
   {
-   "id": "kazdy-ucet-pruh",
-   "typ": "pruh",
-   "text": "PRO KAŽDÝ ÚČET JINÉ",
-   "x": 2500,
-   "y": 1380,
-   "sirka": 760,
-   "vyska": 104,
-   "vel": 60,
-   "barva": "#5fbb46"
-  },
-  {
-   "id": "kazdy-ucet-r1",
-   "typ": "text",
-   "text": "Když jedno unikne,",
-   "x": 2500,
-   "y": 1505,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "kazdy-ucet-r2",
-   "typ": "text",
-   "text": "ostatní jsou v bezpečí.",
-   "x": 2500,
-   "y": 1567,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "kazdy-ucet-r3",
-   "typ": "text",
-   "text": "Pomůže správce hesel.",
-   "x": 2500,
-   "y": 1629,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
    "id": "kazdy-ucet-podtrh",
    "typ": "podtrzeni",
-   "k": "kazdy-ucet-r3",
+   "k": "kazdy-ucet-r2",
    "cast": "správce hesel",
    "barva": "#5fbb46"
   },
@@ -281,15 +276,47 @@
    "id": "dvoufazove-sipka",
    "typ": "sipka",
    "d": "M1280 1150 Q1190 1205 1135 1265",
-   "tloustka": 12,
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "dvoufazove-pruh",
+   "typ": "ramecek",
+   "text": "DVOUFÁZOVÉ OVĚŘENÍ",
+   "x": 700,
+   "y": 1380,
+   "sirka": 722,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#ee3483",
+   "tloustka": 4
+  },
+  {
+   "id": "dvoufazove-r1",
+   "typ": "text",
+   "text": "Kromě hesla zadáš i kód z mobilu.",
+   "x": 700,
+   "y": 1531,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "dvoufazove-r2",
+   "typ": "text",
+   "text": "Samotné heslo útočníkovi nestačí.",
+   "x": 700,
+   "y": 1616,
+   "pismo": "text",
+   "vel": 48,
    "barva": "#1a1a1a"
   },
   {
    "id": "dvoufazove-ikona",
    "typ": "kresba",
    "x": 700,
-   "y": 1165,
-   "mer": 1.1,
+   "y": 1766,
+   "mer": 0.9,
    "cary": [
     {
      "d": "M-55 -95 h110 a14 14 0 0 1 14 14 v172 a14 14 0 0 1 -14 14 h-110 a14 14 0 0 1 -14 -14 v-172 a14 14 0 0 1 14 -14 Z"
@@ -307,41 +334,10 @@
    ]
   },
   {
-   "id": "dvoufazove-pruh",
-   "typ": "pruh",
-   "text": "DVOUFÁZOVÉ OVĚŘENÍ",
-   "x": 700,
-   "y": 1380,
-   "sirka": 760,
-   "vyska": 104,
-   "vel": 60,
-   "barva": "#ee3483"
-  },
-  {
-   "id": "dvoufazove-r1",
-   "typ": "text",
-   "text": "Heslo + kód z mobilu.",
-   "x": 700,
-   "y": 1505,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "dvoufazove-r2",
-   "typ": "text",
-   "text": "Samotné heslo útočníkovi nestačí.",
-   "x": 700,
-   "y": 1567,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
    "id": "dvoufazove-podtrh",
    "typ": "podtrzeni",
-   "k": "dvoufazove-r1",
-   "cast": "kód z mobilu",
+   "k": "dvoufazove-r2",
+   "cast": "nestačí",
    "barva": "#ee3483"
   },
   {
@@ -387,9 +383,9 @@
    "id": "uvod",
    "hlas": "00-uvod",
    "kamera": {
-    "x": 950,
-    "y": 424,
-    "w": 1300
+    "x": 900,
+    "y": 406,
+    "w": 1400
    },
    "prvky": [
     "zamek",
@@ -413,16 +409,16 @@
    "id": "delka",
    "hlas": "01-delka",
    "kamera": {
-    "x": 140,
-    "y": 145,
-    "w": 1120
+    "x": 125,
+    "y": 317,
+    "w": 1150
    },
    "prvky": [
-    "delka-ikona",
     "delka-pruh",
     "delka-r1",
     "delka-r2",
-    "delka-podtrh"
+    "delka-podtrh",
+    "delka-ikona"
    ]
   },
   {
@@ -441,15 +437,15 @@
    "id": "veta",
    "hlas": "02-veta",
    "kamera": {
-    "x": 1940,
-    "y": 145,
-    "w": 1120
+    "x": 1925,
+    "y": 317,
+    "w": 1150
    },
    "prvky": [
-    "veta-ikona",
     "veta-pruh",
     "veta-r1",
-    "veta-r2"
+    "veta-r2",
+    "veta-ikona"
    ]
   },
   {
@@ -468,17 +464,16 @@
    "id": "kazdy-ucet",
    "hlas": "03-kazdy-ucet",
    "kamera": {
-    "x": 1940,
-    "y": 1075,
-    "w": 1120
+    "x": 1925,
+    "y": 1247,
+    "w": 1150
    },
    "prvky": [
-    "kazdy-ucet-ikona",
     "kazdy-ucet-pruh",
     "kazdy-ucet-r1",
     "kazdy-ucet-r2",
-    "kazdy-ucet-r3",
-    "kazdy-ucet-podtrh"
+    "kazdy-ucet-podtrh",
+    "kazdy-ucet-ikona"
    ]
   },
   {
@@ -497,16 +492,16 @@
    "id": "dvoufazove",
    "hlas": "04-dvoufazove",
    "kamera": {
-    "x": 140,
-    "y": 1075,
-    "w": 1120
+    "x": 125,
+    "y": 1247,
+    "w": 1150
    },
    "prvky": [
-    "dvoufazove-ikona",
     "dvoufazove-pruh",
     "dvoufazove-r1",
     "dvoufazove-r2",
-    "dvoufazove-podtrh"
+    "dvoufazove-podtrh",
+    "dvoufazove-ikona"
    ]
   },
   {
