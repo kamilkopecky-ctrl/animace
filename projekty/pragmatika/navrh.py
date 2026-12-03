@@ -136,7 +136,7 @@ KAPITOLY = [
                 "pozdě a Marek prohodí: No, to jsi dorazil brzo! Ondra odpoví: Díky, spěchal jsem. Marek to myslel "
                 "ironicky, ale Ondra to vzal doslova. Obsah slyšel, ale vztahovou rovinu přeslechl.",
          hlas_b="Vedle slov přitom působí i tón hlasu, mimika, gesta, pohled nebo vzdálenost mezi lidmi. Někdy "
-                "promluví i mlčení: když Ema na návrh jen odvrátí pohled, ostatní to mohou vyložit jako nesouhlas. "
+                "promluví i mlčení: když Ema na návrh jen odvrátí pohled, ostatní si to mohou vyložit jako nesouhlas. "
                 "Může to ale znamenat i něco úplně jiného. Vždycky rozhoduje situace."),
     dict(k="zamer", nadpis="ZÁMĚR MLUVČÍHO", barva=MODRA,
          a=dict(texty=[("tx", "Mluvením nejen popisujeme svět, ale také jednáme."),

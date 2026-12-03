@@ -50,7 +50,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - VŽDY ROZHODUJE SITUACE  _(text)_
 
 **Hlas** (`hlas/01b-mluvime.txt`):
-> Vedle slov přitom působí i tón hlasu, mimika, gesta, pohled nebo vzdálenost mezi lidmi. Někdy promluví i mlčení: když Ema na návrh jen odvrátí pohled, ostatní to mohou vyložit jako nesouhlas. Může to ale znamenat i něco úplně jiného. Vždycky rozhoduje situace.
+> Vedle slov přitom působí i tón hlasu, mimika, gesta, pohled nebo vzdálenost mezi lidmi. Někdy promluví i mlčení: když Ema na návrh jen odvrátí pohled, ostatní si to mohou vyložit jako nesouhlas. Může to ale znamenat i něco úplně jiného. Vždycky rozhoduje situace.
 
 ## 6. zamer-sipka
 **Na obrazovce:**
@@ -278,4 +278,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 475, v mluveném slově: 985.
+Celkem slov na obrazovce: 475, v mluveném slově: 986.
