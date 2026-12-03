@@ -56,7 +56,7 @@ def main(argv):
     load_dotenv()
     key = os.environ.get("ELEVENLABS_API_KEY")
     voice = os.environ.get("ELEVENLABS_VOICE_ID") or DEFAULT_VOICE
-    model = os.environ.get("ELEVENLABS_MODEL_ID") or "eleven_multilingual_v2"
+    model = os.environ.get("ELEVENLABS_MODEL_ID") or "eleven_v4"
     if not key:
         msg = "Chybí ELEVENLABS_API_KEY (Settings → Secrets and variables → Actions → Secrets)."
         if os.environ.get("GITHUB_ACTIONS"):
