@@ -161,10 +161,23 @@ function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){
  if(p.typ==='kresba')inp('mer','Měřítko','number',0.05);
  if(p.typ==='sipka')inp('tloustka','Tloušťka');
  if(p.typ!=='kresba')F.push(`<label class="f"><span>Barva</span><input data-k="barva" type="color" value="${esc(p.barva||'#1a1a1a')}"></label>`);
- el.innerHTML=F.join('')+'<p class="hint">Text přepíšete i dvojklikem na plátně. Šipky posunete tažením, X/Y je u nich posun.</p>'}
+ el.innerHTML=F.join('')+'<p class="hint">Text přepíšete dvojklikem přímo na plátně (Enter potvrdí, Esc zruší). Šipky posunete tažením, X/Y je u nich posun.</p>'}
 $('props').addEventListener('input',e=>{if(e.target.dataset.k!=='text')return;const p=S.prvky.find(q=>q.id===sel);if(!p._snap){snap();p._snap=1}p.text=e.target.value;build();overlay()});
 $('props').addEventListener('focusout',e=>{const p=S&&S.prvky.find(q=>q.id===sel);if(p){delete p._snap;sync()}});
-function editText(){drag=null;props();overlay();const t=document.querySelector('#props textarea[data-k=text]');if(t){setTimeout(()=>{t.focus();t.select()},0)}}
+function editText(){drag=null;const p=S.prvky.find(q=>q.id===sel);if(!p||!('text' in p))return;props();overlay();
+ const g=W.querySelector(`[data-id="${CSS.escape(sel)}"]`);const b=bboxW(g),k=stage.clientWidth/view.w;
+ const [f,wt]=p.typ==='pruh'?FONT.nadpis:(FONT[p.pismo]||FONT.text);const pad=8;
+ const ta=document.createElement('textarea');ta.id='inl';ta.value=p.text;ta.wrap='off';ta.spellcheck=false;let closed=false;
+ const w=Math.max(b.width*k+40,160),cx=(p.x-view.x)*k;
+ Object.assign(ta.style,{position:'absolute',left:(cx-w/2)+'px',top:((b.y-view.y)*k-pad)+'px',width:w+'px',height:(b.height*k+pad*2)+'px',
+  font:`${wt} ${p.vel*k}px ${f}`,lineHeight:1.1,textAlign:'center',color:p.typ==='pruh'?'#fff':(p.barva||'#1a1a1a'),
+  background:p.typ==='pruh'?p.barva:'rgba(255,255,255,.96)',border:'2px solid #2e7bd6',borderRadius:'6px',padding:'0 6px',resize:'none',overflow:'hidden',zIndex:5,outline:'none'});
+ stage.appendChild(ta);g.style.opacity=0.15;const orig=p.text;snap();
+ const fit=()=>{ta.style.width=w+'px';const nw=Math.max(w,ta.scrollWidth+16);ta.style.width=nw+'px';ta.style.left=(cx-nw/2)+'px';ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};
+ ta.addEventListener('input',()=>{p.text=ta.value;fit();camPrev()});
+ const done=(ok)=>{if(closed)return;closed=true;if(!ok){p.text=orig;undo.pop()}else if(p.text===orig)undo.pop();ta.remove();build();overlay();props();sync()};
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();done(true)}if(e.key==='Escape'){e.preventDefault();done(false)}e.stopPropagation()});
+ ta.addEventListener('blur',()=>done(true));setTimeout(()=>{ta.focus();ta.select();fit()},0)}
 $('props').addEventListener('change',e=>{if(e.target.dataset.k==='text')return;const k=e.target.dataset.k;if(!k)return;const p=S.prvky.find(q=>q.id===sel);snap();
  let v=e.target.value;if(e.target.type==='number')v=parseFloat(v)||0;p[k]=v;build();overlay();sync()});
 $('zab').addEventListener('click',e=>{const pb=e.target.closest('[data-play]');if(pb){play(+pb.dataset.play);return}
