@@ -1,11 +1,13 @@
 name: Namluvit texty (ElevenLabs)
 
+# Spouští se JEN ručně (na vyžádání po schválení animace), nikdy automaticky po pushnutí.
 on:
-  push:
-    paths:
-      - "projekty/*/hlas/*.txt"
   workflow_dispatch:
     inputs:
+      projekt:
+        description: "Název adresáře v projekty/ (prázdné = všechny)"
+        type: string
+        default: ""
       force:
         description: "Přegenerovat i existující nahrávky"
         type: boolean
@@ -27,7 +29,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID || secrets.ELEVENLABS_MODEL_ID }}
-        run: python3 tools/tts.py ${{ inputs.force && '--force' || '' }}
+        run: python3 tools/tts.py ${{ inputs.force && '--force' || '' }} ${{ inputs.projekt && format('--projekt={0}', inputs.projekt) || '' }}
       - name: Uložit nahrávky do repozitáře
         run: |
           git config user.name "github-actions[bot]"

@@ -13,12 +13,18 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
 ## Pravidla
 - Klíč ElevenLabs je jen v GitHub secret `ELEVENLABS_API_KEY`; nikdy ho nezapisuj do souborů ani nevypisuj.
   Hlas generuje workflow `.github/workflows/hlas.yml` z `projekty/*/hlas/*.txt`.
+- **Mluvené slovo negenerovat hned.** Namlouvá se jen na Kamilovo vyžádání po schválení animace (workflow se
+  spouští ručně: `gh api -X POST repos/kamilkopecky-ctrl/animace/actions/workflows/hlas.yml/dispatches -f ref=main
+  -f 'inputs[projekt]=<nazev>'`). Do té doby náhled odhaduje délku záběrů z textu (~0,42 s/slovo).
+- **Dostatek obrázků, ne jen text.** Každá kapitola má aspoň jednu ilustraci, příklady doprovázet malými obrázky,
+  úvod má výraznou ústřední ilustraci. Při návrhu scénáře rovnou sepsat seznam potřebných obrázků
+  (nejdřív hledat v databance na Drive, zbytek zadat Kamilovi do ChatGPT).
 - Obsah ber jen ze zadaného zdroje; nic nevymýšlej. Zkracovat smíš, přidávat ne.
 - Videa pro E-Bezpečí: v závěru hlavní odkaz tématu a pracoviště („E-Bezpečí, pracoviště Institutu výzkumu
   a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, Pedagogická fakulta Univerzity Palackého
   v Olomouci“ + INSTITUT.UPOL.CZ).
 - Postup každé animace:
-  1. **Scénář**: texty kapitol + mluvené slovo (`hlas/*.txt`).
+  1. **Scénář**: texty kapitol + mluvené slovo (`hlas/*.txt`, zatím jen text) + seznam obrázků.
   2. **Interaktivní plátno**: všechny prvky (texty, obrázky, šipky, pruhy) rozmístěné na plátně, Kamil je
      posouvá a upravuje v editoru; uložení = `projekty/<nazev>/scena.json`.
   3. **Animace**: pořadí kreslení, záběry kamery, časy navázané na hlas; náhled přehrávání.

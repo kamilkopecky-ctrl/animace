@@ -66,6 +66,8 @@ vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá
 U nás se časování navíc řídí hlasem (ElevenLabs vrací časy slov).
 
 ## Obrázky
+**Preferovat dostatek obrázků – animace nesmí být jen textová.** Každá kapitola aspoň jedna ilustrace,
+příklady s malými obrázky, výrazná ústřední ilustrace v úvodu (jako v Kamilových mapách).
 Všechny obrázky se kreslí rukou. Úvodní ilustrace bývá barevná (akvarelový dojem), ikony v kapitolách
 jednoduché. Postup pro barevné obrázky: nejdřív se tužkou nakreslí obrys, pak se plocha „dobarví“.
 

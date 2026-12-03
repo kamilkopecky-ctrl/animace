@@ -28,10 +28,10 @@ Klíč se **nikdy neukládá do souborů v repozitáři**. Patří do tajných p
 
 Hodnotu tajemství po uložení už nikdo neuvidí, ani Claude; workflow ho jen použije při volání ElevenLabs.
 
-## Jak se namlouvá
-- Stačí přidat nebo změnit `.txt` v `projekty/*/hlas/` a pushnout. Workflow vygeneruje `.mp3`
-  a `.timing.json` a sám je commitne.
-- Ručně: záložka **Actions** → „Namluvit texty (ElevenLabs)“ → **Run workflow** (volba přegenerovat vše).
+## Jak se namlouvá (jen na vyžádání, po schválení animace)
+- Nic se nenamlouvá automaticky. Záložka **Actions** → „Namluvit texty (ElevenLabs)“ → **Run workflow**,
+  do pole *projekt* napsat název adresáře (např. `silne-heslo`). Workflow vytvoří `.mp3` a `.timing.json` a commitne je.
+- Do té doby přehrávač odhaduje délku záběrů z textů (v seznamu záběrů označeno ~).
 - Lokálně na vlastním počítači: zkopírovat `.env.example` na `.env`, doplnit klíč a spustit
   `python3 tools/tts.py`.
 
