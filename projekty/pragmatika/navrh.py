@@ -18,7 +18,7 @@ from PIL import Image
 DIR = Path(__file__).resolve().parent
 INK = "#1a1a1a"
 ORANZ, MODRA, ZELENA, RUZOVA, FIALOVA, CERVENA, TYRKYS, HNEDA = (
-    "#f15a29", "#507dbf", "#5fbb46", "#ee3483", "#4f2b83", "#d91b26", "#0f8b8d", "#8a5a2b")
+    "#f15a29", "#507dbf", "#2e8b2e", "#ee3483", "#4f2b83", "#d91b26", "#0f8b8d", "#8a5a2b")
 
 prvky, zabery = [], []
 HLAS = {}
@@ -33,7 +33,7 @@ def kam(cx, cy, w):
     return {"x": round(cx - w / 2), "y": round(cy - w * 9 / 32), "w": round(w)}
 
 
-def kam_box(b, minw=1250, okraj=1.18, nahore=False):
+def kam_box(b, minw=1150, okraj=1.12, nahore=False):
     """Záběr na box; nahore=True: horní okraj boxu kousek pod horním okrajem záběru (nevidět obsah nad ním)."""
     x0, y0, x1, y1 = b
     w = max(minw, (x1 - x0) * okraj, (y1 - y0) * okraj * 16 / 9)
@@ -67,10 +67,10 @@ def velikost_obrazku(soubor, maxw, maxh):
 
 # styly řádků: (písmo, velikost, barva None = barva kapitoly)
 STYL = {
-    "def": ("text", 38, INK),      # krátká definice / vysvětlení
-    "tx": ("text", 44, INK),       # důležitý text
-    "pr": ("psane", 56, None),     # příklad (replika postavy) psacím písmem
-    "lbl": ("nadpis", 42, None),   # štítek VERZÁLKAMI
+    "def": ("text", 44, INK),      # krátká definice / vysvětlení
+    "tx": ("text", 50, INK),       # důležitý text
+    "pr": ("psane", 64, None),     # příklad (replika postavy) psacím písmem
+    "lbl": ("nadpis", 48, None),   # štítek VERZÁLKAMI
 }
 
 
@@ -82,7 +82,7 @@ def blok_textu(pref, polozky, x, y, maxw, barva):
         podtrh = pol[2] if len(pol) > 2 else None
         barva_podtrhu = pol[3] if len(pol) > 3 else barva
         pismo, vel, b = STYL[st]
-        b = b or barva
+        b = (pol[4] if len(pol) > 4 else None) or b or barva
         y += vel * 1.0
         for j, radek in enumerate(zalom(text, vel, maxw, pismo)):
             if j:
@@ -98,25 +98,28 @@ def blok_textu(pref, polozky, x, y, maxw, barva):
     return ids, y, sirka
 
 
-def polovina(pref, x0, y0, barva, texty, obrazek=None, rozlozeni="vedle"):
+def polovina(pref, x0, y0, barva, texty, obrazek=None, rozlozeni="vedle", sirka_textu=760):
     """Polovina kapitoly: texty vlevo a obrázek vpravo ("vedle"), nebo obrázek pod texty ("pod")."""
     ids = []
     if rozlozeni == "vedle" and obrazek:
-        t_ids, ty, _ = blok_textu(pref, texty, x0 - 300, y0, 760, barva)
+        tx0 = x0 - 300 - (sirka_textu - 760) / 2
+        t_ids, ty, _ = blok_textu(pref, texty, tx0, y0, sirka_textu, barva)
         ow, oh = velikost_obrazku(obrazek, 500, 480)
         oy = y0 + max(oh / 2 + 10, (ty - y0) / 2)
         ids = t_ids + [add(id=f"{pref}-obr", typ="obrazek", soubor=obrazek, x=x0 + 400, y=round(oy), sirka=ow, vyska=oh)]
         spodek = max(ty, oy + oh / 2)
-        box = (x0 - 720, y0 - 20, x0 + 400 + max(ow, 300) / 2 + 40, spodek + 30)
+        box = (tx0 - sirka_textu / 2 - 40, y0 - 20, x0 + 400 + max(ow, 300) / 2 + 40, spodek + 30)
     else:
-        t_ids, ty, sirka = blok_textu(pref, texty, x0, y0, 1300, barva)
+        t_ids, ty, sirka = blok_textu(pref, texty, x0, y0, 1000, barva)
         ids = t_ids
         spodek = ty
+        ow = 0
         if obrazek:
             ow, oh = velikost_obrazku(obrazek, 1300, 440)
             ids.append(add(id=f"{pref}-obr", typ="obrazek", soubor=obrazek, x=x0, y=round(ty + 20 + oh / 2), sirka=ow, vyska=oh))
             spodek = ty + 20 + oh
-        box = (x0 - 700, y0 - 20, x0 + 700, spodek + 30)
+        pul = max(sirka, ow) / 2 + 50
+        box = (x0 - pul, y0 - 20, x0 + pul, spodek + 30)
     return ids, spodek, box
 
 
@@ -164,24 +167,25 @@ KAPITOLY = [
          a=dict(texty=[("tx", "Mluvčí volí slova podle toho, komu je řeč určena."),
                        ("pr", "„Lidi, potřebuju odpověď do pátku.“"),
                        ("pr", "„Paní učitelko, mohla byste nám schválit termín?“", "Paní učitelko"),
-                       ("pr", "„Mami, dáš mi pět stovek?“"),
-                       ("lbl", "ORGANIZÁTORKA · ŽÁKYNĚ · DCERA"),
-                       ("def", "Sebestylizace: jak mluvčí ztvárňuje sám sebe."),
-                       ("def", "Tebestylizace: jak ztvárňuje adresáta (tykání, vykání, oslovení).")],
-                obrazek="obrazky/tri-role.webp", rozlozeni="pod"),
+                       ("pr", "„Mami, dáš mi pět stovek?“")],
+                rozlozeni="pod"),
+         a2=dict(texty=[("lbl", "ORGANIZÁTORKA · ŽÁKYNĚ · DCERA", None, None, ORANZ),
+                        ("def", "Sebestylizace: jak mluvčí ztvárňuje sám sebe."),
+                        ("def", "Tebestylizace: jak ztvárňuje adresáta – tykání, vykání, oslovení.")],
+                 obrazek="obrazky/tri-role.webp", rozlozeni="pod"),
          b=dict(texty=[("pr", "„jen pět set“ × „celých pět set“", "jen"),
                        ("def", "Komunikační perspektiva: úhel pohledu, ze kterého o věci mluvíme."),
-                       ("tx", "Strategie: postup, kterým mluvčí míří k cíli."),
-                       ("def", "Získat souhlas, uklidnit spor, vyhnout se odpovědi. Záleží na cíli a způsobu.")],
-                obrazek="obrazky/cenovky.webp"),
+                       ("tx", "Strategie: postup, kterým mluvčí míří k cíli.", None, None, ZELENA),
+                       ("def", "Cílem je například získat souhlas, uklidnit spor nebo se vyhnout odpovědi. Záleží na cíli a způsobu.")],
+                obrazek="obrazky/cenovky.webp", sirka_textu=940),
          hlas_a="V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle "
                 "nich mluvčí volí slova. Podívejme se na Terezu. Před třídou se staví do role organizátorky: Lidi, "
                 "potřebuju od vás do pátku odpověď. U paní učitelky je v roli žákyně, která o něco zdvořile žádá: Paní "
                 "učitelko, mohla byste nám prosím schválit termín? A doma u večeře je dcerou, která s mámou mluví "
-                "uvolněně: Mami, jedeme na výlet, dáš mi pět stovek? Je to pořád stejná Tereza, ale pokaždé se "
-                "představuje jinak. Tomu, jak mluvčí ztvárňuje sám sebe, se říká sebestylizace. Zároveň Tereza "
-                "ztvárňuje i toho, s kým mluví: spolužákům říká lidi, učitelce vyká a oslovuje ji paní učitelko, mámě "
-                "tyká. Tomu se říká tebestylizace.",
+                "uvolněně: Mami, jedeme na výlet, dáš mi pět stovek?",
+         hlas_a2="Je to pořád stejná Tereza, ale pokaždé se představuje jinak. Tomu, jak mluvčí ztvárňuje sám sebe, se "
+                 "říká sebestylizace. Zároveň Tereza ztvárňuje i toho, s kým mluví: spolužákům říká lidi, učitelce vyká "
+                 "a oslovuje ji paní učitelko, mámě tyká. Tomu se říká tebestylizace.",
          hlas_b="Důležitá je také komunikační perspektiva, tedy úhel pohledu, ze kterého o věci mluvíme. Výlet stojí "
                 "jen pět set zní jinak než výlet stojí celých pět set, přestože cena je stejná. A komunikační strategie "
                 "je postup, kterým mluvčí míří ke svému cíli: chce získat souhlas, uklidnit spor, nebo se vyhnout "
@@ -273,7 +277,7 @@ HLAS_ZAVER_B = ("Pragmatika nám pomáhá rozumět nejen slovům, ale i tomu, co
 
 # ============================== ROZVRŽENÍ ==============================
 CX, CY = 3200, 2400
-DX, DY = 2050, 1900
+DX, DY = 2150, 2450
 SLOTY = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]   # po směru hodin, poslední = závěr
 
 
@@ -354,11 +358,16 @@ for n, c in enumerate(KAPITOLY, 1):
     x0, y0 = CX + gx * DX, CY + gy * DY - 600
     k = c["k"]
     nad = add(id=f"{k}-nadpis", typ="ramecek", text=c["nadpis"], x=x0, y=y0,
-              sirka=round(len(c["nadpis"]) * 54 * 0.66 + 120), vyska=100, vel=54, barva=c["barva"], tloustka=4)
+              sirka=round(len(c["nadpis"]) * 62 * 0.66 + 130), vyska=112, vel=62, barva=c["barva"], tloustka=4)
     a_ids, a_spodek, a_box = polovina(f"{k}-a", x0, y0 + 115, c["barva"], c["a"]["texty"], c["a"].get("obrazek"),
                                       c["a"].get("rozlozeni", "vedle"))
+    a2 = None
+    if c.get("a2"):
+        a2_ids, a_spodek, a2_box = polovina(f"{k}-a2", x0, a_spodek + 60, c["barva"], c["a2"]["texty"],
+                                            c["a2"].get("obrazek"), c["a2"].get("rozlozeni", "vedle"))
+        a2 = (a2_ids, a2_box)
     b_ids, b_spodek, b_box = polovina(f"{k}-b", x0, a_spodek + 60, c["barva"], c["b"]["texty"], c["b"].get("obrazek"),
-                                      c["b"].get("rozlozeni", "vedle"))
+                                      c["b"].get("rozlozeni", "vedle"), c["b"].get("sirka_textu", 760))
     box = (min(a_box[0], b_box[0]), y0 - 60, max(a_box[2], b_box[2]), b_spodek + 30)
     boxy.append(box)
     s = sipka_mezi(f"{k}-sipka", STRED_BOX, box)
@@ -367,6 +376,9 @@ for n, c in enumerate(KAPITOLY, 1):
                                                           max(STRED_BOX[2], box[2]), max(STRED_BOX[3], box[3])), okraj=1.05),
                    "prvky": [s], "pauza": 0.3})
     zabery.append({"id": k, "hlas": hlas(f"{n:02d}a-{k}", c["hlas_a"]), "kamera": kam_box(a_box), "prvky": [nad] + a_ids})
+    if a2:
+        zabery.append({"id": f"{k}-1b", "hlas": hlas(f"{n:02d}a2-{k}", c["hlas_a2"]), "kamera": kam_box(a2[1], nahore=True),
+                       "prvky": a2[0]})
     zabery.append({"id": f"{k}-2", "hlas": hlas(f"{n:02d}b-{k}", c["hlas_b"]), "kamera": kam_box(b_box, nahore=True), "prvky": b_ids})
 
 # --- Záměr mluvčího: oblouková šipka od slibu k Tereze ---

@@ -31,12 +31,13 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - JAK SPOLU MLUVÍME  _(nadpis v rámečku)_
 - Každé sdělení má obsahovou a  _(text)_
 - vztahovou stránku.  _(text)_
-- Obsah: co říkáme. Vztah: jak to máme  _(text)_
-- brát a jaký k sobě máme vztah.  _(text)_
+- Obsah: co říkáme. Vztah: jak to  _(text)_
+- máme brát a jaký k sobě máme  _(text)_
+- vztah.  _(text)_
 - „No, to jsi dorazil brzo.“  _(psací písmo)_
 - podtrženo: „brzo“
-- Marek to myslí ironicky, Ondra to  _(text)_
-- vezme doslova.  _(text)_
+- Marek to myslí ironicky, Ondra  _(text)_
+- to vezme doslova.  _(text)_
 
 **Hlas** (`hlas/01a-mluvime.txt`):
 > Když spolu mluvíme, nepředáváme si jen informace. Každé sdělení má stránku obsahovou, tedy co říkáme, a stránku vztahovou, která napovídá, jak to máme brát a jaký k sobě máme vztah. Ondra přijde pozdě a Marek prohodí: No, to jsi dorazil brzo! Ondra odpoví: Díky, spěchal jsem. Marek to myslel ironicky, ale Ondra to vzal doslova. Obsah slyšel, ale vztahovou rovinu přeslechl.
@@ -45,8 +46,8 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Na obrazovce:**
 - Působí i tón hlasu, mimika,  _(text)_
 - gesta, pohled a vzdálenost.  _(text)_
-- I mlčení nebo odvrácený pohled si  _(text)_
-- ostatní mohou nějak vyložit.  _(text)_
+- I mlčení nebo odvrácený pohled  _(text)_
+- si ostatní mohou nějak vyložit.  _(text)_
 - VŽDY ROZHODUJE SITUACE  _(text)_
 
 **Hlas** (`hlas/01b-mluvime.txt`):
@@ -59,8 +60,8 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 7. zamer
 **Na obrazovce:**
 - ZÁMĚR MLUVČÍHO  _(nadpis v rámečku)_
-- Mluvením nejen popisujeme svět,  _(text)_
-- ale také jednáme.  _(text)_
+- Mluvením nejen popisujeme  _(text)_
+- svět, ale také jednáme.  _(text)_
 - „Slibuji, že zjistím ceny  _(psací písmo)_
 - podtrženo: „Slibuji“
 - vlaku.“  _(psací písmo)_
@@ -78,13 +79,14 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 8. zamer-2
 **Na obrazovce:**
 - „Můžeš mi poslat odkaz?“  _(psací písmo)_
-- Gramaticky otázka, ve skutečnosti  _(text)_
-- žádost.  _(text)_
+- Gramaticky otázka, ve  _(text)_
+- skutečnosti žádost.  _(text)_
 - „To je krásné počasí na  _(psací písmo)_
 - výlet.“  _(psací písmo)_
 - Řečeno při lijáku: ironie.  _(text)_
-- Posluchač musí záměr odhadnout  _(text)_
-- – a může se splést.  _(text)_
+- Posluchač musí záměr  _(text)_
+- odhadnout – a může se  _(text)_
+- splést.  _(text)_
 
 **Hlas** (`hlas/02b-zamer.txt`):
 > Ondra napíše do skupiny: Můžeš mi poslat odkaz? Gramaticky je to otázka, ale ve skutečnosti žádost. Nikdo mu neodpoví jen ano, můžu. A když Marek při lijáku utrousí: To je krásné počasí na výlet, je to ironie. Při plánování zazní i varování: Pozor, poslední vlak jede v šest. Ozve se omluva i poděkování. Posluchač musí záměr odhadnout, a někdy se splete.
@@ -96,93 +98,104 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 10. perspektiva
 **Na obrazovce:**
 - PERSPEKTIVA A STRATEGIE  _(nadpis v rámečku)_
-- Mluvčí volí slova podle toho, komu je řeč určena.  _(text)_
+- Mluvčí volí slova podle toho, komu je  _(text)_
+- řeč určena.  _(text)_
 - „Lidi, potřebuju odpověď do pátku.“  _(psací písmo)_
-- „Paní učitelko, mohla byste nám schválit termín?“  _(psací písmo)_
+- „Paní učitelko, mohla byste nám  _(psací písmo)_
 - podtrženo: „Paní učitelko“
+- schválit termín?“  _(psací písmo)_
 - „Mami, dáš mi pět stovek?“  _(psací písmo)_
-- ORGANIZÁTORKA · ŽÁKYNĚ · DCERA  _(text)_
-- Sebestylizace: jak mluvčí ztvárňuje sám sebe.  _(text)_
-- Tebestylizace: jak ztvárňuje adresáta (tykání, vykání,  _(text)_
-- oslovení).  _(text)_
 
 **Hlas** (`hlas/03a-perspektiva.txt`):
-> V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle nich mluvčí volí slova. Podívejme se na Terezu. Před třídou se staví do role organizátorky: Lidi, potřebuju od vás do pátku odpověď. U paní učitelky je v roli žákyně, která o něco zdvořile žádá: Paní učitelko, mohla byste nám prosím schválit termín? A doma u večeře je dcerou, která s mámou mluví uvolněně: Mami, jedeme na výlet, dáš mi pět stovek? Je to pořád stejná Tereza, ale pokaždé se představuje jinak. Tomu, jak mluvčí ztvárňuje sám sebe, se říká sebestylizace. Zároveň Tereza ztvárňuje i toho, s kým mluví: spolužákům říká lidi, učitelce vyká a oslovuje ji paní učitelko, mámě tyká. Tomu se říká tebestylizace.
+> V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle nich mluvčí volí slova. Podívejme se na Terezu. Před třídou se staví do role organizátorky: Lidi, potřebuju od vás do pátku odpověď. U paní učitelky je v roli žákyně, která o něco zdvořile žádá: Paní učitelko, mohla byste nám prosím schválit termín? A doma u večeře je dcerou, která s mámou mluví uvolněně: Mami, jedeme na výlet, dáš mi pět stovek?
 
-## 11. perspektiva-2
+## 11. perspektiva-1b
 **Na obrazovce:**
-- „jen pět set“ × „celých pět  _(psací písmo)_
+- ORGANIZÁTORKA · ŽÁKYNĚ · DCERA  _(text)_
+- Sebestylizace: jak mluvčí ztvárňuje sám  _(text)_
+- sebe.  _(text)_
+- Tebestylizace: jak ztvárňuje adresáta –  _(text)_
+- tykání, vykání, oslovení.  _(text)_
+
+**Hlas** (`hlas/03a2-perspektiva.txt`):
+> Je to pořád stejná Tereza, ale pokaždé se představuje jinak. Tomu, jak mluvčí ztvárňuje sám sebe, se říká sebestylizace. Zároveň Tereza ztvárňuje i toho, s kým mluví: spolužákům říká lidi, učitelce vyká a oslovuje ji paní učitelko, mámě tyká. Tomu se říká tebestylizace.
+
+## 12. perspektiva-2
+**Na obrazovce:**
+- „jen pět set“ × „celých pět set“  _(psací písmo)_
 - podtrženo: „jen“
-- set“  _(psací písmo)_
-- Komunikační perspektiva: úhel  _(text)_
-- pohledu, ze kterého o věci mluvíme.  _(text)_
-- Strategie: postup, kterým  _(text)_
-- mluvčí míří k cíli.  _(text)_
-- Získat souhlas, uklidnit spor,  _(text)_
-- vyhnout se odpovědi. Záleží na cíli a  _(text)_
-- způsobu.  _(text)_
+- Komunikační perspektiva: úhel pohledu,  _(text)_
+- ze kterého o věci mluvíme.  _(text)_
+- Strategie: postup, kterým mluvčí  _(text)_
+- míří k cíli.  _(text)_
+- Cílem je například získat souhlas,  _(text)_
+- uklidnit spor nebo se vyhnout odpovědi.  _(text)_
+- Záleží na cíli a způsobu.  _(text)_
 
 **Hlas** (`hlas/03b-perspektiva.txt`):
 > Důležitá je také komunikační perspektiva, tedy úhel pohledu, ze kterého o věci mluvíme. Výlet stojí jen pět set zní jinak než výlet stojí celých pět set, přestože cena je stejná. A komunikační strategie je postup, kterým mluvčí míří ke svému cíli: chce získat souhlas, uklidnit spor, nebo se vyhnout odpovědi. Strategie sama o sobě není nic nečestného. Záleží na cíli a na způsobu.
 
-## 12. presvedcovani-sipka
+## 13. presvedcovani-sipka
 **Na obrazovce:**
 - (bez textu)
 
-## 13. presvedcovani
+## 14. presvedcovani
 **Na obrazovce:**
 - PŘESVĚDČOVÁNÍ A ARGUMENTACE  _(nadpis v rámečku)_
 - Přesvědčování: ovlivnit  _(text)_
 - rozhodnutí, ale tak, aby se  _(text)_
 - druzí rozhodli sami.  _(text)_
 - Argumentace: uvádím důvody.  _(text)_
-- „Navrhuju Olomouc, protože tam  _(psací písmo)_
+- „Navrhuju Olomouc, protože  _(psací písmo)_
 - podtrženo: „protože“
-- můžeme do muzea a vlak jede  _(psací písmo)_
-- přímo.“  _(psací písmo)_
+- tam můžeme do muzea a vlak  _(psací písmo)_
+- jede přímo.“  _(psací písmo)_
 
 **Hlas** (`hlas/04a-presvedcovani.txt`):
 > Teď se rozhoduje, kam se pojede. Ondra se snaží ostatní přesvědčit, tedy ovlivnit, jak se rozhodnou, ale tak, aby se rozhodli sami a dobrovolně. Pomáhá si argumentací, to znamená, že uvádí důvody: Navrhuju Olomouc, protože tam můžeme do muzea a vlak jede přímo.
 
-## 14. presvedcovani-2
+## 15. presvedcovani-2
 **Na obrazovce:**
 - „A kolik stojí jízdenka?“  _(psací písmo)_
 - Dobrý argument souvisí s  _(text)_
 - tvrzením a dá se ověřit.  _(text)_
 - HLASITOST NENÍ DŮKAZ  _(text)_
-- Chybné argumenty: citové vydírání,  _(text)_
-- falešná autorita, urážka.  _(text)_
+- Chybné argumenty: citové  _(text)_
+- vydírání, falešná autorita,  _(text)_
+- urážka.  _(text)_
 
 **Hlas** (`hlas/04b-presvedcovani.txt`):
 > Ema se zeptá: A kolik stojí jízdenka? A jak dlouho jede vlak? A dělá dobře. Dobrý argument souvisí s tím, co tvrdíme, a dá se ověřit: cena, čas jízdy, otevírací doba. To, že někdo mluví nahlas nebo velmi sebejistě, ještě nic nedokazuje. Chybné jsou naopak argumenty, které místo důvodů nabízejí citové vydírání, falešnou autoritu nebo urážku.
 
-## 15. manipulace-sipka
+## 16. manipulace-sipka
 **Na obrazovce:**
 - (bez textu)
 
-## 16. manipulace
+## 17. manipulace
 **Na obrazovce:**
 - MANIPULACE A ASERTIVITA  _(nadpis v rámečku)_
-- „Jestli s námi nepojedeš, všem  _(psací písmo)_
-- zkazíš výlet.“  _(psací písmo)_
-- Manipulace: skrytý nátlak místo  _(text)_
-- důvodů.  _(text)_
-- Přesvědčování dává důvody a nechává  _(text)_
-- prostor k rozhodnutí. Manipulace ten  _(text)_
-- prostor bere.  _(text)_
-- Obrana: manipulaci poznat, pak se  _(text)_
-- doptat, nevšímat si jí, nebo reagovat  _(text)_
-- asertivně.  _(text)_
+- „Jestli s námi nepojedeš,  _(psací písmo)_
+- všem zkazíš výlet.“  _(psací písmo)_
+- podtrženo: „všem zkazíš výlet“
+- Manipulace: skrytý nátlak  _(text)_
+- místo důvodů.  _(text)_
+- Přesvědčování dává důvody a  _(text)_
+- nechává prostor k rozhodnutí.  _(text)_
+- Manipulace ten prostor bere.  _(text)_
+- Obrana: manipulaci poznat, pak  _(text)_
+- se doptat, nevšímat si jí, nebo  _(text)_
+- reagovat asertivně.  _(text)_
 
 **Hlas** (`hlas/05a-manipulace.txt`):
 > Marek chce jet jinam a sáhne po jiné zbrani: Jestli s námi nepojedeš, všem zkazíš výlet. Tohle není argument. Neříká nic o tom, které místo je lepší, jen tlačí na pocit viny. To je manipulace. Mluvčí skrývá svůj záměr a snaží se druhého ovlivnit, často i proti jeho zájmu. Přesvědčování dává důvody a nechává prostor k rozhodnutí. Manipulace ten prostor bere. Jak se bránit? Nejdřív manipulaci poznat. Pak se lze doptat, nevšímat si jí, nebo reagovat asertivně.
 
-## 17. manipulace-2
+## 18. manipulace-2
 **Na obrazovce:**
 - AGRESE  _(text)_
 - „Ty jsi ale sobec!“  _(psací písmo)_
 - PASIVITA  _(text)_
-- „No… tak dobře, jak chceš.“  _(psací písmo)_
+- „No… tak dobře, jak  _(psací písmo)_
+- chceš.“  _(psací písmo)_
 - ASERTIVITA  _(text)_
 - „Ráda pojedu, ale pojďme  _(psací písmo)_
 - porovnat možnosti.“  _(psací písmo)_
@@ -191,76 +204,81 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/05b-manipulace.txt`):
 > Asertivita znamená prosadit svůj názor přiměřeně a bez útoku na druhé. Ema řekne: Ráda pojedu, ale nechci, abys rozhodoval za všechny. Pojďme porovnat možnosti. Srovnejte to s agresivní odpovědí: Ty jsi ale sobec! Nebo s pasivní: No, tak dobře, jak chceš. Jen asertivní odpověď jasně říká, co Ema chce, a přitom nikoho neuráží.
 
-## 18. presupozice-sipka
+## 19. presupozice-sipka
 **Na obrazovce:**
 - (bez textu)
 
-## 19. presupozice
+## 20. presupozice
 **Na obrazovce:**
 - PRESUPOZICE  _(nadpis v rámečku)_
-- „Kdy konečně přestaneš měnit  _(psací písmo)_
+- „Kdy konečně přestaneš  _(psací písmo)_
 - podtrženo: „přestaneš“
-- místo výletu?“  _(psací písmo)_
-- Presupozice: skrytý předpoklad,  _(text)_
-- který věta podává jako  _(text)_
-- samozřejmý.  _(text)_
-- Tady: že Ondra místo už několikrát  _(text)_
-- měnil.  _(text)_
+- měnit místo výletu?“  _(psací písmo)_
+- Presupozice: skrytý  _(text)_
+- předpoklad, který věta  _(text)_
+- podává jako samozřejmý.  _(text)_
+- Tady: že Ondra místo už  _(text)_
+- několikrát měnil.  _(text)_
 
 **Hlas** (`hlas/06a-presupozice.txt`):
 > Marek to nevzdá a zeptá se Ondry: Kdy konečně přestaneš měnit místo výletu? Na takovou otázku se nedá dobře odpovědět, protože v sobě nese skrytý předpoklad: že Ondra místo už několikrát měnil. Takovému předpokladu se říká presupozice. Je to něco, co věta podává jako samozřejmé, aniž to řekne přímo.
 
-## 20. presupozice-2
+## 21. presupozice-2
 **Na obrazovce:**
-- Test: předpoklad platí, i když větu popřeme.  _(text)_
+- Test: předpoklad platí, i když větu  _(text)_
+- popřeme.  _(text)_
 - „Nepřestal jsi měnit místo.“  _(psací písmo)_
-- Spouštějí ji slova jako „přestat“ nebo „znovu“.  _(text)_
+- Spouštějí ji slova jako „přestat“ nebo  _(text)_
+- „znovu“.  _(text)_
 - „Místo jsem změnil jen jednou.“  _(psací písmo)_
 - podtrženo: „jen jednou“
-- Předpoklad lze vytáhnout na světlo a odmítnout.  _(text)_
+- Předpoklad lze vytáhnout na světlo a  _(text)_
+- odmítnout.  _(text)_
 
 **Hlas** (`hlas/06b-presupozice.txt`):
 > Poznáte ji tak, že platí, i když větu popřeme. Nepřestal jsi měnit místo pořád předpokládá, že jsi ho měnil. Presupozice často spouštějí určitá slova, třeba přestat nebo znovu. Ondra se může ohradit: Místo jsem změnil jen jednou. Tím skrytý předpoklad vytáhne na světlo a může ho odmítnout.
 
-## 21. deixe-sipka
+## 22. deixe-sipka
 **Na obrazovce:**
 - (bez textu)
 
-## 22. deixe
+## 23. deixe
 **Na obrazovce:**
 - REFERENCE A DEIXE  _(nadpis v rámečku)_
-- Reference: slovy odkazujeme na  _(text)_
-- věci, lidi a místa.  _(text)_
+- Reference: slovy odkazujeme  _(text)_
+- na věci, lidi a místa.  _(text)_
 - „Ten autobus“ funguje, jen když  _(text)_
 - posluchač pozná, který autobus.  _(text)_
-- „Sejdeme se tady zítra v osm.“  _(psací písmo)_
+- „Sejdeme se tady zítra v  _(psací písmo)_
 - podtrženo: „tady zítra“
-- Deixe: význam slov jako já, tady,  _(text)_
-- zítra se mění podle toho, kdo, kde a  _(text)_
-- kdy mluví.  _(text)_
+- osm.“  _(psací písmo)_
+- Deixe: význam slov jako já,  _(text)_
+- tady, zítra se mění podle toho,  _(text)_
+- kdo, kde a kdy mluví.  _(text)_
 
 **Hlas** (`hlas/07a-deixe.txt`):
 > Poslední zprávy ve skupině. Když řekneme ten autobus, odkazujeme na konkrétní věc ve světě. Tomu se říká reference. Funguje ale jen tehdy, když posluchač pozná, o který autobus jde. Tereza napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se jim deiktické výrazy.
 
-## 23. deixe-2
+## 24. deixe-2
 **Na obrazovce:**
-- Středem deixe bývá mluvčí. Patří sem i tykání, vykání a  _(text)_
-- oslovení.  _(text)_
+- Středem deixe bývá mluvčí. Patří sem i  _(text)_
+- tykání, vykání a oslovení.  _(text)_
 - „Tam se sejdeme.“  _(psací písmo)_
 - podtrženo: „Tam“
-- Ondra čeká u nádraží, Ema u školy. Kde tedy?  _(text)_
+- Ondra čeká u nádraží, Ema u školy.  _(text)_
+- Kde tedy?  _(text)_
 
 **Hlas** (`hlas/07b-deixe.txt`):
 > Jejich středem bývá mluvčí. Tady je místo, kde stojí Tereza, zítra je den po tom, kdy zprávu píše. Kdo si ji přečte až druhý den, přijde o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, vykání nebo oslovení pane řediteli. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra čeká u nádraží, Ema u školy. Kde tedy?
 
-## 24. zaver
+## 25. zaver
 **Na obrazovce:**
 - podtrženo: „zima“
 
 **Hlas** (`hlas/08a-zaver.txt`):
 > Vraťme se do třídy, kde Tereza řekla: Je tu zima. Teď už víme, že taková věta může popisovat počasí, být prosbou, nebo třeba ironickou poznámkou. Rozhoduje situace, vztah mezi mluvčími a jejich záměr.
 
-## 25. zaver-2
+## 26. zaver-2
 **Na obrazovce:**
 - CO SI ODNÉST  _(nadpis v rámečku)_
 - KDO?  _(text)_
@@ -273,11 +291,11 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/08b-zaver.txt`):
 > Pragmatika nám pomáhá rozumět nejen slovům, ale i tomu, co jimi lidé dělají a jak spolu význam vytvářejí. Až příště uslyšíte nějakou větu, zkuste si všimnout nejen toho, co říká, ale také kdo ji říká, komu, kdy a proč.
 
-## 26. prehled
+## 27. prehled
 **Na obrazovce:**
 - (bez textu)
 
-## 27. konec
+## 28. konec
 **Na obrazovce:**
 - Děkuji za pozornost  _(text)_
 - Zdroj: Lucie Saicová Římalová, Pragmatika (Karolinum, 2014)  _(text)_
@@ -285,4 +303,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 488, v mluveném slově: 1025.
+Celkem slov na obrazovce: 493, v mluveném slově: 1025.
