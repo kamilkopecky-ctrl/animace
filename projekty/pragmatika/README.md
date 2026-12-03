@@ -1,6 +1,6 @@
 # Pragmatika češtiny
 
-- **Stav:** rozpracováno – rozšířená verze (cca 10–11 min), čeká na Kamilovo schválení; **hlas namluven**
+- **Stav:** rozpracováno – rozšířená verze (cca 10–11 min), **schváleno, video hotové** (`video/pragmatika-cestiny.mp4`, 11:20), popis pro YouTube v `youtube-popis.md`; **hlas namluven**
   (20 úseků, Eleven v4, cca 8 min mluveného slova), hudba Learning Together.
 - **Zdroj obsahu:** Lucie Saicová Římalová, Pragmatika (Karolinum 2014),
   https://ucjtk.ff.cuni.cz/wp-content/uploads/sites/57/2015/11/pragmatika.pdf
@@ -20,7 +20,8 @@
 | `TEXTY.md` | přehled textů po záběrech |
 | `hlas/` | texty k namluvení + nahrávky (20 úseků) |
 | `obrazky/` | komiksové obrázky z Drive (`pragmatika-*.png`) a Kamilova fotka, oříznuté do WebP, + tahy ruky `.tahy.json` |
-| `video/` | hotové MP4 (zatím žádné) |
+| `video/` | hotové MP4 |
+| `youtube-popis.md` | název, popis s kapitolami, zdroje a štítky pro YouTube |
 
 ## Změny 3. 12. večer (Kamil je omylem zadával v obecném chatu – přeneseno sem)
 - Mapa (slajd 14): špendlík Olomouce přesunut z Čech na Moravu (`obrazky/mapa-olomouc.webp`, na Drive zůstal původní).

@@ -15,6 +15,7 @@ mluvené slovo (ElevenLabs) a hudba v pozadí (Suno). Obrázky připravuje ChatG
 | `sablona/` + `tools/nova_animace.sh <nazev>` | šablona nové animace (navrh.py s automatickou mapou, README se seznamem obrázků) |
 | `assets/hudba/` | hudba na pozadí (Suno), ve scéně klíč `hudba` (soubor, hlasitost, pod_hlasem) |
 | `tools/tts.py` | namluvení textů přes ElevenLabs |
+| `tools/video.py` | výroba MP4 z náhledu: `./tools/nahled.sh <p> <slozka>` → `python3 tools/video.py <slozka> projekty/<p>/video/<p>.mp4` (virtuální čas, snímek po snímku, hlas + hudba se ztišením; 11 min videa ≈ 17 min) |
 | `tools/prehled_textu.py` | přehled textů animace po záběrech → `projekty/<nazev>/TEXTY.md` (v editoru tlačítko Texty) |
 | `.github/workflows/hlas.yml` | automatické namlouvání na GitHubu |
 
