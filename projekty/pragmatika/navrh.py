@@ -421,8 +421,11 @@ zx, zy = CX + gx * DX, CY + gy * DY
 zaver = [add(id="zaver-nadpis", typ="ramecek", text="ZAPAMATUJME SI", x=zx, y=zy - 380, sirka=660, vyska=100, vel=54,
              barva=HNEDA, tloustka=4)]
 for i, (slovo, barva) in enumerate([("KDO?", ORANZ), ("KOMU?", MODRA), ("KDY?", ZELENA), ("PROČ?", RUZOVA)]):
-    zaver.append(add(id=f"zaver-{i + 1}", typ="text", text=slovo, x=zx - 330 + (i % 2) * 660, y=zy - 140 + (i // 2) * 170,
+    zaver.append(add(id=f"zaver-{i + 1}", typ="text", text=slovo, x=zx - 450 + (i % 2) * 900, y=zy - 140 + (i // 2) * 170,
                      pismo="nadpis", vel=110, barva=barva))
+tw_, th_ = velikost_obrazku("obrazky/tereza-prezentuje.webp", 520, 440)
+zaver.insert(2, add(id="zaver-tereza", typ="obrazek", soubor="obrazky/tereza-prezentuje.webp", x=zx, y=zy - 40, sirka=tw_,
+                    vyska=th_))
 zaver.append(add(id="zaver-veta", typ="text", text="Všímejte si nejen toho, co věta říká,", x=zx, y=zy + 230,
                  pismo="text", vel=44, barva=INK))
 zaver.append(add(id="zaver-veta2", typ="text", text="ale i kdo ji říká, komu, kdy a proč.", x=zx, y=zy + 295,
