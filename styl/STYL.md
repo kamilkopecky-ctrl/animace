@@ -21,7 +21,7 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
 - Ruka přichází zprava dole a její oříznutý okraj musí být vždy mimo záběr.
 
 ## Písma (Google Fonts, s češtinou)
-- Nadpisy: **Baloo 2 ExtraBold** (nebo Rubik Black), u pruhů VERZÁLKAMI.
+- Nadpisy: **Baloo Da 2 ExtraBold** (nebo Rubik Black), u pruhů VERZÁLKAMI.
 - Text: **Rubik** Regular / Medium, černě.
 - Ukázkové „psané“ věty: Caveat. Podpis „KK“: Atma.
 
