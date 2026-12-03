@@ -66,6 +66,10 @@ vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá
 | přejezd kamery | 1 s | |
 U nás se časování navíc řídí hlasem (ElevenLabs vrací časy slov).
 
+**Tempo musí umožnit pohodlné čtení** (Kamil, 3. 12.): text se nepíše rychleji, než je přirozené
+(kreslení se při hlasu nezrychlí pod 0,8× běžné rychlosti), a po dopsání záběru obraz stojí aspoň
+0,3 s na každé slovo v záběru (minimálně 2 s), i když hlas už skončil. Teprve pak kamera jede dál.
+
 ## Obrázky
 **Preferovat dostatek obrázků – animace nesmí být jen textová.** Každá kapitola aspoň jedna ilustrace,
 příklady s malými obrázky, výrazná ústřední ilustrace v úvodu (jako v Kamilových mapách).
