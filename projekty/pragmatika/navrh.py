@@ -264,7 +264,9 @@ KAPITOLY = [
                        ("pr", "„Sejdeme se tady zítra v osm.“", "tady zítra"),
                        ("def", "Deixe: význam slov jako já, tady, zítra se mění podle toho, kdo, kde a kdy mluví.")],
                 obrazek="obrazky/kalendar-hodiny.webp"),
-         b=dict(texty=[("def", "Středem deixe bývá mluvčí: tady = kde je Tereza, zítra = den po její zprávě."),
+         b=dict(texty=[("tx", "Středem deixe bývá mluvčí, v našem příkladu Tereza."),
+                       ("def", "„tady“ = kde je Tereza, když zprávu píše"),
+                       ("def", "„zítra“ = den po tom, co zprávu napsala"),
                        ("def", "Patří sem i tykání, vykání a oslovení."),
                        ("pr", "„Tam se sejdeme.“", "Tam"),
                        ("tx", "Ondra čeká u nádraží, Ema u školy. Kde tedy?")],
@@ -452,7 +454,7 @@ for hid, text in HLAS.items():
 
 # --- Deixe: příklady slov (já, tady, zítra) barevně, ať je jasné, že jde o příklady ---
 for _p in prvky:
-    if _p["id"].startswith(("deixe-a-t5", "deixe-b-t1")):
+    if _p["id"].startswith(("deixe-a-t5", "deixe-b-t2", "deixe-b-t3")):
         _z = [w for w in ("já", "tady", "zítra") if w in _p["text"]]
         if _z:
             _p.update(zvyrazni=_z, barva_zvyrazneni=TYRKYS)

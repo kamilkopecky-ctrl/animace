@@ -277,8 +277,10 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 
 ## 25. deixe-2
 **Na obrazovce:**
-- Středem deixe bývá mluvčí: tady = kde je  _(text)_
-- Tereza, zítra = den po její zprávě.  _(text)_
+- Středem deixe bývá mluvčí, v našem  _(text)_
+- příkladu Tereza.  _(text)_
+- „tady“ = kde je Tereza, když zprávu píše  _(text)_
+- „zítra“ = den po tom, co zprávu napsala  _(text)_
 - Patří sem i tykání, vykání a oslovení.  _(text)_
 - „Tam se sejdeme.“  _(psací písmo)_
 - podtrženo: „Tam“
@@ -320,4 +322,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 521, v mluveném slově: 1078.
+Celkem slov na obrazovce: 530, v mluveném slově: 1078.
