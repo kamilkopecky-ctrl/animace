@@ -302,8 +302,8 @@ let paused=false,pAt=0,pSum=0;
 function clk(){return (paused?pAt:performance.now())-pSum}
 function tw(ms,f){const tok=T;return new Promise((res,rej)=>{const t0=clk();(function s(){if(tok!==T)return rej('stop');const k=Math.min(1,(clk()-t0)/ms);f(k);k<1?requestAnimationFrame(s):res()})()})}
 function wait(ms){return tw(ms,()=>{})}
-let handAt=null,drawing=false;const PH=[0,1,2,3,4,5].map(()=>Math.random()*6.28);
-function shake(){const t=performance.now()/1000,a=(S.chveni_ruky??1)*(drawing?1:0.25);
+let handAt=null,drawing=false,psani=false;const PH=[0,1,2,3,4,5].map(()=>Math.random()*6.28);
+function shake(){const t=performance.now()/1000,a=(S.chveni_ruky??1)*(drawing?(psani?0.35:1):0.25);
  return{x:a*(Math.sin(t*9.1+PH[0])*0.6+Math.sin(t*15.7+PH[1])*0.4),y:a*(Math.sin(t*8.3+PH[2])*0.6+Math.sin(t*13.9+PH[3])*0.4),r:a*0.5*(Math.sin(t*6.7+PH[4])+Math.sin(t*11.3+PH[5])*0.5)}}
 function handTo(wx,wy){const sw=stage.clientWidth,sh=stage.clientHeight,info=RUKY[S.ruka].web;const sx=(wx-view.x)/view.w*sw,sy=(wy-view.y)/(view.w*9/16)*sh;
  const s=Math.max(sw*(S.velikost_ruky||0.32)/info.sirka,(sh-sy+sh*0.03)/(info.vyska-info.hrot.y));rukaImg.style.width=(info.sirka*s)+'px';
@@ -323,7 +323,7 @@ function glyphPts(ch,i){const d=ch.normalize('NFD'),b=d[0],lo=b.toLowerCase(),di
  else if(lo==='i')P=[[.4,.46],[.5,.8]];
  else P=[[.1,.8],[.22,.46],[.5,.52],[.55,.8],[.72,.46],[.9,.8]];
  if(dia)P=P.concat([[.5,.3],[.68,.14]]);
- return P.map(([x,y],j)=>[x+(rnd(i,j)-.5)*.16,y+(rnd(i,j+9)-.5)*.12])}
+ return P.map(([x,y],j)=>[.5+(x-.5)*.75+(rnd(i,j)-.5)*.08,.6+(y-.6)*.5+(rnd(i,j+9)-.5)*.06])}
 function glyphPlan(q){const e=q.e,n=e.getNumberOfChars(),wm=W.getCTM().inverse().multiply(e.getCTM()),C=[];let tot=0;
  for(let i=0;i<n;i++){let r;try{r=e.getExtentOfChar(i)}catch{continue}const a=new DOMPoint(r.x,r.y).matrixTransform(wm),c=new DOMPoint(r.x+r.width,r.y+r.height).matrixTransform(wm);
   const w=Math.max(1,c.x-a.x);C.push({x:a.x,y:a.y,w,h:c.y-a.y,P:glyphPts(e.textContent[i]||' ',i),s:tot});tot+=w}
@@ -337,7 +337,7 @@ async function drawPart(q,ms){const s=partStart(q);await travel(s.x,s.y);drawing
 async function drawPart2(q,ms){
  if(q.k==='path')await tw(ms,k=>{setPart(q,k);const p=wpt(q.e,q.L*k);handTo(p.x,p.y)});
  else if(q.k==='img'){const b=q.b;await tw(ms,k=>{setPart(q,k);if(k<0.88){const R=q.L*k/0.88;let m=q.mps[0];for(const x of q.mps)if(x.start<=R)m=x;const p=wpt(m.el,Math.min(m.L,R-m.start),q.e);handTo(p.x,p.y)}else{const u=(k-0.88)/0.12;handTo(b.x+b.width*(0.08+0.84*u),b.y+b.height*(0.5+0.42*Math.sin(u*Math.PI*5)))}})}
- else if(q.k==='text'){const G=glyphPlan(q);await tw(ms,k=>{setPart(q,k);const p=glyphAt(G,k);handTo(p.x,p.y)})}
+ else if(q.k==='text'){const G=glyphPlan(q);psani=true;try{await tw(ms,k=>{setPart(q,k);const p=glyphAt(G,k);handTo(p.x,p.y)})}finally{psani=false}}
  else{const b=q.e.getBBox();await tw(ms,k=>{setPart(q,k);handTo(b.x+q.w*k,b.y+b.height*(0.5+0.35*Math.sin(k*Math.PI*6)))})}}
 async function moveCam(c,ms){handOut();const a={...view};await tw(ms,k=>{k=ez(k);setView({x:a.x+(c.x-a.x)*k,y:a.y+(c.y-a.y)*k,w:a.w+(c.w-a.w)*k})})}
 let audio=null,running=false;

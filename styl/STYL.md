@@ -12,7 +12,7 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
 - **Cíl (jako ve VideoScribe):** ruka na výšku s celým předloktím až k lokti, tak velká, že předloktí vždy
   odchází spodním okrajem obrazu – konec ruky nesmí být nikdy vidět. Ruka se nikdy nenatahuje ani nedokresluje.
 - Ruce z knihovny VideoScribe (Rosie, Matt) nepoužívat – licence platí jen pro VideoScribe.
-- Při kreslení se ruka maličko třese (chvění kolem hrotu, čára zůstává čistá); síla `chveni_ruky` ve scéně, výchozí 1.
+- Při kreslení se ruka maličko třese (chvění kolem hrotu, čára zůstává čistá); síla `chveni_ruky` ve scéně, výchozí 1. Při psaní textu je chvění i pohyb pera po písmenech tlumené (Kamil 3. 12.: „hrozně moc se klepe“), obrázky se kreslí hrubším pohybem.
 - **Výchozí ruka: `assets/ruka-pero2.png`** (bílé pero, předloktí končí spodním okrajem obrázku), velikost
   `velikost_ruky` 0.54 (šířka obrázku jako podíl šířky obrazu) = předloktí odchází spodem, i když hrot je u horního okraje.
 - Stejně stavěná tužka `assets/ruka-tuzka2.png` a fix `assets/ruka-fix2.png` (stejná velikost 0.54; u fixu je hrot uprostřed zaobleného konce plsti).
