@@ -21,6 +21,8 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
   (nejdřív hledat v databance na Drive, zbytek zadat Kamilovi do ChatGPT).
 - **Délka animace aspoň 5 minut** (Kamil, 3. 12.). Pro plán: cca 650–750 slov mluveného slova,
   6–10 kapitol, 80–150 prvků (jako Kamilovy animace 5–8 min). Editor ukazuje celkovou délku a varuje pod 5:00.
+  Témata **rozepsat**, ať vydají na 5 minut: víc kapitol a podkapitol, víc příkladů, podrobnější vysvětlení –
+  ale jen z obsahu zdroje. Když zdroj na 5 minut nestačí, říct to Kamilovi a požádat o další materiál (nevymýšlet).
 - Obsah ber jen ze zadaného zdroje; nic nevymýšlej. Zkracovat smíš, přidávat ne.
 - Videa pro E-Bezpečí: v závěru hlavní odkaz tématu a pracoviště („E-Bezpečí, pracoviště Institutu výzkumu
   a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, Pedagogická fakulta Univerzity Palackého

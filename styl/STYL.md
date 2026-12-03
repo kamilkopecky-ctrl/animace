@@ -55,6 +55,10 @@ vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá
   – drží se slov, posouvá se s textem.
 - Spojnice rovné, jen mírně zvlněné, ne do oblouku (`vlnka(x1, y, x2)` v `navrh.py`).
 
+## Délka
+**Animace aspoň 5 minut** (Kamil, 3. 12.) – téma rozepsat do hloubky: víc kapitol (6–10), víc příkladů,
+podrobnější vysvětlení. Orientačně 650–750 slov mluveného slova, 80–150 prvků.
+
 ## Časování (orientačně)
 | Prvek | kreslení | pauza |
 |---|---|---|
