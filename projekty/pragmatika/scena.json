@@ -13,27 +13,13 @@
  "prejezd": 1.0,
  "prvky": [
   {
-   "id": "bubliny",
-   "typ": "kresba",
+   "id": "uvod-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/uvod.webp",
    "x": 1600,
-   "y": 660,
-   "mer": 1.5,
-   "cary": [
-    {
-     "d": "M-145.0 -95.0 h150 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-80 l-40 35 v-35 h-30 a20 20 0 0 1 -20 -20 v-70 a20 20 0 0 1 20 -20 Z"
-    },
-    {
-     "d": "M-130 -55 h120 M-130 -25 h80",
-     "barva": "#f15a29"
-    },
-    {
-     "d": "M25.0 20.0 h130 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-30 v35 l-40 -35 h-60 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20 Z"
-    },
-    {
-     "d": "M40 55 h100 M40 85 h60",
-     "barva": "#507dbf"
-    }
-   ]
+   "y": 640,
+   "sirka": 470,
+   "vyska": 480
   },
   {
    "id": "nadpis",
@@ -107,27 +93,13 @@
    "barva": "#f15a29"
   },
   {
-   "id": "kontext-ikona",
-   "typ": "kresba",
+   "id": "kontext-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/kontext.webp",
    "x": 700,
-   "y": 928,
-   "mer": 0.9,
-   "cary": [
-    {
-     "d": "M-60 40 c-50 -60 -50 -110 0 -110 c50 0 50 50 0 110 Z"
-    },
-    {
-     "d": "M-76 -35 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0",
-     "barva": "#f15a29"
-    },
-    {
-     "d": "M20 -15 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0"
-    },
-    {
-     "d": "M70 -15 v-32 M70 -15 h24",
-     "barva": "#f15a29"
-    }
-   ]
+   "y": 1009,
+   "sirka": 300,
+   "vyska": 383
   },
   {
    "id": "kontext-podtrh",
@@ -186,24 +158,13 @@
    "barva": "#507dbf"
   },
   {
-   "id": "mluvni-akty-ikona",
-   "typ": "kresba",
+   "id": "mluvni-akty-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/mluvni-akty.webp",
    "x": 2500,
-   "y": 953,
-   "mer": 0.9,
-   "cary": [
-    {
-     "d": "M-90.0 -65.0 h180 a20 20 0 0 1 20 20 v90 a20 20 0 0 1 -20 20 h-110 l-40 35 v-35 h-30 a20 20 0 0 1 -20 -20 v-90 a20 20 0 0 1 20 -20 Z"
-    },
-    {
-     "d": "M0 -40 v45",
-     "barva": "#507dbf"
-    },
-    {
-     "d": "M-6 30 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0",
-     "barva": "#507dbf"
-    }
-   ]
+   "y": 1026,
+   "sirka": 380,
+   "vyska": 366
   },
   {
    "id": "spoluprace-sipka",
@@ -255,41 +216,13 @@
    "barva": "#1a1a1a"
   },
   {
-   "id": "spoluprace-ikona",
-   "typ": "kresba",
+   "id": "spoluprace-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/podane-ruce.webp",
    "x": 2500,
-   "y": 1842,
-   "mer": 0.9,
-   "cary": [
-    {
-     "d": "M-80 -60 l10 12 l20 -24",
-     "barva": "#5fbb46"
-    },
-    {
-     "d": "M-80 -20 l10 12 l20 -24",
-     "barva": "#5fbb46"
-    },
-    {
-     "d": "M-80 20 l10 12 l20 -24",
-     "barva": "#5fbb46"
-    },
-    {
-     "d": "M-80 60 l10 12 l20 -24",
-     "barva": "#5fbb46"
-    },
-    {
-     "d": "M-35 -60 h120"
-    },
-    {
-     "d": "M-35 -20 h90"
-    },
-    {
-     "d": "M-35 20 h120"
-    },
-    {
-     "d": "M-35 60 h90"
-    }
-   ]
+   "y": 1830,
+   "sirka": 420,
+   "vyska": 197
   },
   {
    "id": "spoluprace-podtrh",
@@ -348,26 +281,13 @@
    "barva": "#1a1a1a"
   },
   {
-   "id": "zdvorilost-ikona",
-   "typ": "kresba",
+   "id": "zdvorilost-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/srdce.webp",
    "x": 700,
-   "y": 1858,
-   "mer": 0.9,
-   "cary": [
-    {
-     "d": "M-75 0 a75 75 0 1 0 150 0 a75 75 0 1 0 -150 0"
-    },
-    {
-     "d": "M-32 -20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"
-    },
-    {
-     "d": "M20 -20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"
-    },
-    {
-     "d": "M-35 20 Q0 55 35 20",
-     "barva": "#ee3483"
-    }
-   ]
+   "y": 1882,
+   "sirka": 300,
+   "vyska": 269
   },
   {
    "id": "zdvorilost-podtrh",
@@ -429,12 +349,12 @@
    "id": "uvod",
    "hlas": "00-uvod",
    "kamera": {
-    "x": 900,
-    "y": 406,
-    "w": 1400
+    "x": 820,
+    "y": 346,
+    "w": 1560
    },
    "prvky": [
-    "bubliny",
+    "uvod-obr",
     "nadpis",
     "podnadpis"
    ]
@@ -455,9 +375,9 @@
    "id": "kontext",
    "hlas": "01-kontext",
    "kamera": {
-    "x": 75,
-    "y": 328,
-    "w": 1250
+    "x": -56,
+    "y": 390,
+    "w": 1513
    },
    "prvky": [
     "kontext-pruh",
@@ -465,7 +385,7 @@
     "kontext-r2",
     "kontext-r3",
     "kontext-podtrh",
-    "kontext-ikona"
+    "kontext-obr"
    ]
   },
   {
@@ -484,16 +404,16 @@
    "id": "mluvni-akty",
    "hlas": "02-mluvni-akty",
    "kamera": {
-    "x": 1875,
-    "y": 328,
-    "w": 1250
+    "x": 1736,
+    "y": 390,
+    "w": 1527
    },
    "prvky": [
     "mluvni-akty-pruh",
     "mluvni-akty-r1",
     "mluvni-akty-r2",
     "mluvni-akty-r3",
-    "mluvni-akty-ikona"
+    "mluvni-akty-obr"
    ]
   },
   {
@@ -513,7 +433,7 @@
    "hlas": "03-spoluprace",
    "kamera": {
     "x": 1875,
-    "y": 1258,
+    "y": 1293,
     "w": 1250
    },
    "prvky": [
@@ -522,7 +442,7 @@
     "spoluprace-r2",
     "spoluprace-r3",
     "spoluprace-podtrh",
-    "spoluprace-ikona"
+    "spoluprace-obr"
    ]
   },
   {
@@ -541,9 +461,9 @@
    "id": "zdvorilost",
    "hlas": "04-zdvorilost",
    "kamera": {
-    "x": 75,
-    "y": 1258,
-    "w": 1250
+    "x": 45,
+    "y": 1320,
+    "w": 1310
    },
    "prvky": [
     "zdvorilost-pruh",
@@ -551,16 +471,16 @@
     "zdvorilost-r2",
     "zdvorilost-r3",
     "zdvorilost-podtrh",
-    "zdvorilost-ikona"
+    "zdvorilost-obr"
    ]
   },
   {
    "id": "prehled",
    "hlas": "05-zaver",
    "kamera": {
-    "x": 0,
-    "y": 0,
-    "w": 3200
+    "x": -300,
+    "y": 10,
+    "w": 3800
    },
    "prvky": [
     "podtrzeni"

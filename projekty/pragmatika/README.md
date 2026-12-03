@@ -10,5 +10,5 @@
 | `navrh.py` | první návrh plátna → `scena.json` |
 | `scena.json` | scéna pro editor a přehrávač |
 | `hlas/` | texty k namluvení, MP3 a časy znaků z ElevenLabs |
-| `obrazky/` | obrázky (zatím žádné, ikony jsou kreslené čarami ve scéně) |
+| `obrazky/` | komiksové obrázky z Drive (složka animace, `pragmatika-*.png`), oříznuté a zmenšené do WebP: uvod, kontext, mluvni-akty, podane-ruce (spolupráce), srdce (zdvořilost) |
 | `video/` | hotové MP4 (zatím žádné) |

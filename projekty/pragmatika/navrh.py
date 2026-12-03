@@ -48,19 +48,14 @@ def bublina(cx, cy, w, h, ocasek=1):
     return d
 
 
-# --- střed: dvě řečové bubliny ---
-add(id="bubliny", typ="kresba", x=1600, y=660, mer=1.5, cary=[
-    {"d": bublina(-70, -40, 190, 110, 1)},
-    {"d": "M-130 -55 h120 M-130 -25 h80", "barva": ORANZ},
-    {"d": bublina(90, 70, 170, 100, -1)},
-    {"d": "M40 55 h100 M40 85 h60", "barva": MODRA},
-])
+# --- střed: úvodní obrázek ---
+add(id="uvod-obr", typ="obrazek", soubor="obrazky/uvod.webp", x=1600, y=640, sirka=470, vyska=480)
 add(id="nadpis", typ="ramecek", text="PRAGMATIKA", x=1600, y=1000, sirka=880, vyska=170, vel=110, barva=INK, tloustka=5)
 add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=1600, y=1150, pismo="text", vel=44, barva=INK)
 
 # --- kapitoly ---
 KAP = [
-    dict(k="kontext", x=700, y=450, barva=ORANZ, nadpis="KONTEXT", sipka="M1300 780 Q1160 560 950 470",
+    dict(k="kontext", obr=("obrazky/kontext.webp", 300, 383), x=700, y=450, barva=ORANZ, nadpis="KONTEXT", sipka="M1300 780 Q1160 560 950 470",
          ikona=[  # špendlík na mapě + hodiny
              {"d": "M-60 40 c-50 -60 -50 -110 0 -110 c50 0 50 50 0 110 Z"},
              {"d": kruh(-60, -35, 16), "barva": ORANZ},
@@ -70,7 +65,7 @@ KAP = [
          radky=[("def", "Význam slov závisí na tom, kdo mluví, kde a kdy."),
                 ("def", "Tomuto jevu se říká deixe."),
                 ("psane", "„tady“, „my“, „už běžím“")], podtrh=(2, "deixe")),
-    dict(k="mluvni-akty", x=2500, y=450, barva=MODRA, nadpis="MLUVNÍ AKTY", sipka="M1900 780 Q2040 560 2250 470",
+    dict(k="mluvni-akty", obr=("obrazky/mluvni-akty.webp", 380, 366), x=2500, y=450, barva=MODRA, nadpis="MLUVNÍ AKTY", sipka="M1900 780 Q2040 560 2250 470",
          ikona=[  # bublina s vykřičníkem
              {"d": bublina(0, 0, 220, 130, 1)},
              {"d": "M0 -40 v45", "barva": MODRA}, {"d": kruh(0, 30, 6), "barva": MODRA},
@@ -78,7 +73,7 @@ KAP = [
          radky=[("def", "Mluvením také jednáme: slibujeme, prosíme, žádáme."),
                 ("psane", "„Slibuji, že přijdu.“"),
                 ("psane", "„Můžeš mi podat sůl?“")]),
-    dict(k="spoluprace", x=2500, y=1380, barva=ZELENA, nadpis="SPOLUPRÁCE",
+    dict(k="spoluprace", obr=("obrazky/podane-ruce.webp", 420, 197), x=2500, y=1380, barva=ZELENA, nadpis="SPOLUPRÁCE",
          sipka="M2020 1110 Q2100 1260 2250 1330",
          ikona=[  # seznam se čtyřmi zaškrtnutími (4 maximy)
              *[{"d": f"M-80 {-60 + i * 40} l10 12 l20 -24", "barva": ZELENA} for i in range(4)],
@@ -88,7 +83,7 @@ KAP = [
                 ("text", "Množství, pravdivost, relevance, způsob"),
                 ("def", "Co sdělíme nad rámec doslovného významu, je implikatura.")],
          podtrh=(3, "implikatura")),
-    dict(k="zdvorilost", x=700, y=1380, barva=RUZOVA, nadpis="ZDVOŘILOST",
+    dict(k="zdvorilost", obr=("obrazky/srdce.webp", 300, 269), x=700, y=1380, barva=RUZOVA, nadpis="ZDVOŘILOST",
          sipka="M1180 1110 Q1100 1260 950 1330",
          ikona=[  # usměvavý obličej
              {"d": kruh(0, 0, 75)},
@@ -113,7 +108,9 @@ for c in KAP:
         add(id=f"{k}-r{i + 1}", typ="text", text=t, x=c["x"], y=round(y),
             pismo="text" if pismo == "def" else pismo, vel=vel, barva=c["barva"] if pismo == "psane" else INK)
         y += 20 if pismo == "def" else 10
-    add(id=f"{k}-ikona", typ="kresba", x=c["x"], y=round(y + 150), mer=0.9, cary=c["ikona"])
+    f, w, h = c["obr"]
+    c["dole"] = round(y + 40 + h)
+    add(id=f"{k}-obr", typ="obrazek", soubor=f, x=c["x"], y=round(y + 40 + h / 2), sirka=w, vyska=h)
     if c.get("podtrh"):
         r, slova = c["podtrh"]
         add(id=f"{k}-podtrh", typ="podtrzeni", k=f"{k}-r{r}", cast=slova, barva=c["barva"])
@@ -131,14 +128,15 @@ def kam(cx, cy, w):
 
 
 PREHLED = {"x": 300, "y": 120, "w": 2600}
-zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 800, 1400), "prvky": ["bubliny", "nadpis", "podnadpis"]}]
+zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 785, 1560), "prvky": ["uvod-obr", "nadpis", "podnadpis"]}]
 for i, c in enumerate(KAP, 1):
     k = c["k"]
     zabery.append({"id": f"{k}-sipka", "kamera": PREHLED, "prvky": [f"{k}-sipka"], "pauza": 0.3})
-    zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], c["y"] + 230, 1250),
+    hore, dole = c["y"] - 60, c["dole"] + 40
+    zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], (hore + dole) / 2, max(1250, round((dole - hore) * 16 / 9))),
                    "prvky": [f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]
-                   + ([f"{k}-podtrh"] if c.get("podtrh") else []) + [f"{k}-ikona"]})
-zabery.append({"id": "prehled", "hlas": "05-zaver", "kamera": {"x": 0, "y": 0, "w": 3200}, "prvky": ["podtrzeni"]})
+                   + ([f"{k}-podtrh"] if c.get("podtrh") else []) + [f"{k}-obr"]})
+zabery.append({"id": "prehled", "hlas": "05-zaver", "kamera": {"x": -300, "y": 10, "w": 3800}, "prvky": ["podtrzeni"]})
 zabery.append({"id": "konec", "kamera": kam(4000, 960, 1250), "prvky": ["konec-diky", "konec-zdroj", "konec-yt", "konec-kk"], "pauza": 3})
 
 scena = {
