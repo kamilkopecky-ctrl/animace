@@ -37,25 +37,20 @@ def add(**p):
 
 
 # --- střed ---
-add(id="zamek", typ="kresba", x=1600, y=650, mer=2.2, cary=[
-    {"d": "M-75 -5 h150 v115 h-150 Z"},
-    {"d": "M-48 -5 v-45 a48 48 0 0 1 96 0 v45"},
-    {"d": kruh(0, 38, 13), "barva": ORANZ},
-    {"d": "M0 51 v28", "barva": ORANZ},
-])
+add(id="uvod-obr", typ="obrazek", soubor="obrazky/uvod.webp", x=1600, y=720, sirka=640, vyska=360)
 add(id="nadpis", typ="ramecek", text="SILNÉ HESLO", x=1600, y=1000, sirka=900, vyska=170, vel=110, barva=INK, tloustka=5)
 add(id="podnadpis", typ="text", text="Jak ochránit svůj účet?", x=1600, y=1150, pismo="text", vel=44, barva=INK)
 
 # --- kapitoly ---
 KAP = [
-    dict(k="delka", x=700, y=450, barva=ORANZ, nadpis="DÉLKA", sipka="M1290 650 Q1100 570 950 470",
+    dict(k="delka", x=700, y=450, barva=ORANZ, nadpis="DÉLKA", sipka="M1260 650 Q1080 570 950 470",
          ikona=[
              {"d": "M-130 -35 h260 v70 h-260 Z"},
              *[{"d": kruh(-95 + i * 38, 0, 9), "barva": ORANZ} for i in range(6)],
              {"d": "M-130 65 h260"}, {"d": "M-112 53 l-18 12 l18 12"}, {"d": "M112 53 l18 12 l-18 12"},
          ],
          radky=[("def", "Čím delší heslo, tím hůř se prolamuje."), ("text", "Aspoň 12 znaků, ideálně víc.")], podtrh=(2, "12 znaků")),
-    dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1910 650 Q2080 570 2220 470",
+    dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1940 650 Q2100 570 2220 470",
          ikona=[
              {"d": "M-110 -70 h220 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-130 l-45 38 v-38 h-45 "
                    "a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20 Z"},
@@ -112,7 +107,7 @@ def kam(cx, cy, w):
 
 
 PREHLED = {"x": 300, "y": 120, "w": 2600}
-zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 800, 1400), "prvky": ["zamek", "nadpis", "podnadpis"]}]
+zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 800, 1400), "prvky": ["uvod-obr", "nadpis", "podnadpis"]}]
 for i, c in enumerate(KAP, 1):
     k = c["k"]
     zabery.append({"id": f"{k}-sipka", "kamera": PREHLED, "prvky": [f"{k}-sipka"], "pauza": 0.3})

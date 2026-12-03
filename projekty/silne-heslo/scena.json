@@ -13,27 +13,13 @@
  "prejezd": 1.0,
  "prvky": [
   {
-   "id": "zamek",
-   "typ": "kresba",
+   "id": "uvod-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/uvod.webp",
    "x": 1600,
-   "y": 650,
-   "mer": 2.2,
-   "cary": [
-    {
-     "d": "M-75 -5 h150 v115 h-150 Z"
-    },
-    {
-     "d": "M-48 -5 v-45 a48 48 0 0 1 96 0 v45"
-    },
-    {
-     "d": "M-13 38 a13 13 0 1 0 26 0 a13 13 0 1 0 -26 0",
-     "barva": "#f15a29"
-    },
-    {
-     "d": "M0 51 v28",
-     "barva": "#f15a29"
-    }
-   ]
+   "y": 720,
+   "sirka": 640,
+   "vyska": 360
   },
   {
    "id": "nadpis",
@@ -60,7 +46,7 @@
   {
    "id": "delka-sipka",
    "typ": "sipka",
-   "d": "M1290 650 Q1100 570 950 470",
+   "d": "M1260 650 Q1080 570 950 470",
    "tloustka": 10,
    "barva": "#1a1a1a"
   },
@@ -151,7 +137,7 @@
   {
    "id": "veta-sipka",
    "typ": "sipka",
-   "d": "M1910 650 Q2080 570 2220 470",
+   "d": "M1940 650 Q2100 570 2220 470",
    "tloustka": 10,
    "barva": "#1a1a1a"
   },
@@ -388,7 +374,7 @@
     "w": 1400
    },
    "prvky": [
-    "zamek",
+    "uvod-obr",
     "nadpis",
     "podnadpis"
    ]

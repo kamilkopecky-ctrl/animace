@@ -10,5 +10,5 @@
 | `navrh.py` | první návrh plátna → `scena.json` |
 | `scena.json` | scéna pro editor a přehrávač |
 | `hlas/` | texty k namluvení, MP3 a časy znaků z ElevenLabs |
-| `obrazky/` | obrázky (zatím žádné, ikony jsou kreslené čarami ve scéně) |
+| `obrazky/` | `uvod.webp` (ilustrace z projektu prevence E-Bezpečí, jen pro vyzkoušení kreslení obrázků) + `uvod.tahy.json` |
 | `video/` | hotové MP4 (zatím žádné) |
