@@ -22,7 +22,7 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
 
 ## Písma (Google Fonts, s češtinou)
 - Nadpisy: **Baloo Da 2 ExtraBold** (nebo Rubik Black), u pruhů VERZÁLKAMI.
-- Text: **Rubik** Regular / Medium, černě.
+- Text: **Baloo Da 2 Medium** (500), černě.
 - Ukázkové „psané“ věty: Caveat. Podpis „KK“: Atma.
 
 ## Barvy
@@ -43,8 +43,10 @@ vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá
   do té doby Caveat (`pismo: "psane"` ve scéně), barvou kapitoly.
 
 ## Čáry a podtržení
-- Podtržení a spojnice **rovné, jen mírně zvlněné** (jako tažené rukou, amplituda cca 3 px na 1000 px),
-  ne do oblouku. V `navrh.py` funkce `vlnka(x1, y, x2)`.
+- **Podtržení** (podle Kamilovy ukázky): čára cca 11 % velikosti písma v akcentové barvě (oranžová nebo barva kapitoly),
+  rovná jen mírně zvlněná, kulaté konce, těsně pod konkrétními slovy. Prvek `podtrzeni` (k = id textu, cast = podtržená slova)
+  – drží se slov, posouvá se s textem.
+- Spojnice rovné, jen mírně zvlněné, ne do oblouku (`vlnka(x1, y, x2)` v `navrh.py`).
 
 ## Časování (orientačně)
 | Prvek | kreslení | pauza |

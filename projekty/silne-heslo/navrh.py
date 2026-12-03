@@ -54,7 +54,7 @@ KAP = [
              *[{"d": kruh(-95 + i * 38, 0, 9), "barva": ORANZ} for i in range(6)],
              {"d": "M-130 65 h260"}, {"d": "M-112 53 l-18 12 l18 12"}, {"d": "M112 53 l18 12 l-18 12"},
          ],
-         radky=[("text", "Čím delší, tím lepší."), ("text", "Aspoň 12 znaků, ideálně víc.")]),
+         radky=[("text", "Čím delší, tím lepší."), ("text", "Aspoň 12 znaků, ideálně víc.")], podtrh=(2, "12 znaků")),
     dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1920 640 Q2010 585 2065 525",
          ikona=[
              {"d": "M-110 -70 h220 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-130 l-45 38 v-38 h-45 "
@@ -69,7 +69,7 @@ KAP = [
              {"d": klic(0, 0, [(44, 14), (60, 24), (76, 12)]), "barva": ZELENA},
              {"d": klic(0, 60, [(50, 18), (72, 22)])},
          ],
-         radky=[("text", "Když jedno unikne,"), ("text", "ostatní jsou v bezpečí."), ("text", "Pomůže správce hesel.")]),
+         radky=[("text", "Když jedno unikne,"), ("text", "ostatní jsou v bezpečí."), ("text", "Pomůže správce hesel.")], podtrh=(3, "správce hesel")),
     dict(k="dvoufazove", x=700, y=1380, barva=RUZOVA, nadpis="DVOUFÁZOVÉ OVĚŘENÍ",
          sipka="M1280 1150 Q1190 1205 1135 1265",
          ikona=[
@@ -78,7 +78,7 @@ KAP = [
              {"d": "M-20 -80 h40"}, {"d": kruh(0, 78, 7)},
              {"d": "M-30 0 l20 22 l42 -48", "barva": RUZOVA},
          ],
-         radky=[("text", "Heslo + kód z mobilu."), ("text", "Samotné heslo útočníkovi nestačí.")]),
+         radky=[("text", "Heslo + kód z mobilu."), ("text", "Samotné heslo útočníkovi nestačí.")], podtrh=(1, "kód z mobilu")),
 ]
 
 for c in KAP:
@@ -89,9 +89,12 @@ for c in KAP:
     for i, (pismo, t) in enumerate(c["radky"]):
         add(id=f"{k}-r{i + 1}", typ="text", text=t, x=c["x"], y=c["y"] + 125 + i * 62,
             pismo=pismo, vel=58 if pismo == "psane" else 44, barva=c["barva"] if pismo == "psane" else INK)
+    if c.get("podtrh"):
+        r, slova = c["podtrh"]
+        add(id=f"{k}-podtrh", typ="podtrzeni", k=f"{k}-r{r}", cast=slova, barva=c["barva"])
 
 # --- závěr ---
-add(id="podtrzeni", typ="sipka", d=vlnka(1270, 1145, 1930), tloustka=9, barva=ORANZ, hrot=False)
+add(id="podtrzeni", typ="podtrzeni", k="podnadpis", cast="svůj účet", barva=ORANZ)
 add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=4000, y=820, pismo="nadpis", vel=96, barva=INK)
 add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=4000, y=920, pismo="text", vel=46, barva=ORANZ)
 add(id="konec-kk", typ="text", text="KK", x=4000, y=1060, pismo="podpis", vel=90, barva=INK)
@@ -107,7 +110,8 @@ for i, c in enumerate(KAP, 1):
     k = c["k"]
     zabery.append({"id": f"{k}-sipka", "kamera": PREHLED, "prvky": [f"{k}-sipka"], "pauza": 0.3})
     zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], c["y"] + 10, 1120),
-                   "prvky": [f"{k}-ikona", f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]})
+                   "prvky": [f"{k}-ikona", f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]
+                   + ([f"{k}-podtrh"] if c.get("podtrh") else [])})
 zabery.append({"id": "prehled", "hlas": "05-zaver", "kamera": {"x": 0, "y": 0, "w": 3200}, "prvky": ["podtrzeni"]})
 zabery.append({"id": "konec", "kamera": kam(4000, 930, 1150), "prvky": ["konec-diky", "konec-yt", "konec-kk"], "pauza": 3})
 

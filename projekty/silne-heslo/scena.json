@@ -139,6 +139,13 @@
    "barva": "#1a1a1a"
   },
   {
+   "id": "delka-podtrh",
+   "typ": "podtrzeni",
+   "k": "delka-r2",
+   "cast": "12 znaků",
+   "barva": "#f15a29"
+  },
+  {
    "id": "veta-sipka",
    "typ": "sipka",
    "d": "M1920 640 Q2010 585 2065 525",
@@ -264,6 +271,13 @@
    "barva": "#1a1a1a"
   },
   {
+   "id": "kazdy-ucet-podtrh",
+   "typ": "podtrzeni",
+   "k": "kazdy-ucet-r3",
+   "cast": "správce hesel",
+   "barva": "#5fbb46"
+  },
+  {
    "id": "dvoufazove-sipka",
    "typ": "sipka",
    "d": "M1280 1150 Q1190 1205 1135 1265",
@@ -324,12 +338,18 @@
    "barva": "#1a1a1a"
   },
   {
+   "id": "dvoufazove-podtrh",
+   "typ": "podtrzeni",
+   "k": "dvoufazove-r1",
+   "cast": "kód z mobilu",
+   "barva": "#ee3483"
+  },
+  {
    "id": "podtrzeni",
-   "typ": "sipka",
-   "d": "M1270 1145 Q1325 1148 1380 1145 Q1435 1142 1490 1145 Q1545 1148 1600 1145 Q1655 1142 1710 1145 Q1765 1148 1820 1145 Q1875 1142 1930 1145",
-   "tloustka": 9,
-   "barva": "#f15a29",
-   "hrot": false
+   "typ": "podtrzeni",
+   "k": "podnadpis",
+   "cast": "svůj účet",
+   "barva": "#f15a29"
   },
   {
    "id": "konec-diky",
@@ -401,7 +421,8 @@
     "delka-ikona",
     "delka-pruh",
     "delka-r1",
-    "delka-r2"
+    "delka-r2",
+    "delka-podtrh"
    ]
   },
   {
@@ -456,7 +477,8 @@
     "kazdy-ucet-pruh",
     "kazdy-ucet-r1",
     "kazdy-ucet-r2",
-    "kazdy-ucet-r3"
+    "kazdy-ucet-r3",
+    "kazdy-ucet-podtrh"
    ]
   },
   {
@@ -483,7 +505,8 @@
     "dvoufazove-ikona",
     "dvoufazove-pruh",
     "dvoufazove-r1",
-    "dvoufazove-r2"
+    "dvoufazove-r2",
+    "dvoufazove-podtrh"
    ]
   },
   {
