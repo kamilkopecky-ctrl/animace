@@ -117,4 +117,4 @@ Podle Kamilovy ukázky (apel na autoritu / generalizace / argumentace v kruhu):
 - Pod tím příklady psacím písmem v barvě kapitoly. Obrázek nad obdélníkem.
 - V šabloně: `TEMA["styl_nadpisu"] = "obdelnik"` (výchozí) nebo `"ramecek"` (bílý rámeček), u kapitoly
   `podnadpis` a `zvyraznit`.
-- Písmo **Pacifico** (`pismo: "pacifico"`) – podle Kamila psací písmo jeho příkladů; zatím jako možnost vedle Caveat.
+- Písmo **Pacifico** (`pismo: "pacifico"`) – potvrzené psací písmo Kamilových příkladů ve VideoScribe (snímek vlastností textu, 3. 12.); možnost vedle Caveat.
