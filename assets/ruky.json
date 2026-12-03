@@ -75,5 +75,24 @@
     "y": 61
    }
   }
+ },
+ "tuzka2": {
+  "soubor": "ruka-tuzka2.png",
+  "sirka": 969,
+  "vyska": 1007,
+  "hrot": {
+   "x": 0,
+   "y": 116
+  },
+  "hodi_se": "tužka, předloktí ke spodnímu okraji",
+  "web": {
+   "soubor": "ruka-tuzka2-web.webp",
+   "sirka": 484,
+   "vyska": 503,
+   "hrot": {
+    "x": 0,
+    "y": 58
+   }
+  }
  }
 }
