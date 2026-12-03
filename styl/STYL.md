@@ -78,7 +78,9 @@ U nás se časování navíc řídí hlasem (ElevenLabs vrací časy slov).
 **Preferovat dostatek obrázků – animace nesmí být jen textová.** Každá kapitola aspoň jedna ilustrace,
 příklady s malými obrázky, výrazná ústřední ilustrace v úvodu (jako v Kamilových mapách).
 Všechny obrázky se kreslí rukou. Úvodní ilustrace bývá barevná (akvarelový dojem), ikony v kapitolách
-jednoduché. Postup pro barevné obrázky: nejdřív se tužkou nakreslí obrys, pak se plocha „dobarví“.
+jednoduché. Kreslení obrázku (Kamil, 3. 12.): ruka sleduje kontury objektu (tahy z `obrazky/<jmeno>.tahy.json`,
+počítá jednou `tools/obrysy.py`) a obrázek se pod ní postupně odkrývá rovnou v barvě. Preferovat jednodušší
+komiksové obrázky s výraznými černými obrysy.
 
 ### Zadání pro ChatGPT
 Ikony a kresby do kapitol:
