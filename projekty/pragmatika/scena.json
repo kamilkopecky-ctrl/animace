@@ -518,7 +518,7 @@
    "id": "zamer-b-t1",
    "typ": "text",
    "text": "„Můžeš mi poslat odkaz?“",
-   "x": 2900,
+   "x": 2830,
    "y": 184,
    "pismo": "psane",
    "vel": 64,
@@ -527,8 +527,8 @@
   {
    "id": "zamer-b-t2",
    "typ": "text",
-   "text": "Gramaticky otázka, ve",
-   "x": 2900,
+   "text": "Gramaticky otázka, ve skutečnosti",
+   "x": 2830,
    "y": 257,
    "pismo": "text",
    "vel": 44,
@@ -537,8 +537,8 @@
   {
    "id": "zamer-b-t2-2",
    "typ": "text",
-   "text": "skutečnosti žádost.",
-   "x": 2900,
+   "text": "žádost.",
+   "x": 2830,
    "y": 312,
    "pismo": "text",
    "vel": 44,
@@ -547,19 +547,9 @@
   {
    "id": "zamer-b-t3",
    "typ": "text",
-   "text": "„To je krásné počasí na",
-   "x": 2900,
+   "text": "„To je krásné počasí na výlet.“",
+   "x": 2830,
    "y": 396,
-   "pismo": "psane",
-   "vel": 64,
-   "barva": "#507dbf"
-  },
-  {
-   "id": "zamer-b-t3-2",
-   "typ": "text",
-   "text": "výlet.“",
-   "x": 2900,
-   "y": 476,
    "pismo": "psane",
    "vel": 64,
    "barva": "#507dbf"
@@ -568,8 +558,8 @@
    "id": "zamer-b-t4",
    "typ": "text",
    "text": "Řečeno při lijáku: ironie.",
-   "x": 2900,
-   "y": 548,
+   "x": 2830,
+   "y": 468,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -577,46 +567,50 @@
   {
    "id": "zamer-b-t5",
    "typ": "text",
-   "text": "Posluchač musí záměr",
-   "x": 2900,
-   "y": 618,
+   "text": "Posluchač musí záměr odhadnout",
+   "x": 2830,
+   "y": 538,
    "pismo": "text",
    "vel": 50,
    "barva": "#507dbf"
   },
   {
-   "id": "zamer-b-t5-2",
+   "id": "zamer-b-t5-podtrh",
+   "typ": "podtrzeni",
+   "k": "zamer-b-t5",
+   "cast": "odhadnout",
+   "barva": "#507dbf"
+  },
+  {
+   "id": "zamer-b-t6",
    "typ": "text",
-   "text": "odhadnout – a může se",
-   "x": 2900,
-   "y": 681,
+   "text": "– a může se splést!",
+   "x": 2830,
+   "y": 611,
    "pismo": "text",
    "vel": 50,
    "barva": "#507dbf"
   },
   {
-   "id": "zamer-b-t5-3",
-   "typ": "text",
-   "text": "splést!",
-   "x": 2900,
-   "y": 743,
-   "pismo": "text",
-   "vel": 50,
-   "barva": "#507dbf"
+   "id": "zamer-b-t6-podtrh",
+   "typ": "podtrzeni",
+   "k": "zamer-b-t6",
+   "cast": "může se splést",
+   "barva": "#f15a29"
   },
   {
    "id": "zamer-b-obr",
    "typ": "obrazek",
    "soubor": "obrazky/lijak.webp",
    "x": 3600,
-   "y": 443,
+   "y": 377,
    "sirka": 409,
    "vyska": 480
   },
   {
    "id": "zamer-sipka",
    "typ": "sipka",
-   "d": "M3186 1573 Q3251 1218 3175 866",
+   "d": "M3162 1573 Q3213 1150 3125 733",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1884,7 +1878,7 @@
   {
    "id": "zamer-sipka",
    "kamera": {
-    "x": -543,
+    "x": -613,
     "y": -810,
     "w": 7467
    },
@@ -1923,20 +1917,20 @@
    "id": "zamer-2",
    "hlas": "02b-zamer",
    "kamera": {
-    "x": 2398,
+    "x": 2250,
     "y": 60,
-    "w": 1528
+    "w": 1685
    },
    "prvky": [
     "zamer-b-t1",
     "zamer-b-t2",
     "zamer-b-t2-2",
     "zamer-b-t3",
-    "zamer-b-t3-2",
     "zamer-b-t4",
     "zamer-b-t5",
-    "zamer-b-t5-2",
-    "zamer-b-t5-3",
+    "zamer-b-t5-podtrh",
+    "zamer-b-t6",
+    "zamer-b-t6-podtrh",
     "zamer-b-obr"
    ]
   },

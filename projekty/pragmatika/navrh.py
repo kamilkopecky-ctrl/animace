@@ -154,8 +154,9 @@ KAPITOLY = [
                        ("def", "Gramaticky otázka, ve skutečnosti žádost."),
                        ("pr", "„To je krásné počasí na výlet.“"),
                        ("def", "Řečeno při lijáku: ironie."),
-                       ("tx", "Posluchač musí záměr odhadnout – a může se splést!", "může se splést", ORANZ, MODRA)],
-                obrazek="obrazky/lijak.webp"),
+                       ("tx", "Posluchač musí záměr odhadnout", "odhadnout", MODRA, MODRA),
+                       ("tx", "– a může se splést!", "může se splést", ORANZ, MODRA)],
+                obrazek="obrazky/lijak.webp", sirka_textu=900),
          hlas_a="Další otázka zní: co mluvčí svou větou dělá? Mluvením totiž nejen popisujeme svět, ale také jednáme. "
                 "Když Tereza řekne: Slibuji, že zjistím ceny vlaku, tím slib přímo dává. U každé výpovědi můžeme "
                 "rozlišit, co se doslova říká, co tím mluvčí zamýšlí a jak to na posluchače zapůsobí.",
