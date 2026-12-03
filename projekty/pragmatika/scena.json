@@ -447,7 +447,7 @@
   {
    "id": "zamer-a-t3",
    "typ": "text",
-   "text": "1. Co se doslova říká",
+   "text": "1. Co se doslova říká?",
    "x": 2900,
    "y": -177,
    "pismo": "text",
@@ -464,7 +464,7 @@
   {
    "id": "zamer-a-t4",
    "typ": "text",
-   "text": "2. Co tím mluvčí zamýšlí",
+   "text": "2. Co tím mluvčí zamýšlí?",
    "x": 2900,
    "y": -105,
    "pismo": "text",
@@ -481,7 +481,7 @@
   {
    "id": "zamer-a-t5",
    "typ": "text",
-   "text": "3. Jak to zapůsobí",
+   "text": "3. Jak to zapůsobí?",
    "x": 2900,
    "y": -32,
    "pismo": "text",
@@ -1177,7 +1177,7 @@
   {
    "id": "manipulace-a2-t4",
    "typ": "text",
-   "text": "– doptat se, co je podstatné",
+   "text": "– doptat se, co je podstatné,",
    "x": 5350,
    "y": 5163,
    "pismo": "text",
@@ -1194,7 +1194,7 @@
   {
    "id": "manipulace-a2-t5",
    "typ": "text",
-   "text": "– nevšímat si jí",
+   "text": "– nevšímat si jí,",
    "x": 5350,
    "y": 5235,
    "pismo": "text",
@@ -1211,7 +1211,7 @@
   {
    "id": "manipulace-a2-t6",
    "typ": "text",
-   "text": "– odpovědět asertivně",
+   "text": "– nebo odpovědět asertivně.",
    "x": 5350,
    "y": 5308,
    "pismo": "text",

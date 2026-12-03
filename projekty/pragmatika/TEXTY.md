@@ -65,11 +65,11 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - „Slibuji, že zjistím ceny  _(psací písmo)_
 - podtrženo: „Slibuji“
 - vlaku.“  _(psací písmo)_
-- 1. Co se doslova říká  _(text)_
+- 1. Co se doslova říká?  _(text)_
 - podtrženo: „doslova říká“
-- 2. Co tím mluvčí zamýšlí  _(text)_
+- 2. Co tím mluvčí zamýšlí?  _(text)_
 - podtrženo: „zamýšlí“
-- 3. Jak to zapůsobí  _(text)_
+- 3. Jak to zapůsobí?  _(text)_
 - podtrženo: „zapůsobí“
 - CO ŘÍKÁM × CO TÍM DĚLÁM  _(text)_
 
@@ -192,11 +192,11 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - Nejdřív manipulaci poznat.  _(text)_
 - podtrženo: „poznat“
 - Pak máme na výběr:  _(text)_
-- – doptat se, co je podstatné  _(text)_
+- – doptat se, co je podstatné,  _(text)_
 - podtrženo: „doptat se“
-- – nevšímat si jí  _(text)_
+- – nevšímat si jí,  _(text)_
 - podtrženo: „nevšímat si“
-- – odpovědět asertivně  _(text)_
+- – nebo odpovědět asertivně.  _(text)_
 - podtrženo: „asertivně“
 
 **Hlas** (`hlas/05a2-manipulace.txt`):
@@ -322,4 +322,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - Zdroje: Lucie Saicová Římalová: Pragmatika · Milada Hirschová: Pragmatika v češtině  _(text)_
 
 ---
-Celkem slov na obrazovce: 533, v mluveném slově: 1082.
+Celkem slov na obrazovce: 534, v mluveném slově: 1082.
