@@ -437,29 +437,60 @@
   {
    "id": "zamer-a-t3",
    "typ": "text",
-   "text": "Co se doslova říká – co tím mluvčí",
+   "text": "1. Co se doslova říká",
    "x": 2900,
-   "y": 323,
+   "y": 329,
    "pismo": "text",
-   "vel": 38,
+   "vel": 44,
    "barva": "#1a1a1a"
   },
   {
-   "id": "zamer-a-t3-2",
-   "typ": "text",
-   "text": "zamýšlí – jak to zapůsobí.",
-   "x": 2900,
-   "y": 370,
-   "pismo": "text",
-   "vel": 38,
-   "barva": "#1a1a1a"
+   "id": "zamer-a-t3-podtrh",
+   "typ": "podtrzeni",
+   "k": "zamer-a-t3",
+   "cast": "doslova říká",
+   "barva": "#f15a29"
   },
   {
    "id": "zamer-a-t4",
    "typ": "text",
+   "text": "2. Co tím mluvčí zamýšlí",
+   "x": 2900,
+   "y": 393,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "zamer-a-t4-podtrh",
+   "typ": "podtrzeni",
+   "k": "zamer-a-t4",
+   "cast": "zamýšlí",
+   "barva": "#507dbf"
+  },
+  {
+   "id": "zamer-a-t5",
+   "typ": "text",
+   "text": "3. Jak to zapůsobí",
+   "x": 2900,
+   "y": 457,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "zamer-a-t5-podtrh",
+   "typ": "podtrzeni",
+   "k": "zamer-a-t5",
+   "cast": "zapůsobí",
+   "barva": "#ee3483"
+  },
+  {
+   "id": "zamer-a-t6",
+   "typ": "text",
    "text": "CO ŘÍKÁM × CO TÍM DĚLÁM",
    "x": 2900,
-   "y": 430,
+   "y": 518,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#507dbf"
@@ -467,10 +498,10 @@
   {
    "id": "zamer-a-obr",
    "typ": "obrazek",
-   "soubor": "obrazky/chat.webp",
+   "soubor": "obrazky/tereza-slib.webp",
    "x": 3600,
-   "y": 265,
-   "sirka": 397,
+   "y": 276,
+   "sirka": 265,
    "vyska": 480
   },
   {
@@ -478,7 +509,7 @@
    "typ": "text",
    "text": "„Můžeš mi poslat odkaz?“",
    "x": 2900,
-   "y": 621,
+   "y": 653,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -488,7 +519,7 @@
    "typ": "text",
    "text": "Gramaticky otázka, ve skutečnosti",
    "x": 2900,
-   "y": 684,
+   "y": 717,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -498,7 +529,7 @@
    "typ": "text",
    "text": "žádost.",
    "x": 2900,
-   "y": 732,
+   "y": 764,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -508,7 +539,7 @@
    "typ": "text",
    "text": "„To je krásné počasí na",
    "x": 2900,
-   "y": 805,
+   "y": 837,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -518,7 +549,7 @@
    "typ": "text",
    "text": "výlet.“",
    "x": 2900,
-   "y": 875,
+   "y": 907,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -528,7 +559,7 @@
    "typ": "text",
    "text": "Řečeno při lijáku: ironie.",
    "x": 2900,
-   "y": 938,
+   "y": 970,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -538,7 +569,7 @@
    "typ": "text",
    "text": "Posluchač musí záměr odhadnout",
    "x": 2900,
-   "y": 999,
+   "y": 1031,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -548,7 +579,7 @@
    "typ": "text",
    "text": "– a může se splést.",
    "x": 2900,
-   "y": 1054,
+   "y": 1086,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -558,14 +589,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/lijak.webp",
    "x": 3600,
-   "y": 819,
+   "y": 852,
    "sirka": 409,
    "vyska": 480
   },
   {
    "id": "zamer-sipka",
    "typ": "sipka",
-   "d": "M3183 1573 Q3249 1372 3176 1174",
+   "d": "M3183 1573 Q3250 1388 3176 1206",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1741,9 +1772,9 @@
    "id": "zamer",
    "hlas": "02a-zamer",
    "kamera": {
-    "x": 2358,
-    "y": -268,
-    "w": 1603
+    "x": 2362,
+    "y": -236,
+    "w": 1547
    },
    "prvky": [
     "zamer-nadpis",
@@ -1753,8 +1784,12 @@
     "zamer-a-t2-podtrh",
     "zamer-a-t2-2",
     "zamer-a-t3",
-    "zamer-a-t3-2",
+    "zamer-a-t3-podtrh",
     "zamer-a-t4",
+    "zamer-a-t4-podtrh",
+    "zamer-a-t5",
+    "zamer-a-t5-podtrh",
+    "zamer-a-t6",
     "zamer-a-obr"
    ]
   },
@@ -1763,7 +1798,7 @@
    "hlas": "02b-zamer",
    "kamera": {
     "x": 2357,
-    "y": 505,
+    "y": 537,
     "w": 1610
    },
    "prvky": [

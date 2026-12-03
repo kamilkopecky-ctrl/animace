@@ -64,8 +64,12 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - „Slibuji, že zjistím ceny  _(psací písmo)_
 - podtrženo: „Slibuji“
 - vlaku.“  _(psací písmo)_
-- Co se doslova říká – co tím mluvčí  _(text)_
-- zamýšlí – jak to zapůsobí.  _(text)_
+- 1. Co se doslova říká  _(text)_
+- podtrženo: „doslova říká“
+- 2. Co tím mluvčí zamýšlí  _(text)_
+- podtrženo: „zamýšlí“
+- 3. Jak to zapůsobí  _(text)_
+- podtrženo: „zapůsobí“
 - CO ŘÍKÁM × CO TÍM DĚLÁM  _(text)_
 
 **Hlas** (`hlas/02a-zamer.txt`):
@@ -281,4 +285,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 487, v mluveném slově: 1025.
+Celkem slov na obrazovce: 488, v mluveném slově: 1025.

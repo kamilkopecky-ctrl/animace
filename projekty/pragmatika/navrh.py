@@ -80,6 +80,7 @@ def blok_textu(pref, polozky, x, y, maxw, barva):
     for i, pol in enumerate(polozky):
         st, text = pol[0], pol[1]
         podtrh = pol[2] if len(pol) > 2 else None
+        barva_podtrhu = pol[3] if len(pol) > 3 else barva
         pismo, vel, b = STYL[st]
         b = b or barva
         y += vel * 1.0
@@ -91,7 +92,7 @@ def blok_textu(pref, polozky, x, y, maxw, barva):
             ids.append(pid)
             sirka = max(sirka, len(radek) * vel * SIRKA_ZNAKU[pismo])
             if podtrh and podtrh in radek:
-                ids.append(add(id=f"{pid}-podtrh", typ="podtrzeni", k=pid, cast=podtrh, barva=barva))
+                ids.append(add(id=f"{pid}-podtrh", typ="podtrzeni", k=pid, cast=podtrh, barva=barva_podtrhu))
                 podtrh = None
         y += vel * 0.45
     return ids, y, sirka
@@ -141,9 +142,11 @@ KAPITOLY = [
     dict(k="zamer", nadpis="ZÁMĚR MLUVČÍHO", barva=MODRA,
          a=dict(texty=[("tx", "Mluvením nejen popisujeme svět, ale také jednáme."),
                        ("pr", "„Slibuji, že zjistím ceny vlaku.“", "Slibuji"),
-                       ("def", "Co se doslova říká – co tím mluvčí zamýšlí – jak to zapůsobí."),
+                       ("tx", "1. Co se doslova říká", "doslova říká", ORANZ),
+                       ("tx", "2. Co tím mluvčí zamýšlí", "zamýšlí", MODRA),
+                       ("tx", "3. Jak to zapůsobí", "zapůsobí", RUZOVA),
                        ("lbl", "CO ŘÍKÁM × CO TÍM DĚLÁM")],
-                obrazek="obrazky/chat.webp"),
+                obrazek="obrazky/tereza-slib.webp"),
          b=dict(texty=[("pr", "„Můžeš mi poslat odkaz?“"),
                        ("def", "Gramaticky otázka, ve skutečnosti žádost."),
                        ("pr", "„To je krásné počasí na výlet.“"),
