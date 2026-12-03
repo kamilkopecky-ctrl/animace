@@ -37,8 +37,7 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
   2. **Interaktivní plátno**: všechny prvky (texty, obrázky, šipky, pruhy) rozmístěné na plátně, Kamil je
      posouvá a upravuje v editoru; uložení = `projekty/<nazev>/scena.json`.
   3. **Animace**: pořadí kreslení, záběry kamery, časy navázané na hlas; náhled přehrávání.
-  4. **Výroba MP4** až po odsouhlasení náhledu. `./tools/nahled.sh <nazev> <slozka>` → `python3 tools/video.py <slozka>
-     projekty/<nazev>/video/<nazev>.mp4` (běží na pozadí, cca 1,5× délka videa; Kamilovi poslat soubor).
+  4. **Výroba MP4** až po odsouhlasení náhledu.
 - **Nová animace ze šablony:** `./tools/nova_animace.sh <nazev>` zkopíruje `sablona/` (README se seznamem obrázků,
   `navrh.py` se slovníkem `TEMA` a automatickým rozvržením mapy pro 2–10 kapitol, ustálený styl, závěr i varianta
   E-Bezpečí). Vyplnit `TEMA` (jen ze zdroje) → `python3 projekty/<nazev>/navrh.py` → `./tools/nahled.sh <nazev>`.
