@@ -54,6 +54,11 @@ Ikony a kresby do kapitol:
 > Watercolour illustration of [SCÉNA], soft colours, clean black outlines, isolated on pure white
 > background, no text, educational explainer style.
 
+## Odkaz na web (v každém videu)
+Malý text **www.kopeckykamil.cz** vpravo dole po celou dobu videa. Je pevně v obraze (nehýbe se s kamerou
+ani nezoomuje), písmo Rubik, cca 1,6 % výšky obrazu (17 px při 1080p), šedá `#8a8a8a`,
+okraj od pravého a dolního kraje cca 2,5 % výšky. Nesmí ho zakrýt ruka; když jde ruka přes něj, je nad ním.
+
 ## Zakončení
 Samostatný záběr: obrázek nahoře, pod ním odkazy (u E-Bezpečí hlavní odkaz tématu a pracoviště),
 případně „další videa na youtube.com/kopeckyk“ a podpis KK.

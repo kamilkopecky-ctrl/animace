@@ -40,17 +40,31 @@ def synth(text, key, voice, model):
         return json.load(r)
 
 
+def list_voices(key):
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            for v in json.load(r).get("voices", []):
+                print(f"  {v.get('voice_id')}  {v.get('name')}  ({(v.get('labels') or {}).get('language', '')})")
+    except urllib.error.HTTPError as e:
+        print(f"::warning::ElevenLabs odmítl klíč (HTTP {e.code}): {e.read().decode(errors='replace')[:300]}")
+
+
 def main(argv):
     load_dotenv()
     key = os.environ.get("ELEVENLABS_API_KEY")
     voice = os.environ.get("ELEVENLABS_VOICE_ID")
     model = os.environ.get("ELEVENLABS_MODEL_ID") or "eleven_multilingual_v2"
-    if not key or not voice:
-        msg = "Chybí ELEVENLABS_API_KEY nebo ELEVENLABS_VOICE_ID (viz README)."
+    if not key:
+        msg = "Chybí ELEVENLABS_API_KEY (Settings → Secrets and variables → Actions → Secrets)."
         if os.environ.get("GITHUB_ACTIONS"):
             print(f"::warning::{msg} Nic se nenamlouvá.")
             return
         sys.exit(msg)
+    if not voice:
+        print("::warning::Klíč je v pořádku, ale chybí ELEVENLABS_VOICE_ID. Dostupné hlasy na účtu:")
+        list_voices(key)
+        return
 
     force = "--force" in argv
     paths = [Path(a) for a in argv if not a.startswith("--")]
