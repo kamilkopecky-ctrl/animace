@@ -86,7 +86,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - Řečeno při lijáku: ironie.  _(text)_
 - Posluchač musí záměr  _(text)_
 - odhadnout – a může se  _(text)_
-- splést.  _(text)_
+- splést!  _(text)_
 
 **Hlas** (`hlas/02b-zamer.txt`):
 > Ondra napíše do skupiny: Můžeš mi poslat odkaz? Gramaticky je to otázka, ale ve skutečnosti žádost. Nikdo mu neodpoví jen ano, můžu. A když Marek při lijáku utrousí: To je krásné počasí na výlet, je to ironie. Při plánování zazní i varování: Pozor, poslední vlak jede v šest. Ozve se omluva i poděkování. Posluchač musí záměr odhadnout, a někdy se splete.

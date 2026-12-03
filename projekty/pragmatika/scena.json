@@ -582,7 +582,7 @@
    "y": 618,
    "pismo": "text",
    "vel": 50,
-   "barva": "#1a1a1a"
+   "barva": "#507dbf"
   },
   {
    "id": "zamer-b-t5-2",
@@ -592,17 +592,17 @@
    "y": 681,
    "pismo": "text",
    "vel": 50,
-   "barva": "#1a1a1a"
+   "barva": "#507dbf"
   },
   {
    "id": "zamer-b-t5-3",
    "typ": "text",
-   "text": "splést.",
+   "text": "splést!",
    "x": 2900,
    "y": 743,
    "pismo": "text",
    "vel": 50,
-   "barva": "#1a1a1a"
+   "barva": "#507dbf"
   },
   {
    "id": "zamer-b-obr",
