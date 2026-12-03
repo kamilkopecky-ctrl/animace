@@ -90,6 +90,7 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
    <label>Ruka <select id="sRuka"><option value="pero2">pero (celá ruka)</option><option value="tuzka2">tužka (celá ruka)</option><option value="fix2">fix (celá ruka)</option><option value="fix">fix</option><option value="tuzka">tužka</option><option value="pero">pero</option></select></label>
    <label>Velikost <input id="rVel" type="range" min="0.2" max="0.6" step="0.02" style="width:100px"></label>
    <label>Chvění <input id="rChv" type="range" min="0" max="3" step="0.1" style="width:80px"></label>
+ <label class="mut" style="font-size:13px;display:inline-flex;gap:6px;align-items:center" title="Hlasitost hudby na pozadí (pod hlasem se sama ztiší)">Hudba <input id="rHud" type="range" min="0" max="0.4" step="0.01" style="width:90px"></label>
   </span>
  </div>
 </header>
@@ -336,6 +337,7 @@ async function play(from=0){T++;const tok=T;running=true;if(audio){audio.pause()
  setMode('play',true);build();showAll(false);
  for(let i=0;i<from;i++)for(const id of S.zabery[i].prvky)for(const q of parts[id]||[])setPart(q,1);
  paused=false;pSum=0;ctl();const tot=total(),st=starts();let done=st[from];const t0p=clk();clearInterval(window.__clk);window.__clk=setInterval(()=>{if(!running){clearInterval(window.__clk);return}const now=done+(clk()-t0p)/1000;$('cas').textContent=fmt(now)+' / '+fmt(tot);$('bar').firstElementChild.style.width=Math.min(100,now/tot*100)+'%'},200);
+  hudbaStart(st[from]);
   try{if(from===0)setView(S.zabery[0].kamera);
   const last=only!=null?only:S.zabery.length-1;only=null;
   for(let i=from;i<=last;i++){const z=S.zabery[i];selCam=i;zabList();$('stav').textContent=`Záběr ${i+1}/${S.zabery.length}: ${z.id}`;
@@ -346,14 +348,25 @@ async function play(from=0){T++;const tok=T;running=true;if(audio){audio.pause()
    for(let j=0;j<Q.length;j++)await drawPart(Q[j],base[j]*k);
    handOut();const rest=d?d*1000-(clk()-t0):0;await wait(Math.max(rest,cteni(z)*1000));
    }
-  $('stav').textContent='Konec. Celková délka '+fmt(tot)+'.'}
+  $('stav').textContent='Konec. Celková délka '+fmt(tot)+'.';hudbaKonec(2500)}
  catch(e){if(e!=='stop')throw e}
  if(tok===T){handOut();running=false;paused=false;ctl()}}
+let MUS=null,MUSon=false,MUSt=null;
+function hudbaCfg(){return Object.assign({soubor:null,hlasitost:0.18,pod_hlasem:0.08},S.hudba||{})}
+function hudbaStart(t){const h=hudbaCfg();clearInterval(MUSt);if(!h.soubor||!(h.hlasitost>0)){if(MUS)MUS.pause();MUSon=false;return}
+ if(!MUS||MUS.dataset.f!==h.soubor){if(MUS)MUS.pause();MUS=new Audio('hudba/'+h.soubor);MUS.dataset.f=h.soubor;MUS.loop=true;MUS.preload='auto'}
+ const go=()=>{try{MUS.currentTime=MUS.duration?t%MUS.duration:t}catch{}MUS.volume=0;MUS.play().catch(()=>{});MUSon=true};
+ MUS.readyState>=1?go():MUS.addEventListener('loadedmetadata',go,{once:true});
+ MUSt=setInterval(()=>{if(!MUS||!MUSon||paused)return;const h=hudbaCfg(),mluvi=audio&&!audio.paused&&!audio.ended,cil=mluvi?h.pod_hlasem:h.hlasitost;
+  MUS.volume=Math.max(0,Math.min(1,MUS.volume+(cil-MUS.volume)*0.18))},60)}
+function hudbaKonec(ms){if(!MUS||!MUSon)return;clearInterval(MUSt);MUSon=false;const v0=MUS.volume,t0=performance.now(),m=MUS;
+ (function f(){const k=Math.min(1,(performance.now()-t0)/ms);m.volume=v0*(1-k);k<1?requestAnimationFrame(f):m.pause()})()}
 let only=null;
+window.__hud=()=>({v:MUS?+MUS.volume.toFixed(3):null,t:MUS?+MUS.currentTime.toFixed(1):null,hraje:MUS?!MUS.paused:false,mluvi:!!(audio&&!audio.paused&&!audio.ended)});
 async function playOne(i){only=i;await play(i)}
-function stop(){T++;running=false;paused=false;if(audio){audio.pause();audio=null}handOut();ctl()}
-function pause(){if(!running)return;if(!paused){paused=true;pAt=performance.now();if(audio)audio.pause();$('stav').textContent='Pozastaveno.'}
- else{pSum+=performance.now()-pAt;paused=false;if(audio&&audio.currentTime<audio.duration)audio.play().catch(()=>{});$('stav').textContent='Přehrávám…'}ctl()}
+function stop(){T++;running=false;paused=false;if(audio){audio.pause();audio=null}hudbaKonec(400);handOut();ctl()}
+function pause(){if(!running)return;if(!paused){paused=true;pAt=performance.now();if(audio)audio.pause();if(MUS)MUS.pause();$('stav').textContent='Pozastaveno.'}
+ else{pSum+=performance.now()-pAt;paused=false;if(audio&&audio.currentTime<audio.duration)audio.play().catch(()=>{});if(MUS&&MUSon)MUS.play().catch(()=>{});$('stav').textContent='Přehrávám…'}ctl()}
 function ctl(){const bp=$('bPause');bp.disabled=!running;$('bStop').disabled=!running;bp.textContent=paused?'▶':'❚❚';bp.title=paused?'Pokračovat':'Pauza';bp.classList.toggle('on',paused);
  $('bPlay').title=running?'Přehrát znovu od začátku':'Přehrát od začátku (mezerník = přehrát / pauza)'}
 
@@ -368,6 +381,7 @@ $('bPlay').onclick=()=>play(0);$('bPause').onclick=pause;
 document.addEventListener('keydown',e=>{if(e.code!=='Space'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;e.preventDefault();running?pause():play(selCam??0)});$('bFrom').onclick=()=>play(selCam??0);
 $('bar').addEventListener('click',e=>{if(!S)return;const r=$('bar').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*total(),st=starts();let i=0;st.forEach((a,k)=>{if(a<=t)i=k});selCam=i;play(i)});$('bStop').onclick=()=>{stop();$('stav').textContent='Zastaveno.'};
 $('rVel').oninput=e=>{S.velikost_ruky=+e.target.value;if(handAt)handTo(handAt.x,handAt.y);else{const c=S.zabery[selCam??0].kamera;if(mode==='play'){setView(c);handTo(c.x+c.w*0.4,c.y+c.w*9/16*0.45)}}sync()};
+$('rHud').oninput=e=>{const v=+e.target.value;S.hudba=Object.assign(hudbaCfg(),{hlasitost:v,pod_hlasem:+(v*0.45).toFixed(3)});sync()};
 $('rChv').oninput=e=>{S.chveni_ruky=+e.target.value;sync()};
 $('sRuka').onchange=e=>{S.ruka=e.target.value;rukaImg.src=RUKY[S.ruka].web.soubor_url;sync()};
 function textyMd(){const P=Object.fromEntries(S.prvky.map(p=>[p.id,p]));const L=[`# Přehled textů: ${S.nazev}`,''];
@@ -415,7 +429,7 @@ window.__S=()=>S;
 (async()=>{try{
  const [sc,ru]=await Promise.all([fetch('scena.json').then(r=>r.json()),fetch('ruce/ruky.json').then(r=>r.json())]);S=sc;RUKY=ru;
  for(const h in RUKY)if(RUKY[h].web)RUKY[h].web.soubor_url='ruce/'+RUKY[h].web.soubor;
- $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;$('rChv').value=S.chveni_ruky??1;rukaImg.src=RUKY[S.ruka].web.soubor_url;
+ $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;$('rChv').value=S.chveni_ruky??1;$('rHud').value=hudbaCfg().hlasitost;rukaImg.src=RUKY[S.ruka].web.soubor_url;
  await Promise.all(Object.entries(FONT).map(([k,[f,w]])=>document.fonts.load(`${w} 40px ${f}`,'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ')));
  await Promise.all([...new Set(S.prvky.filter(p=>p.typ==='obrazek').map(p=>p.soubor))].map(async f=>{try{const r=await fetch(f.replace(/\.\w+$/,'.tahy.json'));if(r.ok)TAHY[f]=await r.json()}catch{}}));
  const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))];

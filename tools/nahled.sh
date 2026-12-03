@@ -13,4 +13,6 @@ cp "$ROOT/projekty/$P/hlas/"*.txt "$OUT/hlas/" 2>/dev/null || true
 cp "$ROOT/projekty/$P/hlas/"*.mp3 "$ROOT/projekty/$P/hlas/"*.timing.json "$OUT/hlas/" 2>/dev/null || true
 mkdir -p "$OUT/obrazky"; cp "$ROOT/projekty/$P/obrazky/"*.webp "$ROOT/projekty/$P/obrazky/"*.png "$ROOT/projekty/$P/obrazky/"*.tahy.json "$OUT/obrazky/" 2>/dev/null || true
 cp "$ROOT/assets/ruky.json" "$ROOT/assets/"*-web.webp "$OUT/ruce/"
+H=$(python3 -c "import json,sys;print((json.load(open(sys.argv[1])).get('hudba') or {}).get('soubor') or '')" "$ROOT/projekty/$P/scena.json")
+if [ -n "$H" ]; then mkdir -p "$OUT/hudba"; cp "$ROOT/assets/hudba/$H" "$OUT/hudba/"; fi
 echo "$OUT"
