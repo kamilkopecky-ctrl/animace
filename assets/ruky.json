@@ -1,0 +1,5 @@
+{
+ "pozn": "hrot = bod v obrázku (px), který se kryje s koncem kreslené čáry; ruka přichází zprava dole",
+ "tuzka": {"soubor": "ruka-tuzka.png", "nahled": "ruka-tuzka_768.webp", "sirka": 1260, "vyska": 950, "hrot": {"x": 0, "y": 744}, "hodi_se": "tenká grafitová linka"},
+ "fix":   {"soubor": "ruka-fix.png",   "nahled": "ruka-fix_768.webp",   "sirka": 1242, "vyska": 946, "hrot": {"x": 0, "y": 734}, "hodi_se": "tlustá černá linka, šipky, nadpisy"}
+}

@@ -9,7 +9,7 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
 - Rozvržení: hvězdice (mind-map), strom (klasifikace), galerie osobností, dva sloupce (srovnání).
 
 ## Ruka
-- Realistická ruka s tužkou: `assets/ruka.png` (průhledné pozadí), hrot tužky viz `assets/ruka.json`.
+- Dvě realistické ruce (průhledné pozadí): s tužkou `assets/ruka-tuzka.png` a s černým fixem `assets/ruka-fix.png`; hroty v `assets/ruky.json`. Ve videu se používá vždy jedna (výchozí: fix, odpovídá tlusté černé lince).
 - Ruka přichází zprava dole a její oříznutý okraj musí být vždy mimo záběr.
 
 ## Písma (Google Fonts, s češtinou)

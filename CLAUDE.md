@@ -4,7 +4,7 @@ Vlastní krátké vzdělávací animace (bez programu VideoScribe) pro Kamila Ko
 Komunikace česky.
 
 ## Co animace obsahuje
-Text psaný tužkou, obrázky „kreslené“ tužkou (realistická ruka `assets/ruka.png`), posuny a zoom kamery
+Text psaný tužkou, obrázky „kreslené“ tužkou (realistická ruka: `assets/ruka-tuzka.png` nebo `assets/ruka-fix.png`, hroty v `assets/ruky.json`), posuny a zoom kamery
 po plátně, hlas z ElevenLabs a hudba ze Suno. Obrázky připravuje Kamil v ChatGPT.
 
 ## Než začneš

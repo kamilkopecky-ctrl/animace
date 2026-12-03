@@ -14,6 +14,7 @@ Volba --force přegeneruje i existující.
 import base64, json, os, sys, urllib.request, urllib.error
 from pathlib import Path
 
+DEFAULT_VOICE = "4wpciNAsk7ENssuc9Vbo"  # Kamilův hlas (není tajné)
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -53,7 +54,7 @@ def list_voices(key):
 def main(argv):
     load_dotenv()
     key = os.environ.get("ELEVENLABS_API_KEY")
-    voice = os.environ.get("ELEVENLABS_VOICE_ID")
+    voice = os.environ.get("ELEVENLABS_VOICE_ID") or DEFAULT_VOICE
     model = os.environ.get("ELEVENLABS_MODEL_ID") or "eleven_multilingual_v2"
     if not key:
         msg = "Chybí ELEVENLABS_API_KEY (Settings → Secrets and variables → Actions → Secrets)."

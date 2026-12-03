@@ -7,7 +7,7 @@ mluvené slovo (ElevenLabs) a hudba v pozadí (Suno). Obrázky připravuje ChatG
 | Cesta | Co to je |
 |---|---|
 | `styl/STYL.md` | grafický styl (převzatý z Kamilových animací) |
-| `assets/ruka.png` | realistická ruka s tužkou, hrot v `assets/ruka.json` |
+| `assets/ruka-tuzka.png`, `assets/ruka-fix.png` | realistické ruce (tužka / fix), hroty v `assets/ruky.json` |
 | `projekty/<nazev>/hlas/*.txt` | texty k namluvení, jeden soubor = jeden úsek |
 | `projekty/<nazev>/hlas/*.mp3` | hotové nahrávky (vytváří GitHub Actions) |
 | `projekty/<nazev>/hlas/*.timing.json` | časy znaků pro synchronizaci textu s hlasem |
@@ -22,7 +22,7 @@ Klíč se **nikdy neukládá do souborů v repozitáři**. Patří do tajných p
    - Name: `ELEVENLABS_API_KEY`
    - Secret: váš klíč z elevenlabs.io (Profile → API Keys)
 3. Záložka **Variables** → **New repository variable**
-   - `ELEVENLABS_VOICE_ID` = ID zvoleného hlasu (v ElevenLabs u hlasu „Copy voice ID“)
+   - `ELEVENLABS_VOICE_ID` jen pokud chcete jiný hlas než výchozí `4wpciNAsk7ENssuc9Vbo` (zapsaný v `tools/tts.py`)
    - volitelně `ELEVENLABS_MODEL_ID` (výchozí `eleven_multilingual_v2`, umí česky)
 
 Hodnotu tajemství po uložení už nikdo neuvidí, ani Claude; workflow ho jen použije při volání ElevenLabs.
