@@ -60,7 +60,7 @@ add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=1600, 
 
 # --- kapitoly ---
 KAP = [
-    dict(k="kontext", x=700, y=450, barva=ORANZ, nadpis="KONTEXT", sipka="M1280 640 Q1190 585 1135 525",
+    dict(k="kontext", x=700, y=450, barva=ORANZ, nadpis="KONTEXT", sipka="M1300 780 Q1160 560 950 470",
          ikona=[  # špendlík na mapě + hodiny
              {"d": "M-60 40 c-50 -60 -50 -110 0 -110 c50 0 50 50 0 110 Z"},
              {"d": kruh(-60, -35, 16), "barva": ORANZ},
@@ -70,7 +70,7 @@ KAP = [
          radky=[("def", "Význam slov závisí na tom, kdo mluví, kde a kdy."),
                 ("def", "Tomuto jevu se říká deixe."),
                 ("psane", "„tady“, „my“, „už běžím“")], podtrh=(2, "deixe")),
-    dict(k="mluvni-akty", x=2500, y=450, barva=MODRA, nadpis="MLUVNÍ AKTY", sipka="M1920 640 Q2010 585 2065 525",
+    dict(k="mluvni-akty", x=2500, y=450, barva=MODRA, nadpis="MLUVNÍ AKTY", sipka="M1900 780 Q2040 560 2250 470",
          ikona=[  # bublina s vykřičníkem
              {"d": bublina(0, 0, 220, 130, 1)},
              {"d": "M0 -40 v45", "barva": MODRA}, {"d": kruh(0, 30, 6), "barva": MODRA},
@@ -79,7 +79,7 @@ KAP = [
                 ("psane", "„Slibuji, že přijdu.“"),
                 ("psane", "„Můžeš mi podat sůl?“")]),
     dict(k="spoluprace", x=2500, y=1380, barva=ZELENA, nadpis="SPOLUPRÁCE",
-         sipka="M1920 1150 Q2010 1205 2065 1265",
+         sipka="M2020 1110 Q2100 1260 2250 1330",
          ikona=[  # seznam se čtyřmi zaškrtnutími (4 maximy)
              *[{"d": f"M-80 {-60 + i * 40} l10 12 l20 -24", "barva": ZELENA} for i in range(4)],
              *[{"d": f"M-35 {-60 + i * 40} h{120 - (i % 2) * 30}"} for i in range(4)],
@@ -89,7 +89,7 @@ KAP = [
                 ("def", "Co sdělíme nad rámec doslovného významu, je implikatura.")],
          podtrh=(3, "implikatura")),
     dict(k="zdvorilost", x=700, y=1380, barva=RUZOVA, nadpis="ZDVOŘILOST",
-         sipka="M1280 1150 Q1190 1205 1135 1265",
+         sipka="M1180 1110 Q1100 1260 950 1330",
          ikona=[  # usměvavý obličej
              {"d": kruh(0, 0, 75)},
              {"d": kruh(-26, -20, 6)}, {"d": kruh(26, -20, 6)},
@@ -102,7 +102,7 @@ KAP = [
 
 for c in KAP:
     k = c["k"]
-    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=6, barva=INK)
+    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=10, barva=INK)
     sirka = round(len(c["nadpis"]) * 34 + 110)
     add(id=f"{k}-pruh", typ="ramecek", text=c["nadpis"], x=c["x"], y=c["y"], sirka=sirka, vyska=100, vel=54,
         barva=c["barva"], tloustka=4)

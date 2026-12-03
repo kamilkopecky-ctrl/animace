@@ -60,8 +60,8 @@
   {
    "id": "kontext-sipka",
    "typ": "sipka",
-   "d": "M1280 640 Q1190 585 1135 525",
-   "tloustka": 6,
+   "d": "M1300 780 Q1160 560 950 470",
+   "tloustka": 10,
    "barva": "#1a1a1a"
   },
   {
@@ -139,8 +139,8 @@
   {
    "id": "mluvni-akty-sipka",
    "typ": "sipka",
-   "d": "M1920 640 Q2010 585 2065 525",
-   "tloustka": 6,
+   "d": "M1900 780 Q2040 560 2250 470",
+   "tloustka": 10,
    "barva": "#1a1a1a"
   },
   {
@@ -208,8 +208,8 @@
   {
    "id": "spoluprace-sipka",
    "typ": "sipka",
-   "d": "M1920 1150 Q2010 1205 2065 1265",
-   "tloustka": 6,
+   "d": "M2020 1110 Q2100 1260 2250 1330",
+   "tloustka": 10,
    "barva": "#1a1a1a"
   },
   {
@@ -301,8 +301,8 @@
   {
    "id": "zdvorilost-sipka",
    "typ": "sipka",
-   "d": "M1280 1150 Q1190 1205 1135 1265",
-   "tloustka": 6,
+   "d": "M1180 1110 Q1100 1260 950 1330",
+   "tloustka": 10,
    "barva": "#1a1a1a"
   },
   {

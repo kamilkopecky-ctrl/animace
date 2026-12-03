@@ -37,7 +37,8 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
   podtržená barvou kapitoly. Obrázek (barevná ilustrace) pod příklady nebo vedle.
 - Seznamy (typy, kategorie): řádky s **čárkovaným rámečkem** vlevo (`cara: "carkovana"`), věta s podtržením,
   malý obrázek, vpravo vysvětlení černě a otázka VERZÁLKAMI oranžově. Skupinu lze sevřít šedou složenou závorkou.
-- Šipky tenké (cca 6 px), černé, s otevřeným hrotem, zakřivené od středového rámečku ke kapitolám.
+- Šipky výrazné: tloušťka cca 10 px, délka cca 300–400 px na plátně (Kamil 3. 12.: „šipky obecně větší“), černé,
+  s otevřeným hrotem, zakřivené od středu ke kapitolám.
 - Varianta z E-Bezpečí (9. 10.): obrázek nahoře → barevný pruh s bílým nadpisem (`pruh`) → popis; použít, jen když to Kamil řekne.
 
 ## Šipky
