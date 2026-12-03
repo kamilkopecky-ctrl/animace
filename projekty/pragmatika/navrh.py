@@ -418,7 +418,7 @@ zabery.append({"id": "zaver", "hlas": hlas("08a-zaver", HLAS_ZAVER_A),
                "prvky": [add(id="zaver-podtrh", typ="podtrzeni", k="uvod-zima", cast="zima", barva=ORANZ)]})
 gx, gy = SLOTY[7]
 zx, zy = CX + gx * DX, CY + gy * DY
-zaver = [add(id="zaver-nadpis", typ="ramecek", text="CO SI ODNÉST", x=zx, y=zy - 380, sirka=600, vyska=100, vel=54,
+zaver = [add(id="zaver-nadpis", typ="ramecek", text="ZAPAMATUJME SI", x=zx, y=zy - 380, sirka=660, vyska=100, vel=54,
              barva=HNEDA, tloustka=4)]
 for i, (slovo, barva) in enumerate([("KDO?", ORANZ), ("KOMU?", MODRA), ("KDY?", ZELENA), ("PROČ?", RUZOVA)]):
     zaver.append(add(id=f"zaver-{i + 1}", typ="text", text=slovo, x=zx - 330 + (i % 2) * 660, y=zy - 140 + (i // 2) * 170,

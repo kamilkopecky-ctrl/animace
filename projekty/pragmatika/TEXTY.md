@@ -299,7 +299,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 
 ## 27. zaver-2
 **Na obrazovce:**
-- CO SI ODNÉST  _(nadpis v rámečku)_
+- ZAPAMATUJME SI  _(nadpis v rámečku)_
 - KDO?  _(text)_
 - KOMU?  _(text)_
 - KDY?  _(text)_
@@ -322,4 +322,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 528, v mluveném slově: 1082.
+Celkem slov na obrazovce: 527, v mluveném slově: 1082.

@@ -9,7 +9,7 @@
   osnova: úvod („Je tu zima“), jak spolu mluvíme, záměr mluvčího, perspektiva a strategie, přesvědčování
   a argumentace, manipulace a asertivita, presupozice, reference a deixe, závěr.
 - **Náhled:** https://claude.ai/artifact/TvPSTGDADjMkTEiNFJmdGp
-- **Rozvržení:** mřížka 3 × 3 – uprostřed úvod, kolem 7 kapitol a „Co si odnést“; každá kapitola má dva záběry
+- **Rozvržení:** mřížka 3 × 3 – uprostřed úvod, kolem 7 kapitol a „Zapamatujme si“; každá kapitola má dva záběry
   (A, B) a dva úseky hlasu (`NNa-…`, `NNb-…`).
 
 | Soubor | Co to je |

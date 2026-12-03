@@ -1802,10 +1802,10 @@
   {
    "id": "zaver-nadpis",
    "typ": "ramecek",
-   "text": "CO SI ODNÉST",
+   "text": "ZAPAMATUJME SI",
    "x": 1050,
    "y": 2020,
-   "sirka": 600,
+   "sirka": 660,
    "vyska": 100,
    "vel": 54,
    "barva": "#8a5a2b",
