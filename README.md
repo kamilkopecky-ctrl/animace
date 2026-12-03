@@ -27,7 +27,7 @@ Klíč se **nikdy neukládá do souborů v repozitáři**. Patří do tajných p
    - Secret: váš klíč z elevenlabs.io (Profile → API Keys)
 3. Záložka **Variables** → **New repository variable**
    - `ELEVENLABS_VOICE_ID` jen pokud chcete jiný hlas než výchozí `4wpciNAsk7ENssuc9Vbo` (zapsaný v `tools/tts.py`)
-   - volitelně `ELEVENLABS_MODEL_ID` (výchozí `eleven_multilingual_v2`, umí česky)
+   - volitelně `ELEVENLABS_MODEL_ID` (výchozí `eleven_v4`, umí česky; dřív `eleven_multilingual_v2`)
 
 Hodnotu tajemství po uložení už nikdo neuvidí, ani Claude; workflow ho jen použije při volání ElevenLabs.
 

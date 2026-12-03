@@ -13,6 +13,9 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
 ## Pravidla
 - Klíč ElevenLabs je jen v GitHub secret `ELEVENLABS_API_KEY`; nikdy ho nezapisuj do souborů ani nevypisuj.
   Hlas generuje workflow `.github/workflows/hlas.yml` z `projekty/*/hlas/*.txt`.
+- **Model hlasu: Eleven v4** (`eleven_v4`, Kamil 3. 12.; dřív Multilingual v2 pletl otázky a oznamovací věty).
+  **Hlas může mít emoce:** `stability` 0,35, `style` 0,4, speaker boost (`tools/tts.py`, přepsatelné
+  `ELEVENLABS_STABILITY`/`ELEVENLABS_STYLE`). Model jde zvolit i ve workflow (`inputs[model]`). v4 vrací časy písmen.
 - **Mluvené slovo negenerovat hned.** Namlouvá se jen na Kamilovo vyžádání po schválení animace (workflow se
   spouští ručně: `gh api -X POST repos/kamilkopecky-ctrl/animace/actions/workflows/hlas.yml/dispatches -f ref=main
   -f 'inputs[projekt]=<nazev>'`). Do té doby náhled odhaduje délku záběrů z textu (~0,42 s/slovo).
