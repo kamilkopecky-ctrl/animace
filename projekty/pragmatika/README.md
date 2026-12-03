@@ -1,6 +1,6 @@
 # Pragmatika češtiny
 
-- **Stav:** rozpracováno – rozšířená verze (cca 10–11 min), **schváleno, video hotové** (`video/pragmatika-cestiny.mp4`, 11:20), popis pro YouTube v `youtube-popis.md`; **hlas namluven**
+- **Stav:** rozpracováno – rozšířená verze (cca 10–11 min), **schváleno, video hotové** (`video/pragmatika-cestiny.mp4`, 11:21, finální: písma z assets/fonty, interpunkce, odkaz nad rukou), popis pro YouTube v `youtube-popis.md`; **hlas namluven**
   (20 úseků, Eleven v4, cca 8 min mluveného slova), hudba Learning Together.
 - **Zdroj obsahu:** Lucie Saicová Římalová, Pragmatika (Karolinum 2014),
   https://ucjtk.ff.cuni.cz/wp-content/uploads/sites/57/2015/11/pragmatika.pdf
