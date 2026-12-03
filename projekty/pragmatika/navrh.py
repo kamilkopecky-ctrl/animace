@@ -304,17 +304,20 @@ uvod_b = [add(id="uvod-zima", typ="text", text="„Je tu zima.“", x=CX, y=CY +
               tloustka=6, barva=INK),
           add(id="uvod-l1", typ="text", text="konstatování?", x=CX - 480, y=CY + 470, pismo="text", vel=44, barva=INK),
           add(id="uvod-l2", typ="text", text="prosba?", x=CX + 480, y=CY + 470, pismo="text", vel=44, barva=INK),
-          add(id="uvod-veta", typ="text", text="VĚTA = co je napsáno", x=CX, y=CY + 590, pismo="nadpis", vel=46, barva=ORANZ),
-          add(id="uvod-vyp", typ="text", text="VÝPOVĚĎ = věta řečená v konkrétní situaci", x=CX, y=CY + 665, pismo="nadpis",
+          add(id="uvod-veta", typ="text", text="VĚTA = co je napsáno", x=CX, y=CY + 780, pismo="nadpis", vel=46, barva=ORANZ),
+          add(id="uvod-vyp", typ="text", text="VÝPOVĚĎ = věta řečená v konkrétní situaci", x=CX, y=CY + 855, pismo="nadpis",
               vel=46, barva=ORANZ)]
 uvod_b.insert(1, add(id="uvod-zima-vlocky", typ="kresba", pohyb={"typ": "snezeni", "draha": 110, "rychlost": 26}, x=CX, y=CY + 280, mer=1,
                     cary=[{"d": vlocka(x, y, r), "barva": MODRA, "sirka": 4} for x, y, r in
                           [(-400, -35, 22), (-320, 20, 16), (-450, 35, 13), (330, -30, 20), (410, 15, 16), (355, 55, 12)]]))
+pw, ph = velikost_obrazku("obrazky/promrzla.webp", 260, 360)
+uvod_b.insert(2, add(id="uvod-promrzla", typ="obrazek", soubor="obrazky/promrzla.webp", x=CX, y=round(CY + 345 + ph / 2),
+                     sirka=pw, vyska=ph))
 uvod_b.append(add(id="uvod-vyp-podtrh", typ="podtrzeni", k="uvod-vyp", cast="v konkrétní situaci", barva=ORANZ))
-STRED_BOX = (CX - 700, CY - 440 - oh / 2, CX + 700, CY + 700)
+STRED_BOX = (CX - 700, CY - 440 - oh / 2, CX + 700, CY + 890)
 zabery.append({"id": "uvod", "hlas": hlas("00a-uvod", HLAS_UVOD_A), "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 190)),
                "prvky": uvod_a})
-zabery.append({"id": "uvod-2", "hlas": hlas("00b-uvod", HLAS_UVOD_B), "kamera": kam_box((CX - 650, CY - 40, CX + 650, CY + 710)),
+zabery.append({"id": "uvod-2", "hlas": hlas("00b-uvod", HLAS_UVOD_B), "kamera": kam_box((CX - 650, CY - 40, CX + 650, CY + 900)),
                "prvky": uvod_b})
 
 
@@ -360,7 +363,7 @@ for n, c in enumerate(KAPITOLY, 1):
 
 # --- závěr: návrat do třídy, pak poslední pole mapy ---
 zabery.append({"id": "zaver", "hlas": hlas("08a-zaver", HLAS_ZAVER_A),
-               "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 720)),
+               "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 900)),
                "prvky": [add(id="zaver-podtrh", typ="podtrzeni", k="uvod-zima", cast="zima", barva=ORANZ)]})
 gx, gy = SLOTY[7]
 zx, zy = CX + gx * DX, CY + gy * DY

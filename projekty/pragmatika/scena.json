@@ -51,6 +51,11 @@
   {
    "id": "uvod-vlocky",
    "typ": "kresba",
+   "pohyb": {
+    "typ": "snezeni",
+    "draha": 46,
+    "rychlost": 14
+   },
    "x": 3131,
    "y": 1758,
    "mer": 1,
@@ -80,12 +85,7 @@
      "barva": "#507dbf",
      "sirka": 4
     }
-   ],
-   "pohyb": {
-    "typ": "snezeni",
-    "draha": 46,
-    "rychlost": 14
-   }
+   ]
   },
   {
    "id": "uvod-zima",
@@ -136,7 +136,7 @@
    "typ": "text",
    "text": "VĚTA = co je napsáno",
    "x": 3200,
-   "y": 2990,
+   "y": 3180,
    "pismo": "nadpis",
    "vel": 46,
    "barva": "#f15a29"
@@ -146,7 +146,7 @@
    "typ": "text",
    "text": "VÝPOVĚĎ = věta řečená v konkrétní situaci",
    "x": 3200,
-   "y": 3065,
+   "y": 3255,
    "pismo": "nadpis",
    "vel": 46,
    "barva": "#f15a29"
@@ -154,6 +154,11 @@
   {
    "id": "uvod-zima-vlocky",
    "typ": "kresba",
+   "pohyb": {
+    "typ": "snezeni",
+    "draha": 110,
+    "rychlost": 26
+   },
    "x": 3200,
    "y": 2680,
    "mer": 1,
@@ -188,12 +193,16 @@
      "barva": "#507dbf",
      "sirka": 4
     }
-   ],
-   "pohyb": {
-    "typ": "snezeni",
-    "draha": 110,
-    "rychlost": 26
-   }
+   ]
+  },
+  {
+   "id": "uvod-promrzla",
+   "typ": "obrazek",
+   "soubor": "obrazky/promrzla.webp",
+   "x": 3200,
+   "y": 2925,
+   "sirka": 109,
+   "vyska": 360
   },
   {
    "id": "uvod-vyp-podtrh",
@@ -362,7 +371,7 @@
   {
    "id": "mluvime-sipka",
    "typ": "sipka",
-   "d": "M2463 1680 Q2202 1343 1846 1109",
+   "d": "M2464 1741 Q2188 1375 1814 1110",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -556,7 +565,7 @@
   {
    "id": "zamer-sipka",
    "typ": "sipka",
-   "d": "M3184 1573 Q3250 1372 3176 1174",
+   "d": "M3183 1573 Q3249 1372 3176 1174",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -747,7 +756,7 @@
   {
    "id": "perspektiva-sipka",
    "typ": "sipka",
-   "d": "M3938 1734 Q4253 1558 4477 1276",
+   "d": "M3937 1795 Q4254 1605 4478 1311",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -921,7 +930,7 @@
   {
    "id": "presvedcovani-sipka",
    "typ": "sipka",
-   "d": "M3950 2336 Q4207 2398 4460 2319",
+   "d": "M3950 2396 Q4211 2445 4460 2355",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1135,7 +1144,7 @@
   {
    "id": "manipulace-sipka",
    "typ": "sipka",
-   "d": "M3936 3065 Q4164 3379 4488 3592",
+   "d": "M3937 3126 Q4161 3424 4478 3618",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1297,7 +1306,7 @@
   {
    "id": "presupozice-sipka",
    "typ": "sipka",
-   "d": "M3196 3150 Q3125 3360 3193 3570",
+   "d": "M3195 3340 Q3124 3455 3194 3570",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1468,7 +1477,7 @@
   {
    "id": "deixe-sipka",
    "typ": "sipka",
-   "d": "M2464 3073 Q2134 3295 1900 3618",
+   "d": "M2463 3135 Q2135 3342 1902 3652",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1554,7 +1563,7 @@
   {
    "id": "zaver-sipka",
    "typ": "sipka",
-   "d": "M2450 2355 Q2161 2283 1870 2351",
+   "d": "M2450 2416 Q2164 2330 1870 2384",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1619,13 +1628,14 @@
    "id": "uvod-2",
    "hlas": "00b-uvod",
    "kamera": {
-    "x": 2413,
-    "y": 2292,
-    "w": 1573
+    "x": 2214,
+    "y": 2275,
+    "w": 1972
    },
    "prvky": [
     "uvod-zima",
     "uvod-zima-vlocky",
+    "uvod-promrzla",
     "uvod-s1",
     "uvod-s2",
     "uvod-l1",
@@ -1638,9 +1648,9 @@
   {
    "id": "mluvime-sipka",
    "kamera": {
-    "x": -878,
-    "y": -242,
-    "w": 6085
+    "x": -1055,
+    "y": -246,
+    "w": 6440
    },
    "prvky": [
     "mluvime-sipka"
@@ -1688,9 +1698,9 @@
   {
    "id": "zamer-sipka",
    "kamera": {
-    "x": 147,
-    "y": -242,
-    "w": 6085
+    "x": -30,
+    "y": -246,
+    "w": 6440
    },
    "prvky": [
     "zamer-sipka"
@@ -1741,9 +1751,9 @@
   {
    "id": "perspektiva-sipka",
    "kamera": {
-    "x": 1182,
-    "y": -242,
-    "w": 6085
+    "x": 1005,
+    "y": -246,
+    "w": 6440
    },
    "prvky": [
     "perspektiva-sipka"
@@ -1795,7 +1805,7 @@
    "id": "presvedcovani-sipka",
    "kamera": {
     "x": 2414,
-    "y": 1345,
+    "y": 1440,
     "w": 3612
    },
    "prvky": [
@@ -2002,9 +2012,9 @@
    "id": "zaver",
    "hlas": "08a-zaver",
    "kamera": {
-    "x": 1606,
-    "y": 1463,
-    "w": 3189
+    "x": 1417,
+    "y": 1447,
+    "w": 3566
    },
    "prvky": [
     "zaver-podtrh"
