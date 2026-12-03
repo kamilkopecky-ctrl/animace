@@ -8,6 +8,10 @@ on:
         description: "Název adresáře v projekty/ (prázdné = všechny)"
         type: string
         default: ""
+      useky:
+        description: "Jen vybrané úseky (id oddělená čárkou, např. 01-delka,03-zaver); prázdné = všechny"
+        type: string
+        default: ""
       model:
         description: "Model ElevenLabs (prázdné = výchozí eleven_v4)"
         type: string
@@ -33,7 +37,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID || secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_MODEL_ID: ${{ inputs.model || vars.ELEVENLABS_MODEL_ID || secrets.ELEVENLABS_MODEL_ID }}
-        run: python3 tools/tts.py ${{ inputs.force && '--force' || '' }} ${{ inputs.projekt && format('--projekt={0}', inputs.projekt) || '' }}
+        run: python3 tools/tts.py ${{ inputs.force && '--force' || '' }} ${{ inputs.projekt && format('--projekt={0}', inputs.projekt) || '' }} ${{ inputs.useky && format('--useky={0}', inputs.useky) || '' }}
       - name: Uložit nahrávky do repozitáře
         run: |
           git config user.name "github-actions[bot]"

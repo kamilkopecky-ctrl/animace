@@ -400,13 +400,27 @@ function textyMd(){const P=Object.fromEntries(S.prvky.map(p=>[p.id,p]));const L=
   if(z.hlas)L.push('',`Hlas: ${HLAS[z.hlas]?.txt||'(text hlasu chybí)'}`);L.push('')});return L.join('\n')}
 function textyHtml(){const P=Object.fromEntries(S.prvky.map(p=>[p.id,p]));return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><b style="font-weight:500;flex:1">Přehled textů po záběrech</b><button id="tCopy">Kopírovat</button></div>`+
  S.zabery.map((z,i)=>{const it=z.prvky.map(id=>P[id]).filter(p=>p&&(p.text||p.typ==='podtrzeni')).map(p=>p.typ==='podtrzeni'?`<li style="color:var(--mut)">podtrženo: „${esc(p.cast)}“</li>`:`<li${p.typ!=='text'?' style="font-weight:500"':''}>${esc(p.text)}</li>`).join('');
-  return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="font-size:13px;color:var(--mut)">${i+1}. ${esc(z.id)} · od ${fmt(starts()[i])}</div><ul style="margin:4px 0;padding-left:20px">${it||'<li style="color:var(--mut)">(bez textu)</li>'}</ul>${z.hlas?`<label style="display:block;font-size:13px;color:var(--mut)">Hlas (${esc(z.hlas)})${S.hlas_upravy&&S.hlas_upravy[z.hlas]!=null?' · <b style="color:#c0392b;font-weight:500">upraveno</b>':''}<textarea data-hlas="${esc(z.hlas)}" rows="2" style="display:block;width:100%;margin-top:3px;font:15px/1.4 inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical">${esc(HLAS[z.hlas]?.txt||'')}</textarea></label>`:''}</div>`}).join('')}
+  return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="font-size:13px;color:var(--mut)">${i+1}. ${esc(z.id)} · od ${fmt(starts()[i])}</div><ul style="margin:4px 0;padding-left:20px">${it||'<li style="color:var(--mut)">(bez textu)</li>'}</ul>${z.hlas?`<label style="display:block;font-size:13px;color:var(--mut)">Hlas (${esc(z.hlas)})${S.hlas_upravy&&S.hlas_upravy[z.hlas]!=null?' · <b style="color:#c0392b;font-weight:500">upraveno</b>':''}<textarea data-hlas="${esc(z.hlas)}" rows="2" style="display:block;width:100%;margin-top:3px;font:inherit;font-size:15px;line-height:1.4;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical">${esc(HLAS[z.hlas]?.txt||'')}</textarea></label>${hlasTlac(z.hlas)}`:''}</div>`}).join('')}
 $('bTexty').onclick=()=>{const t=$('texty');t.hidden=!t.hidden;$('bTexty').classList.toggle('on',!t.hidden);if(!t.hidden){t.innerHTML=textyHtml();t.scrollIntoView({behavior:'smooth',block:'start'})}};
 $('texty').addEventListener('click',async e=>{if(e.target.id!=='tCopy')return;try{await navigator.clipboard.writeText(textyMd());toast('Přehled textů zkopírován')}catch{toast('Kopírování se nepovedlo')}});
 $('texty').addEventListener('input',e=>{const id=e.target.dataset.hlas;if(!id)return;const v=e.target.value;S.hlas_upravy=S.hlas_upravy||{};S.hlas_upravy[id]=v;
  const H=HLAS[id]=HLAS[id]||{a:null};H.txt=v;if(!H.a||H.odhad){H.odhad=true;H.a=null;H.dur=Math.max(2,v.trim().split(/\s+/).length*0.42+0.4)}else H.zmeneno=true;
  $('json').value=JSON.stringify(S,null,1);timeline()});
-$('texty').addEventListener('focusout',e=>{if(e.target.dataset.hlas)zabList()});
+function hlasTlac(id){const H=HLAS[id]||{},ma=H.a&&!H.odhad,upr=S.hlas_upravy&&S.hlas_upravy[id]!=null;
+ return `<div style="display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap">
+ <button data-hplay="${esc(id)}" ${ma?'':'disabled title="Úsek ještě není namluvený"'} style="min-height:30px;padding:0 10px;font-size:13px">▶ Přehrát${ma&&upr?' (staré znění)':''}</button>
+ <button data-hgen="${esc(id)}" class="${upr?'on':''}" style="min-height:30px;padding:0 10px;font-size:13px" title="Zkopíruje žádost o nové namluvení jen tohoto úseku – vložte ji do chatu">↻ ${ma?'Přegenerovat':'Namluvit'} úsek</button>
+ ${ma&&H.dur?`<span class="mut" style="font-size:12px">${H.dur.toFixed(1)} s</span>`:''}</div>`}
+let hAudio=null;
+$('texty').addEventListener('click',async e=>{const pl=e.target.closest('[data-hplay]'),gn=e.target.closest('[data-hgen]');
+ if(pl){const H=HLAS[pl.dataset.hplay];if(!H||!H.a)return;if(running)return toast('Nejdřív zastavte přehrávání animace');
+  if(hAudio===H.a&&!H.a.paused){H.a.pause();pl.textContent='▶ Přehrát';return}
+  if(hAudio)hAudio.pause();document.querySelectorAll('[data-hplay]').forEach(b=>b.textContent=b.textContent.replace('■ Zastavit','▶ Přehrát'));
+  hAudio=H.a;H.a.currentTime=0;H.a.play().catch(()=>toast('Prohlížeč zablokoval zvuk'));pl.textContent='■ Zastavit';H.a.onended=()=>{pl.textContent='▶ Přehrát'}}
+ if(gn){const id=gn.dataset.hgen,proj=PROJ||'<nazev>',txt=(HLAS[id]?.txt||'').trim();
+  const msg=`Přegeneruj hlas pro animaci ${proj}, úsek ${id}.\nText úseku (ulož do projekty/${proj}/hlas/${id}.txt):\n${txt}`;
+  try{await navigator.clipboard.writeText(msg);toast('Žádost pro úsek '+id+' zkopírována – vložte ji do chatu')}catch{toast('Kopírování se nepovedlo')}}});
+$('texty').addEventListener('focusout',e=>{if(e.target.dataset.hlas){zabList();setTimeout(()=>{if(!document.activeElement||!document.activeElement.dataset||!document.activeElement.dataset.hlas)$('texty').innerHTML=textyHtml()},0)}});
 let PROJ='';fetch('projekt.txt').then(r=>r.ok?r.text():'').then(t=>PROJ=(t||'').trim()).catch(()=>{});
 function hlasDlg(){const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))],slov=ids.reduce((a,id)=>a+(HLAS[id]?.txt||'').trim().split(/\s+/).filter(Boolean).length,0),
  upr=Object.keys(S.hlas_upravy||{}),hotovo=ids.filter(id=>HLAS[id]&&!HLAS[id].odhad).length,proj=PROJ||'<nazev>';

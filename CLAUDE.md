@@ -45,6 +45,11 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
   zapsat do `projekty/<nazev>/hlas/<id>.txt`, klíč `hlas_upravy` ze scény odstranit, uložit `scena.json`, commit
   + push, spustit workflow s `-f 'inputs[projekt]=<nazev>' -f 'inputs[force]=true'`, počkat, `git pull`,
   přestavět a zveřejnit náhled.
+- **Jednotlivé úseky hlasu:** v panelu Texty má každý úsek ▶ Přehrát a ↻ Přegenerovat/Namluvit úsek. Žádost
+  „Přegeneruj hlas pro animaci <nazev>, úsek <id>“ + nový text: text zapsat do `projekty/<nazev>/hlas/<id>.txt`
+  (a odstranit `<id>` z `hlas_upravy` ve scéně, pokud tam je), commit + push, workflow s
+  `-f 'inputs[projekt]=<nazev>' -f 'inputs[useky]=<id>' -f 'inputs[force]=true'` (víc úseků oddělit čárkou),
+  počkat, `git pull`, přestavět a zveřejnit náhled. Platí i tady: jen na Kamilovo vyžádání.
 - **Každá animace = samostatný adresář `projekty/<nazev>/`** (krátký název bez diakritiky, např. `silne-heslo`):
   - `README.md` – téma, zdroj obsahu, stav (rozpracováno / hotovo), odkaz na náhled
   - `navrh.py` – první návrh plátna, `scena.json` – aktuální scéna (po Kamilových úpravách)

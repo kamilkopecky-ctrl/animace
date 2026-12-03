@@ -8,7 +8,7 @@ Pro každý soubor projekty/<projekt>/hlas/*.txt vytvoří vedle něj:
 Klíč se čte z proměnné prostředí ELEVENLABS_API_KEY (GitHub secret nebo lokální .env),
 nikdy ne ze souboru v repozitáři.
 
-Použití: python3 tools/tts.py [--projekt=nazev] [--force] [cesta/k/souboru.txt ...]   (bez argumentů: všechny .txt bez .mp3)
+Použití: python3 tools/tts.py [--projekt=nazev] [--useky=id1,id2] [--force] [cesta/k/souboru.txt ...]   (bez argumentů: všechny .txt bez .mp3)
 Namlouvá se jen na vyžádání, po schválení animace.
 Volba --force přegeneruje i existující.
 """
@@ -71,7 +71,10 @@ def main(argv):
 
     force = "--force" in argv
     projekt = next((a.split("=", 1)[1] for a in argv if a.startswith("--projekt=")), "*") or "*"
+    useky = next((a.split("=", 1)[1] for a in argv if a.startswith("--useky=")), "")
     paths = [Path(a) for a in argv if not a.startswith("--")]
+    if useky and projekt != "*":
+        paths = [ROOT / "projekty" / projekt / "hlas" / f"{u.strip()}.txt" for u in useky.split(",") if u.strip()]
     if not paths:
         paths = sorted(ROOT.glob(f"projekty/{projekt}/hlas/*.txt"))
     done = 0
