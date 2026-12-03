@@ -281,6 +281,22 @@ uvod_a = [add(id="uvod-obr", typ="obrazek", soubor="obrazky/trida-okno.webp", x=
               barva=INK, tloustka=5),
           add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=CX, y=CY + 150, pismo="text", vel=44,
               barva=INK)]
+# padající vločky v Terezině bublině (bublina v obrázku: střed cca 40 % šířky, 17 % výšky)
+def vlocka(cx, cy, r):
+    d = ""
+    for i in range(6):
+        a = math.pi / 2 + i * math.pi / 3
+        d += f"M{cx:.0f} {cy:.0f} L{cx + r * math.cos(a):.1f} {cy - r * math.sin(a):.1f} "
+        mx, my = cx + 0.6 * r * math.cos(a), cy - 0.6 * r * math.sin(a)
+        for s in (-1, 1):
+            b = a + s * 0.6
+            d += f"M{mx:.1f} {my:.1f} L{mx + 0.32 * r * math.cos(b):.1f} {my - 0.32 * r * math.sin(b):.1f} "
+    return d.strip()
+
+
+uvod_a.insert(1, add(id="uvod-vlocky", typ="kresba", x=round(CX - ow / 2 + ow * 0.399), y=round(CY - 440 - oh / 2 + oh * 0.2),
+                     mer=1, cary=[{"d": vlocka(x, y, r), "barva": MODRA, "sirka": 4}
+                                  for x, y, r in [(-75, -20, 21), (0, -34, 16), (70, -16, 22), (-30, 26, 18), (48, 30, 15)]]))
 uvod_b = [add(id="uvod-zima", typ="text", text="„Je tu zima.“", x=CX, y=CY + 300, pismo="psane", vel=76, barva=ORANZ),
           add(id="uvod-s1", typ="sipka", d=f"M{CX - 150} {CY + 330} Q{CX - 300} {CY + 350} {CX - 400} {CY + 400}",
               tloustka=6, barva=INK),
@@ -291,6 +307,9 @@ uvod_b = [add(id="uvod-zima", typ="text", text="„Je tu zima.“", x=CX, y=CY +
           add(id="uvod-veta", typ="text", text="VĚTA = co je napsáno", x=CX, y=CY + 590, pismo="nadpis", vel=46, barva=ORANZ),
           add(id="uvod-vyp", typ="text", text="VÝPOVĚĎ = věta řečená v konkrétní situaci", x=CX, y=CY + 665, pismo="nadpis",
               vel=46, barva=ORANZ)]
+uvod_b.insert(1, add(id="uvod-zima-vlocky", typ="kresba", x=CX, y=CY + 280, mer=1,
+                    cary=[{"d": vlocka(x, y, r), "barva": MODRA, "sirka": 4} for x, y, r in
+                          [(-400, -35, 22), (-320, 20, 16), (-450, 35, 13), (330, -30, 20), (410, 15, 16), (355, 55, 12)]]))
 uvod_b.append(add(id="uvod-vyp-podtrh", typ="podtrzeni", k="uvod-vyp", cast="v konkrétní situaci", barva=ORANZ))
 STRED_BOX = (CX - 700, CY - 440 - oh / 2, CX + 700, CY + 700)
 zabery.append({"id": "uvod", "hlas": hlas("00a-uvod", HLAS_UVOD_A), "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 190)),
