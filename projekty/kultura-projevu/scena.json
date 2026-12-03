@@ -1,0 +1,1490 @@
+{
+ "nazev": "Kultura mluveného projevu",
+ "format": {
+  "sirka": 1920,
+  "vyska": 1080,
+  "fps": 30
+ },
+ "pozadi": "#ffffff",
+ "ruka": "pero2",
+ "velikost_ruky": 0.54,
+ "chveni_ruky": 1.0,
+ "hudba": {
+  "soubor": "learning-together.mp3",
+  "hlasitost": 0.25,
+  "pod_hlasem": 0.11
+ },
+ "odkaz": "www.kopeckykamil.cz",
+ "prejezd": 1.0,
+ "prvky": [
+  {
+   "id": "uvod-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/uvod.webp",
+   "x": 2400,
+   "y": 1200,
+   "sirka": 640,
+   "vyska": 420
+  },
+  {
+   "id": "nadpis",
+   "typ": "ramecek",
+   "text": "KULTURA MLUVENÉHO PROJEVU",
+   "x": 2400,
+   "y": 1500,
+   "sirka": 1685,
+   "vyska": 170,
+   "vel": 100,
+   "barva": "#1a1a1a",
+   "tloustka": 5
+  },
+  {
+   "id": "podnadpis",
+   "typ": "text",
+   "text": "Jak mluvit srozumitelně, spisovně a přiměřeně situaci",
+   "x": 2400,
+   "y": 1650,
+   "pismo": "text",
+   "vel": 42,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k1-nadpis",
+   "typ": "pruh",
+   "text": "VÝSLOVNOST",
+   "podtext": "(ORTOEPICKÁ NORMA)",
+   "x": 150,
+   "y": -99,
+   "sirka": 462,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#f15a29",
+   "tloustka": 10
+  },
+  {
+   "id": "k1-def",
+   "typ": "text",
+   "text": "Pravidla spisovné výslovnosti.",
+   "x": 150,
+   "y": 64,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "spisovné",
+    "výslovnosti."
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k1-def2",
+   "typ": "text",
+   "text": "Vyslovujeme všechny hlásky, ale ne podle písma.",
+   "x": 150,
+   "y": 110,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "spisovné",
+    "výslovnosti."
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k1-p1",
+   "typ": "text",
+   "text": "jestli – ne „jesli“",
+   "x": 150,
+   "y": 195,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#f15a29"
+  },
+  {
+   "id": "k1-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k1-p1",
+   "cast": "jestli",
+   "barva": "#f15a29"
+  },
+  {
+   "id": "k1-p2",
+   "typ": "text",
+   "text": "vždyť – ne „dyť“",
+   "x": 150,
+   "y": 259,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#f15a29"
+  },
+  {
+   "id": "k1-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k1-p2",
+   "cast": "vždyť",
+   "barva": "#f15a29"
+  },
+  {
+   "id": "k1-p3",
+   "typ": "text",
+   "text": "hrad [hrat], kdo [gdo]",
+   "x": 150,
+   "y": 324,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#f15a29"
+  },
+  {
+   "id": "k1-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k1-p3",
+   "cast": "[hrat]",
+   "barva": "#f15a29"
+  },
+  {
+   "id": "k1-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/ortoepie.webp",
+   "x": 150,
+   "y": 514,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k1-sipka",
+   "typ": "sipka",
+   "d": "M1612 1374 Q1120 845 541 473",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k2-nadpis",
+   "typ": "pruh",
+   "text": "PŘÍZVUK A TAKT",
+   "podtext": null,
+   "x": 1650,
+   "y": -111,
+   "sirka": 551,
+   "vyska": 100,
+   "vel": 50,
+   "barva": "#507dbf",
+   "tloustka": 10
+  },
+  {
+   "id": "k2-def",
+   "typ": "text",
+   "text": "V češtině je přízvuk vždy na první slabice slova.",
+   "x": 1650,
+   "y": 40,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "první",
+    "slabice"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k2-def2",
+   "typ": "text",
+   "text": "Předložka si přízvuk bere sama.",
+   "x": 1650,
+   "y": 86,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "první",
+    "slabice"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k2-p1",
+   "typ": "text",
+   "text": "KAmarád, Učitelka",
+   "x": 1650,
+   "y": 171,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#507dbf"
+  },
+  {
+   "id": "k2-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k2-p1",
+   "cast": "KA",
+   "barva": "#507dbf"
+  },
+  {
+   "id": "k2-p2",
+   "typ": "text",
+   "text": "NA stole, DO školy",
+   "x": 1650,
+   "y": 235,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#507dbf"
+  },
+  {
+   "id": "k2-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k2-p2",
+   "cast": "NA",
+   "barva": "#507dbf"
+  },
+  {
+   "id": "k2-p3",
+   "typ": "text",
+   "text": "Viděl jsem ho. = jeden takt",
+   "x": 1650,
+   "y": 300,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#507dbf"
+  },
+  {
+   "id": "k2-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k2-p3",
+   "cast": "jeden takt",
+   "barva": "#507dbf"
+  },
+  {
+   "id": "k2-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/prizvuk.webp",
+   "x": 1650,
+   "y": 490,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k2-sipka",
+   "typ": "sipka",
+   "d": "M1938 1277 Q2014 952 1934 720",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k3-nadpis",
+   "typ": "pruh",
+   "text": "DŮRAZ",
+   "podtext": "(VĚTNÝ PŘÍZVUK)",
+   "x": 3150,
+   "y": -43,
+   "sirka": 403,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#5fbb46",
+   "tloustka": 10
+  },
+  {
+   "id": "k3-def",
+   "typ": "text",
+   "text": "Nejdůležitější slovo věty vyslovíme výrazněji.",
+   "x": 3150,
+   "y": 120,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "Nejdůležitější"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k3-p1",
+   "typ": "text",
+   "text": "Petr přijde zítra.",
+   "x": 3150,
+   "y": 205,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#5fbb46"
+  },
+  {
+   "id": "k3-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k3-p1",
+   "cast": "zítra",
+   "barva": "#5fbb46"
+  },
+  {
+   "id": "k3-p2",
+   "typ": "text",
+   "text": "Petr přijde zítra.",
+   "x": 3150,
+   "y": 270,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#5fbb46"
+  },
+  {
+   "id": "k3-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k3-p2",
+   "cast": "Petr",
+   "barva": "#5fbb46"
+  },
+  {
+   "id": "k3-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/duraz.webp",
+   "x": 3150,
+   "y": 460,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k3-sipka",
+   "typ": "sipka",
+   "d": "M2865 1277 Q2954 1030 2889 689",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k4-nadpis",
+   "typ": "pruh",
+   "text": "INTONACE",
+   "podtext": "(MELODIE ŘEČI)",
+   "x": 4650,
+   "y": -76,
+   "sirka": 383,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#ee3483",
+   "tloustka": 10
+  },
+  {
+   "id": "k4-def",
+   "typ": "text",
+   "text": "Stoupání a klesání hlasu na konci výpovědi.",
+   "x": 4650,
+   "y": 87,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "Stoupání",
+    "klesání"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k4-p1",
+   "typ": "text",
+   "text": "Prší. ↘",
+   "x": 4650,
+   "y": 172,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#ee3483"
+  },
+  {
+   "id": "k4-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k4-p1",
+   "cast": "↘",
+   "barva": "#ee3483"
+  },
+  {
+   "id": "k4-p2",
+   "typ": "text",
+   "text": "Prší? ↗",
+   "x": 4650,
+   "y": 237,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#ee3483"
+  },
+  {
+   "id": "k4-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k4-p2",
+   "cast": "↗",
+   "barva": "#ee3483"
+  },
+  {
+   "id": "k4-p3",
+   "typ": "text",
+   "text": "Kdy přijdeš? ↘",
+   "x": 4650,
+   "y": 301,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#ee3483"
+  },
+  {
+   "id": "k4-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k4-p3",
+   "cast": "↘",
+   "barva": "#ee3483"
+  },
+  {
+   "id": "k4-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/intonace.webp",
+   "x": 4650,
+   "y": 491,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k4-sipka",
+   "typ": "sipka",
+   "d": "M3188 1374 Q3767 1002 4259 473",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k5-nadpis",
+   "typ": "pruh",
+   "text": "PAUZA",
+   "podtext": null,
+   "x": 4650,
+   "y": 1222,
+   "sirka": 268,
+   "vyska": 100,
+   "vel": 50,
+   "barva": "#4f2b83",
+   "tloustka": 10
+  },
+  {
+   "id": "k5-def",
+   "typ": "text",
+   "text": "Ticho, které člení řeč na smysluplné celky.",
+   "x": 4650,
+   "y": 1373,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "člení"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k5-def2",
+   "typ": "text",
+   "text": "Dává čas posluchači i mluvčímu.",
+   "x": 4650,
+   "y": 1419,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "člení"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k5-p1",
+   "typ": "text",
+   "text": "Pomilovat, nelze popravit.",
+   "x": 4650,
+   "y": 1504,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "k5-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k5-p1",
+   "cast": "Pomilovat,",
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "k5-p2",
+   "typ": "text",
+   "text": "Pomilovat nelze, popravit.",
+   "x": 4650,
+   "y": 1568,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "k5-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k5-p2",
+   "cast": "nelze,",
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "k5-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/pauza.webp",
+   "x": 4650,
+   "y": 1758,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k5-sipka",
+   "typ": "sipka",
+   "d": "M3300 1505 Q3773 1611 4250 1537",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k6-nadpis",
+   "typ": "pruh",
+   "text": "HLAS",
+   "podtext": "(PARAVERBÁLNÍ PROSTŘEDKY)",
+   "x": 4650,
+   "y": 2524,
+   "sirka": 598,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#d91b26",
+   "tloustka": 10
+  },
+  {
+   "id": "k6-def",
+   "typ": "text",
+   "text": "Jak řeč zní: tempo, hlasitost, výška a barva hlasu.",
+   "x": 4650,
+   "y": 2687,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "tempo,",
+    "hlasitost,",
+    "výška",
+    "barva"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k6-p1",
+   "typ": "text",
+   "text": "Ani rychle, ani pomalu.",
+   "x": 4650,
+   "y": 2772,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#d91b26"
+  },
+  {
+   "id": "k6-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k6-p1",
+   "cast": "Ani rychle,",
+   "barva": "#d91b26"
+  },
+  {
+   "id": "k6-p2",
+   "typ": "text",
+   "text": "Hlasitost podle prostoru.",
+   "x": 4650,
+   "y": 2837,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#d91b26"
+  },
+  {
+   "id": "k6-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k6-p2",
+   "cast": "podle prostoru.",
+   "barva": "#d91b26"
+  },
+  {
+   "id": "k6-p3",
+   "typ": "text",
+   "text": "Barva hlasu prozradí emoce.",
+   "x": 4650,
+   "y": 2901,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#d91b26"
+  },
+  {
+   "id": "k6-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k6-p3",
+   "cast": "emoce.",
+   "barva": "#d91b26"
+  },
+  {
+   "id": "k6-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/hlas.webp",
+   "x": 4650,
+   "y": 3091,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k6-sipka",
+   "typ": "sipka",
+   "d": "M3171 1634 Q3669 2205 4260 2622",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k7-nadpis",
+   "typ": "pruh",
+   "text": "ŘEČ TĚLA",
+   "podtext": "(NEVERBÁLNÍ PROSTŘEDKY)",
+   "x": 3150,
+   "y": 2524,
+   "sirka": 559,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#8a5a2b",
+   "tloustka": 10
+  },
+  {
+   "id": "k7-def",
+   "typ": "text",
+   "text": "Mimika, gesta, oční kontakt, postoj a vzdálenost.",
+   "x": 3150,
+   "y": 2687,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "Mimika,",
+    "gesta,",
+    "oční",
+    "kontakt,"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k7-p1",
+   "typ": "text",
+   "text": "Pohled do očí posluchačů",
+   "x": 3150,
+   "y": 2772,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#8a5a2b"
+  },
+  {
+   "id": "k7-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k7-p1",
+   "cast": "do očí",
+   "barva": "#8a5a2b"
+  },
+  {
+   "id": "k7-p2",
+   "typ": "text",
+   "text": "Gesta slova doprovázejí",
+   "x": 3150,
+   "y": 2837,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#8a5a2b"
+  },
+  {
+   "id": "k7-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k7-p2",
+   "cast": "doprovázejí",
+   "barva": "#8a5a2b"
+  },
+  {
+   "id": "k7-p3",
+   "typ": "text",
+   "text": "Tělo říká totéž co slova",
+   "x": 3150,
+   "y": 2901,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#8a5a2b"
+  },
+  {
+   "id": "k7-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k7-p3",
+   "cast": "totéž",
+   "barva": "#8a5a2b"
+  },
+  {
+   "id": "k7-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/gesta.webp",
+   "x": 3150,
+   "y": 3091,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k7-sipka",
+   "typ": "sipka",
+   "d": "M2835 1728 Q2785 2103 2892 2391",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k8-nadpis",
+   "typ": "pruh",
+   "text": "MONOLOG",
+   "podtext": "(MLUVÍ JEDEN)",
+   "x": 1650,
+   "y": 2501,
+   "sirka": 364,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#0f8b8d",
+   "tloustka": 10
+  },
+  {
+   "id": "k8-def",
+   "typ": "text",
+   "text": "Referát, výklad, proslov.",
+   "x": 1650,
+   "y": 2664,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "přípravu"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k8-def2",
+   "typ": "text",
+   "text": "Potřebuje přípravu a jasnou stavbu.",
+   "x": 1650,
+   "y": 2710,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "přípravu"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k8-p1",
+   "typ": "text",
+   "text": "úvod – jádro – závěr",
+   "x": 1650,
+   "y": 2795,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#0f8b8d"
+  },
+  {
+   "id": "k8-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k8-p1",
+   "cast": "úvod – jádro – závěr",
+   "barva": "#0f8b8d"
+  },
+  {
+   "id": "k8-p2",
+   "typ": "text",
+   "text": "spisovná a srozumitelná slova",
+   "x": 1650,
+   "y": 2859,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#0f8b8d"
+  },
+  {
+   "id": "k8-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k8-p2",
+   "cast": "srozumitelná",
+   "barva": "#0f8b8d"
+  },
+  {
+   "id": "k8-p3",
+   "typ": "text",
+   "text": "bez „ehm“, „jako“, „prostě“",
+   "x": 1650,
+   "y": 2924,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#0f8b8d"
+  },
+  {
+   "id": "k8-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k8-p3",
+   "cast": "bez",
+   "barva": "#0f8b8d"
+  },
+  {
+   "id": "k8-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/monolog.webp",
+   "x": 1650,
+   "y": 3114,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k8-sipka",
+   "typ": "sipka",
+   "d": "M1965 1728 Q1864 2004 1920 2368",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k9-nadpis",
+   "typ": "pruh",
+   "text": "DIALOG",
+   "podtext": "(MLUVČÍ SE STŘÍDAJÍ)",
+   "x": 150,
+   "y": 2524,
+   "sirka": 501,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#b2192a",
+   "tloustka": 10
+  },
+  {
+   "id": "k9-def",
+   "typ": "text",
+   "text": "Rozhovor stojí na střídání replik a naslouchání.",
+   "x": 150,
+   "y": 2687,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "naslouchání."
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k9-p1",
+   "typ": "text",
+   "text": "Nechám druhého domluvit.",
+   "x": 150,
+   "y": 2772,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#b2192a"
+  },
+  {
+   "id": "k9-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k9-p1",
+   "cast": "domluvit.",
+   "barva": "#b2192a"
+  },
+  {
+   "id": "k9-p2",
+   "typ": "text",
+   "text": "Reaguji na to, co řekl.",
+   "x": 150,
+   "y": 2837,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#b2192a"
+  },
+  {
+   "id": "k9-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k9-p2",
+   "cast": "Reaguji",
+   "barva": "#b2192a"
+  },
+  {
+   "id": "k9-p3",
+   "typ": "text",
+   "text": "Když nerozumím, zeptám se.",
+   "x": 150,
+   "y": 2901,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#b2192a"
+  },
+  {
+   "id": "k9-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k9-p3",
+   "cast": "zeptám se.",
+   "barva": "#b2192a"
+  },
+  {
+   "id": "k9-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/dialog.webp",
+   "x": 150,
+   "y": 3091,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k9-sipka",
+   "typ": "sipka",
+   "d": "M1629 1634 Q1038 2051 540 2622",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "k10-nadpis",
+   "typ": "pruh",
+   "text": "HODNOCENÍ",
+   "podtext": "(PROJEV ŽÁKŮ VE ŠKOLE)",
+   "x": 150,
+   "y": 1201,
+   "sirka": 540,
+   "vyska": 124,
+   "vel": 50,
+   "barva": "#2b7a3d",
+   "tloustka": 10
+  },
+  {
+   "id": "k10-def",
+   "typ": "text",
+   "text": "Kritéria předem: obsah, stavba, jazyk,",
+   "x": 150,
+   "y": 1364,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "Kritéria",
+    "předem:"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k10-def2",
+   "typ": "text",
+   "text": "výslovnost a řeč těla.",
+   "x": 150,
+   "y": 1410,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "Kritéria",
+    "předem:"
+   ],
+   "barva_zvyrazneni": "#d91b26",
+   "zvyrazneni_tucne": true
+  },
+  {
+   "id": "k10-p1",
+   "typ": "text",
+   "text": "Nejdřív ocenit, co se povedlo.",
+   "x": 150,
+   "y": 1495,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#2b7a3d"
+  },
+  {
+   "id": "k10-p1-podtrh",
+   "typ": "podtrzeni",
+   "k": "k10-p1",
+   "cast": "ocenit,",
+   "barva": "#2b7a3d"
+  },
+  {
+   "id": "k10-p2",
+   "typ": "text",
+   "text": "Konkrétní rada: „V závěru zpomal.“",
+   "x": 150,
+   "y": 1559,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#2b7a3d"
+  },
+  {
+   "id": "k10-p2-podtrh",
+   "typ": "podtrzeni",
+   "k": "k10-p2",
+   "cast": "Konkrétní rada:",
+   "barva": "#2b7a3d"
+  },
+  {
+   "id": "k10-p3",
+   "typ": "text",
+   "text": "Sebehodnocení i hodnocení spolužáky",
+   "x": 150,
+   "y": 1624,
+   "pismo": "pacifico",
+   "vel": 44,
+   "barva": "#2b7a3d"
+  },
+  {
+   "id": "k10-p3-podtrh",
+   "typ": "podtrzeni",
+   "k": "k10-p3",
+   "cast": "Sebehodnocení",
+   "barva": "#2b7a3d"
+  },
+  {
+   "id": "k10-obr",
+   "typ": "obrazek",
+   "soubor": "obrazky/hodnoceni.webp",
+   "x": 150,
+   "y": 1814,
+   "sirka": 380,
+   "vyska": 280
+  },
+  {
+   "id": "k10-sipka",
+   "typ": "sipka",
+   "d": "M1500 1507 Q1023 1437 550 1547",
+   "tloustka": 10,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "konec-ohen-l",
+   "typ": "ohnostroj",
+   "x": 5780,
+   "y": 1440,
+   "sirka": 340,
+   "vyska": 640,
+   "pocet": 3,
+   "polomer": 140
+  },
+  {
+   "id": "konec-ohen-p",
+   "typ": "ohnostroj",
+   "x": 6920,
+   "y": 1440,
+   "sirka": 340,
+   "vyska": 640,
+   "pocet": 3,
+   "polomer": 140
+  },
+  {
+   "id": "konec-diky",
+   "typ": "text",
+   "text": "Děkuji za pozornost",
+   "x": 6350,
+   "y": 1230,
+   "pismo": "nadpis",
+   "vel": 96,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "konec-kamil",
+   "typ": "obrazek",
+   "soubor": "obrazky/kamil.webp",
+   "x": 6350,
+   "y": 1482,
+   "sirka": 520,
+   "vyska": 363
+  },
+  {
+   "id": "konec-yt1",
+   "typ": "text",
+   "text": "Další vzdělávací videa najdete na:",
+   "x": 6350,
+   "y": 1743,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "konec-yt",
+   "typ": "text",
+   "text": "youtube.com/kopeckyk",
+   "x": 6350,
+   "y": 1813,
+   "pismo": "nadpis",
+   "vel": 56,
+   "barva": "#f15a29"
+  },
+  {
+   "id": "konec-zdroj",
+   "typ": "text",
+   "text": "Zdroj: Okruhy SZZ ČJL (Bc.): Zvuková rovina jazyka a mluvený projev",
+   "x": 6350,
+   "y": 1895,
+   "pismo": "text",
+   "vel": 30,
+   "barva": "#1a1a1a"
+  }
+ ],
+ "zabery": [
+  {
+   "id": "uvod",
+   "hlas": "00-uvod",
+   "kamera": {
+    "x": 1650,
+    "y": 998,
+    "w": 1500
+   },
+   "prvky": [
+    "uvod-obr",
+    "nadpis",
+    "podnadpis"
+   ]
+  },
+  {
+   "id": "k1-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k1-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k1",
+   "hlas": "01-k1",
+   "kamera": {
+    "x": -690,
+    "y": -231,
+    "w": 1680
+   },
+   "prvky": [
+    "k1-nadpis",
+    "k1-def",
+    "k1-def2",
+    "k1-p1",
+    "k1-p1-podtrh",
+    "k1-p2",
+    "k1-p2-podtrh",
+    "k1-p3",
+    "k1-p3-podtrh",
+    "k1-obr"
+   ]
+  },
+  {
+   "id": "k2-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k2-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k2",
+   "hlas": "02-k2",
+   "kamera": {
+    "x": 831,
+    "y": -231,
+    "w": 1638
+   },
+   "prvky": [
+    "k2-nadpis",
+    "k2-def",
+    "k2-def2",
+    "k2-p1",
+    "k2-p1-podtrh",
+    "k2-p2",
+    "k2-p2-podtrh",
+    "k2-p3",
+    "k2-p3-podtrh",
+    "k2-obr"
+   ]
+  },
+  {
+   "id": "k3-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k3-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k3",
+   "hlas": "03-k3",
+   "kamera": {
+    "x": 2408,
+    "y": -175,
+    "w": 1484
+   },
+   "prvky": [
+    "k3-nadpis",
+    "k3-def",
+    "k3-p1",
+    "k3-p1-podtrh",
+    "k3-p2",
+    "k3-p2-podtrh",
+    "k3-obr"
+   ]
+  },
+  {
+   "id": "k4-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k4-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k4",
+   "hlas": "04-k4",
+   "kamera": {
+    "x": 3850,
+    "y": -208,
+    "w": 1599
+   },
+   "prvky": [
+    "k4-nadpis",
+    "k4-def",
+    "k4-p1",
+    "k4-p1-podtrh",
+    "k4-p2",
+    "k4-p2-podtrh",
+    "k4-p3",
+    "k4-p3-podtrh",
+    "k4-obr"
+   ]
+  },
+  {
+   "id": "k5-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k5-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k5",
+   "hlas": "05-k5",
+   "kamera": {
+    "x": 3889,
+    "y": 1102,
+    "w": 1522
+   },
+   "prvky": [
+    "k5-nadpis",
+    "k5-def",
+    "k5-def2",
+    "k5-p1",
+    "k5-p1-podtrh",
+    "k5-p2",
+    "k5-p2-podtrh",
+    "k5-obr"
+   ]
+  },
+  {
+   "id": "k6-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k6-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k6",
+   "hlas": "06-k6",
+   "kamera": {
+    "x": 3850,
+    "y": 2392,
+    "w": 1599
+   },
+   "prvky": [
+    "k6-nadpis",
+    "k6-def",
+    "k6-p1",
+    "k6-p1-podtrh",
+    "k6-p2",
+    "k6-p2-podtrh",
+    "k6-p3",
+    "k6-p3-podtrh",
+    "k6-obr"
+   ]
+  },
+  {
+   "id": "k7-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k7-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k7",
+   "hlas": "07-k7",
+   "kamera": {
+    "x": 2350,
+    "y": 2392,
+    "w": 1599
+   },
+   "prvky": [
+    "k7-nadpis",
+    "k7-def",
+    "k7-p1",
+    "k7-p1-podtrh",
+    "k7-p2",
+    "k7-p2-podtrh",
+    "k7-p3",
+    "k7-p3-podtrh",
+    "k7-obr"
+   ]
+  },
+  {
+   "id": "k8-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k8-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k8",
+   "hlas": "08-k8",
+   "kamera": {
+    "x": 810,
+    "y": 2369,
+    "w": 1680
+   },
+   "prvky": [
+    "k8-nadpis",
+    "k8-def",
+    "k8-def2",
+    "k8-p1",
+    "k8-p1-podtrh",
+    "k8-p2",
+    "k8-p2-podtrh",
+    "k8-p3",
+    "k8-p3-podtrh",
+    "k8-obr"
+   ]
+  },
+  {
+   "id": "k9-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k9-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k9",
+   "hlas": "09-k9",
+   "kamera": {
+    "x": -650,
+    "y": 2392,
+    "w": 1599
+   },
+   "prvky": [
+    "k9-nadpis",
+    "k9-def",
+    "k9-p1",
+    "k9-p1-podtrh",
+    "k9-p2",
+    "k9-p2-podtrh",
+    "k9-p3",
+    "k9-p3-podtrh",
+    "k9-obr"
+   ]
+  },
+  {
+   "id": "k10-sipka",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": [
+    "k10-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "k10",
+   "hlas": "10-k10",
+   "kamera": {
+    "x": -690,
+    "y": 1069,
+    "w": 1680
+   },
+   "prvky": [
+    "k10-nadpis",
+    "k10-def",
+    "k10-def2",
+    "k10-p1",
+    "k10-p1-podtrh",
+    "k10-p2",
+    "k10-p2-podtrh",
+    "k10-p3",
+    "k10-p3-podtrh",
+    "k10-obr"
+   ]
+  },
+  {
+   "id": "prehled",
+   "hlas": "11-zaver",
+   "kamera": {
+    "x": -750,
+    "y": -272,
+    "w": 6300
+   },
+   "prvky": []
+  },
+  {
+   "id": "konec",
+   "kamera": {
+    "x": 5600,
+    "y": 1118,
+    "w": 1500
+   },
+   "prvky": [
+    "konec-ohen-l",
+    "konec-ohen-p",
+    "konec-diky",
+    "konec-kamil",
+    "konec-yt1",
+    "konec-yt",
+    "konec-zdroj"
+   ],
+   "pauza": 6
+  }
+ ]
+}

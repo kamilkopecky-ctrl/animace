@@ -264,7 +264,7 @@ function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){
  if(p.typ==='pruh'||p.typ==='ramecek'){inp('sirka','Šířka');inp('vyska','Výška')}
  if(p.typ==='kresba')inp('mer','Měřítko','number',0.05);
  if(p.typ==='obrazek'||p.typ==='ohnostroj'){inp('sirka','Šířka');inp('vyska','Výška')}
- if(p.typ==='sipka')inp('tloustka','Tloušťka');
+ if(p.typ==='sipka'||p.typ==='pruh'||p.typ==='ramecek')inp('tloustka',p.typ==='sipka'?'Tloušťka':'Tloušťka okraje');
  if(p.typ!=='kresba')F.push(`<label class="f"><span>Barva</span><input data-k="barva" type="color" value="${esc(p.barva||'#1a1a1a')}"></label>`);
  el.innerHTML=F.join('')+'<p class="hint">Text přepíšete dvojklikem přímo na plátně (Enter potvrdí, Esc zruší). Šipky posunete tažením, X/Y je u nich posun.</p>'}
 $('props').addEventListener('input',e=>{if(e.target.dataset.k!=='text')return;const p=S.prvky.find(q=>q.id===sel);if(!p._snap){snap();p._snap=1}p.text=e.target.value;build();overlay()});
