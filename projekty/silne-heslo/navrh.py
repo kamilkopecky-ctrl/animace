@@ -48,14 +48,14 @@ add(id="podnadpis", typ="text", text="Jak ochránit svůj účet?", x=1600, y=11
 
 # --- kapitoly ---
 KAP = [
-    dict(k="delka", x=700, y=450, barva=ORANZ, nadpis="DÉLKA", sipka="M1280 640 Q1190 585 1135 525",
+    dict(k="delka", x=700, y=450, barva=ORANZ, nadpis="DÉLKA", sipka="M1290 650 Q1100 570 950 470",
          ikona=[
              {"d": "M-130 -35 h260 v70 h-260 Z"},
              *[{"d": kruh(-95 + i * 38, 0, 9), "barva": ORANZ} for i in range(6)],
              {"d": "M-130 65 h260"}, {"d": "M-112 53 l-18 12 l18 12"}, {"d": "M112 53 l18 12 l-18 12"},
          ],
          radky=[("def", "Čím delší heslo, tím hůř se prolamuje."), ("text", "Aspoň 12 znaků, ideálně víc.")], podtrh=(2, "12 znaků")),
-    dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1920 640 Q2010 585 2065 525",
+    dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1910 650 Q2080 570 2220 470",
          ikona=[
              {"d": "M-110 -70 h220 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-130 l-45 38 v-38 h-45 "
                    "a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20 Z"},
@@ -63,7 +63,7 @@ KAP = [
          ],
          radky=[("def", "Místo jednoho slova použij celou větu:"), ("psane", "kocour jí rohlík na střeše")]),
     dict(k="kazdy-ucet", x=2500, y=1380, barva=ZELENA, nadpis="PRO KAŽDÝ ÚČET JINÉ",
-         sipka="M1920 1150 Q2010 1205 2065 1265",
+         sipka="M1910 1120 Q2010 1220 2060 1290",
          ikona=[
              {"d": klic(0, -60, [(52, 22), (70, 14)])},
              {"d": klic(0, 0, [(44, 14), (60, 24), (76, 12)]), "barva": ZELENA},
@@ -71,7 +71,7 @@ KAP = [
          ],
          radky=[("def", "Když jedno unikne, ostatní jsou v bezpečí."), ("text", "Pomůže správce hesel.")], podtrh=(2, "správce hesel")),
     dict(k="dvoufazove", x=700, y=1380, barva=RUZOVA, nadpis="DVOUFÁZOVÉ OVĚŘENÍ",
-         sipka="M1280 1150 Q1190 1205 1135 1265",
+         sipka="M1290 1120 Q1190 1220 1120 1290",
          ikona=[
              {"d": "M-55 -95 h110 a14 14 0 0 1 14 14 v172 a14 14 0 0 1 -14 14 h-110 "
                    "a14 14 0 0 1 -14 -14 v-172 a14 14 0 0 1 14 -14 Z"},
@@ -83,7 +83,7 @@ KAP = [
 
 for c in KAP:
     k = c["k"]
-    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=6, barva=INK)
+    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=10, barva=INK)
     sirka = round(len(c["nadpis"]) * 34 + 110)
     add(id=f"{k}-pruh", typ="ramecek", text=c["nadpis"], x=c["x"], y=c["y"], sirka=sirka, vyska=100, vel=54,
         barva=c["barva"], tloustka=4)
