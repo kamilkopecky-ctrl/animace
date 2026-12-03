@@ -1,0 +1,1 @@
+A za čtvrté, zapněte dvoufázové ověření. Kromě hesla zadáte i kód z mobilu, takže samotné heslo útočníkovi nestačí.
