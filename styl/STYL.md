@@ -60,8 +60,8 @@ vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá
 podrobnější vysvětlení. Orientačně 650–750 slov mluveného slova, 80–150 prvků.
 
 ## Hudba na pozadí (Kamil, 3. 12.)
-- Jen **jemně v pozadí**: mezi větami hlasitost 0,18 (cca −15 dB pod hlasem), **pod hlasem se ztiší** na 0,08
-  (cca −22 dB), na začátku plynulé zesílení, na konci zeslabení. Ve scéně `hudba: {soubor, hlasitost, pod_hlasem}`,
+- Jen **jemně v pozadí**: mezi větami hlasitost 0,25 (cca −12 dB pod hlasem), **pod hlasem se ztiší** na 0,11
+  (cca −19 dB; Kamil 3. 12.: 0,18/0,08 bylo skoro neslyšet), na začátku plynulé zesílení, na konci zeslabení. Ve scéně `hudba: {soubor, hlasitost, pod_hlasem}`,
   v editoru posuvník Hudba. Hudba ze Suno ve sdílené složce `assets/hudba/` (výchozí `exploring-the-unknown.mp3`, 5:02).
 - Při exportu MP4 stejné chování přes ffmpeg (`sidechaincompress` hudby podle hlasu, `afade`, `alimiter`).
 

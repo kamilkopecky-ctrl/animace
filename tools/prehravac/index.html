@@ -178,7 +178,7 @@ function showAll(v){for(const id in parts)for(const q of parts[id])setPart(q,v?1
 function setPart(q,k){if(q.k==='path')q.e.style.strokeDashoffset=k>=1?0:k<=0?q.L+2:q.L*(1-k);
  if(q.k==='text'){const b=q.b;q.r.setAttribute('x',b.x-4);q.r.setAttribute('y',b.y-30);q.r.setAttribute('height',b.height+60);q.r.setAttribute('width',k>=1?b.width+8:b.width*k)}
  if(q.k==='bar'){q.e.setAttribute('width',q.w*k)}
- if(q.k==='img'){const a=Math.min(1,Math.max(0,k/0.88)),c=Math.min(1,Math.max(0,(k-0.88)/0.12));const R=a*q.L;for(const m of q.mps){const loc=Math.min(m.L,Math.max(0,R-m.start));m.el.style.strokeDashoffset=loc>=m.L?0:loc<=0?m.L+2:m.L-loc}q.c.setAttribute('opacity',c)}}
+ if(q.k==='img'){const a=Math.min(1,Math.max(0,k/0.88)),c=Math.min(1,Math.max(0,(k-0.88)/0.12));const R=a*q.L;for(const m of q.mps){const loc=Math.min(m.L,Math.max(0,R-m.start)),on=a>0&&(R>m.start||(m.L<1&&R>=m.start&&R>0));m.el.style.visibility=on?'visible':'hidden';m.el.style.strokeDashoffset=loc>=m.L?0:loc<=0?m.L+2:m.L-loc}q.c.setAttribute('opacity',c)}}
 
 /* ---------- překryv: rámečky záběrů, výběr ---------- */
 let ram=true;
@@ -352,7 +352,7 @@ async function play(from=0){T++;const tok=T;running=true;if(audio){audio.pause()
  catch(e){if(e!=='stop')throw e}
  if(tok===T){handOut();running=false;paused=false;ctl()}}
 let MUS=null,MUSon=false,MUSt=null;
-function hudbaCfg(){return Object.assign({soubor:null,hlasitost:0.18,pod_hlasem:0.08},S.hudba||{})}
+function hudbaCfg(){return Object.assign({soubor:null,hlasitost:0.25,pod_hlasem:0.11},S.hudba||{})}
 function hudbaStart(t){const h=hudbaCfg();clearInterval(MUSt);if(!h.soubor||!(h.hlasitost>0)){if(MUS)MUS.pause();MUSon=false;return}
  if(!MUS||MUS.dataset.f!==h.soubor){if(MUS)MUS.pause();MUS=new Audio('hudba/'+h.soubor);MUS.dataset.f=h.soubor;MUS.loop=true;MUS.preload='auto'}
  const go=()=>{try{MUS.currentTime=MUS.duration?t%MUS.duration:t}catch{}MUS.volume=0;MUS.play().catch(()=>{});MUSon=true};

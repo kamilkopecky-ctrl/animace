@@ -145,7 +145,7 @@ scena = {
     "ruka": "pero2",
     "velikost_ruky": 0.54,
     "chveni_ruky": 1.0,
-    "hudba": {"soubor": "exploring-the-unknown.mp3", "hlasitost": 0.18, "pod_hlasem": 0.08},
+    "hudba": {"soubor": "exploring-the-unknown.mp3", "hlasitost": 0.25, "pod_hlasem": 0.11},
     "odkaz": "www.kopeckykamil.cz",
     "prejezd": 1.0,
     "prvky": prvky,
