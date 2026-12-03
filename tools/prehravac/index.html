@@ -39,6 +39,11 @@ aside h2{font-size:14px;font-weight:500;margin:4px 0 8px;color:var(--mut)}
 #kam svg{position:absolute;inset:0;width:100%;height:100%}
 #kamOdkaz{position:absolute;right:2.5%;bottom:2.2%;color:#8a8a8a;font-family:Rubik;font-size:5px}
 .kamnav{display:flex;gap:6px;align-items:center;margin-bottom:14px;font-size:13px;color:var(--mut)}.kamnav button{min-height:30px;padding:0 10px}.kamnav span{flex:1}
+.pas{display:flex;gap:10px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);scroll-snap-type:x proximity}
+.th{flex:none;width:150px;cursor:pointer;scroll-snap-align:start}.th .im{position:relative;aspect-ratio:16/9;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.th.on .im{box-shadow:0 0 0 3px var(--acc)}.th svg{position:absolute;inset:0;width:100%;height:100%}.th .lb{display:flex;gap:6px;align-items:center;margin-top:5px;font-size:12px}
+.th .n{color:#fff;border-radius:4px;padding:0 6px;font-weight:500}.th .id{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.th .t{color:var(--mut);font-variant-numeric:tabular-nums}
+.th button{min-height:24px;padding:0 7px;font-size:11px}
 #zab{list-style:none;margin:0 0 14px;padding:0;max-height:330px;overflow:auto}
 #zab li{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 4px;border-radius:6px;cursor:pointer;font-size:13px}
 #zab li:hover{background:var(--bg)}#zab li.on{background:var(--bg);outline:1px solid var(--line)}
@@ -68,6 +73,7 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
  <button id="bCopy">Kopírovat scena.json</button>
  <button id="bSave">Stáhnout scena.json</button>
 </header>
+<nav id="pas" class="pas" aria-label="Záběry kamery"></nav>
 <main>
  <section>
   <div id="stage"><svg id="sv" xmlns="http://www.w3.org/2000/svg"><g id="W"></g><g id="O"></g></svg><div id="odkaz"></div><img id="ruka" alt=""></div>
@@ -77,8 +83,6 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
   <h2>Pohled kamery</h2>
   <div id="kam"><svg id="kamSv" xmlns="http://www.w3.org/2000/svg"></svg><div id="kamOdkaz"></div></div>
   <div class="kamnav"><button id="kPrev" aria-label="Předchozí záběr">‹</button><span id="kamLbl"></span><button id="kPlay">▶ záběr</button><button id="kNext" aria-label="Další záběr">›</button></div>
-  <h2>Záběry kamery</h2>
-  <ul id="zab"></ul>
   <h2>Vybraný prvek</h2>
   <div id="props"><p class="hint">Klikněte na prvek na plátně.</p></div>
   <details style="margin-top:10px"><summary style="font-size:13px;color:var(--mut);cursor:pointer">scena.json</summary><textarea id="json" readonly></textarea></details>
@@ -161,7 +165,13 @@ function bboxW(g){const b=g.getBBox(),m=g.getCTM(),wm=W.getCTM().inverse().multi
 
 /* ---------- panel ---------- */
 function dur(z){return z.hlas&&HLAS[z.hlas]?HLAS[z.hlas].dur:null}
-function zabList(){$('zab').innerHTML=S.zabery.map((z,i)=>{const d=dur(z);return `<li data-i="${i}" class="${selCam===i?'on':''}"><span class="n" style="background:${BARVY[i%BARVY.length]}">${i+1}</span><span>${esc(z.id)}${z.hlas?'':' <span class="t">(bez hlasu)</span>'}</span><span class="t">${d?(HLAS[z.hlas].odhad?'~':'')+d.toFixed(1)+' s':''}</span><button data-play="${i}" aria-label="Přehrát od záběru ${i+1}">▶</button></li>`}).join('')}
+let TH=[];
+function thumbNodes(){if(mode!=='edit'&&TH.length===S.zabery.length)return TH;TH=S.zabery.map((z,i)=>{const vis=new Set(S.zabery.slice(0,i+1).flatMap(q=>q.prvky));const cl=W.cloneNode(true);cl.removeAttribute('id');
+ cl.querySelectorAll('[data-id]').forEach(g=>{if(!vis.has(g.dataset.id))g.remove()});return cl});return TH}
+function zabList(){if(!S)return;const pas=$('pas');
+ if(running&&pas.children.length===S.zabery.length){[...pas.children].forEach((c,i)=>c.classList.toggle('on',selCam===i));pas.children[selCam]?.scrollIntoView({block:'nearest',inline:'nearest'});return}
+ const N=thumbNodes();pas.innerHTML=S.zabery.map((z,i)=>{const d=dur(z);return `<div class="th ${selCam===i?'on':''}" data-i="${i}"><div class="im"><svg xmlns="http://www.w3.org/2000/svg" viewBox="${z.kamera.x} ${z.kamera.y} ${z.kamera.w} ${z.kamera.w*9/16}"></svg></div><div class="lb"><span class="n" style="background:${BARVY[i%BARVY.length]}">${i+1}</span><span class="id">${esc(z.id)}</span><span class="t">${d?(HLAS[z.hlas].odhad?'~':'')+d.toFixed(1)+' s':''}</span><button data-play="${i}" aria-label="Přehrát od záběru ${i+1}">▶</button></div></div>`}).join('');
+ [...pas.querySelectorAll('svg')].forEach((sv2,i)=>sv2.appendChild(N[i].cloneNode(true)));pas.children[selCam??-1]?.scrollIntoView({block:'nearest',inline:'nearest'})}
 function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){el.innerHTML='<p class="hint">Klikněte na prvek na plátně.</p>';return}
  const F=[];const inp=(k,lab,type='number',step=1)=>F.push(`<label class="f"><span>${lab}</span><input data-k="${k}" type="${type}" step="${step}" value="${esc(p[k]??'')}"></label>`);
  F.push(`<p class="hint" style="margin:0 0 8px">${esc(p.typ)} · <b>${esc(p.id)}</b></p>`);
@@ -188,35 +198,41 @@ function editText(){drag=null;const p=S.prvky.find(q=>q.id===sel);if(!p||!('text
  stage.appendChild(ta);g.style.opacity=0.15;const orig=p.text;snap();
  const fit=()=>{ta.style.width=w+'px';const nw=Math.max(w,ta.scrollWidth+16);ta.style.width=nw+'px';ta.style.left=(cx-nw/2)+'px';ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};
  ta.addEventListener('input',()=>{p.text=ta.value;fit();camPrev()});
- const done=(ok)=>{if(closed)return;closed=true;if(!ok){p.text=orig;undo.pop()}else if(p.text===orig)undo.pop();ta.remove();build();overlay();props();sync()};
+ const done=(ok)=>{if(closed)return;closed=true;if(!ok){p.text=orig;undo.pop()}else if(p.text===orig)undo.pop();ta.remove();build();overlay();props();sync();zabList();if(mode==='play')showShot(selCam??0)};
  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();done(true)}if(e.key==='Escape'){e.preventDefault();done(false)}e.stopPropagation()});
  ta.addEventListener('blur',()=>done(true));setTimeout(()=>{ta.focus();ta.select();fit()},0)}
 $('props').addEventListener('change',e=>{if(e.target.dataset.k==='text')return;const k=e.target.dataset.k;if(!k)return;const p=S.prvky.find(q=>q.id===sel);snap();
- let v=e.target.value;if(e.target.type==='number')v=parseFloat(v)||0;p[k]=v;build();overlay();sync()});
-$('zab').addEventListener('click',e=>{const pb=e.target.closest('[data-play]');if(pb){play(+pb.dataset.play);return}
- const li=e.target.closest('li');if(!li)return;selCam=+li.dataset.i;sel=null;props();zabList();
+ let v=e.target.value;if(e.target.type==='number')v=parseFloat(v)||0;p[k]=v;build();overlay();sync();zabList()});
+$('pas').addEventListener('click',e=>{const pb=e.target.closest('[data-play]');if(pb){play(+pb.dataset.play);return}
+ const li=e.target.closest('.th');if(!li)return;selCam=+li.dataset.i;sel=null;props();zabList();
  if(mode==='edit'){const c=S.zabery[selCam].kamera;const w=c.w*1.35;setView({x:c.x+c.w/2-w/2,y:c.y+c.w*9/32-w*9/32,w});overlay()}else showShot(selCam)});
 
 /* ---------- myš na plátně ---------- */
 function toW(ev){const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(sv.getScreenCTM().inverse());return pt}
 let drag=null;
-sv.addEventListener('pointerdown',ev=>{if(mode!=='edit')return;const p0=toW(ev);sv.setPointerCapture(ev.pointerId);
+sv.addEventListener('pointerdown',ev=>{if(mode!=='edit'&&(mode!=='play'||running))return;const camOnly=mode==='play';const p0=toW(ev);sv.setPointerCapture(ev.pointerId);
  const h=ev.target.closest('.camh'),cr=ev.target.closest('.camrect'),g=ev.target.closest('[data-id]');
+ if(camOnly&&!ev.target.closest('[data-id]'))return;
  if(h){const i=+h.dataset.cam;snap();drag={t:'res',i,p0,c:{...S.zabery[i].kamera}}}
  else if(cr){const i=+cr.dataset.cam;selCam=i;sel=null;snap();drag={t:'cam',i,p0,c:{...S.zabery[i].kamera}};zabList();props()}
- else if(g&&S.prvky.find(q=>q.id===g.dataset.id)?.typ==='podtrzeni'){sel=g.dataset.id;selCam=null;props();zabList()}
- else if(g){const now=performance.now();if(sel===g.dataset.id&&now-(window._lastDown||0)<450){window._lastDown=0;editText();return}window._lastDown=now;sel=g.dataset.id;selCam=null;const p=S.prvky.find(q=>q.id===sel);snap();drag={t:'el',p,p0,x:p.x||0,y:p.y||0,moved:false};props();zabList()}
+ else if(g&&S.prvky.find(q=>q.id===g.dataset.id)?.typ==='podtrzeni'){sel=g.dataset.id;if(!camOnly)selCam=null;props();zabList()}
+ else if(g){sel=g.dataset.id;if(!camOnly)selCam=null;const p=S.prvky.find(q=>q.id===sel);snap();drag={t:'el',p,p0,x:p.x||0,y:p.y||0,moved:false,sx:ev.clientX,sy:ev.clientY};props();zabList()}
  else{drag={t:'pan',s:{x:ev.clientX,y:ev.clientY},v:{...view}};sel=null;selCam=null;props();zabList()}
  overlay()});
 sv.addEventListener('pointermove',ev=>{if(!drag)return;
  if(drag.t==='pan'){const k=view.w/stage.clientWidth;setView({x:drag.v.x-(ev.clientX-drag.s.x)*k,y:drag.v.y-(ev.clientY-drag.s.y)*k,w:drag.v.w});overlay();return}
  const p=toW(ev),dx=p.x-drag.p0.x,dy=p.y-drag.p0.y;
- if(drag.t==='el'){drag.p.x=Math.round(drag.x+dx);drag.p.y=Math.round(drag.y+dy);drag.moved=true;const g=W.querySelector(`[data-id="${CSS.escape(drag.p.id)}"]`);
+ if(drag.t==='el'){if(!drag.moved&&Math.hypot(ev.clientX-drag.sx,ev.clientY-drag.sy)<5)return;drag.p.x=Math.round(drag.x+dx);drag.p.y=Math.round(drag.y+dy);drag.moved=true;const g=W.querySelector(`[data-id="${CSS.escape(drag.p.id)}"]`);
   if(drag.p.typ==='kresba')g.setAttribute('transform',`translate(${drag.p.x},${drag.p.y}) scale(${drag.p.mer||1})`);else g.setAttribute('transform',`translate(${drag.p.typ==='sipka'?drag.p.x:dx},${drag.p.typ==='sipka'?drag.p.y:dy})`)}
  if(drag.t==='cam'){const c=S.zabery[drag.i].kamera;c.x=Math.round(drag.c.x+dx);c.y=Math.round(drag.c.y+dy)}
  if(drag.t==='res'){const c=S.zabery[drag.i].kamera;c.w=Math.max(200,Math.round(drag.c.w+dx))}
  overlay()});
-sv.addEventListener('pointerup',()=>{if(!drag)return;if(drag.t==='el'&&!drag.moved)undo.pop();if(drag.t!=='pan'){build();sync();props()}overlay();drag=null});
+let lastClick={id:null,t:0};
+sv.addEventListener('pointerup',()=>{if(!drag)return;
+ if(drag.t==='el'&&!drag.moved){undo.pop();const now=performance.now();
+  if(lastClick.id===drag.p.id&&now-lastClick.t<450){lastClick={id:null,t:0};drag=null;editText();return}
+  lastClick={id:drag.p.id,t:now};drag=null;overlay();return}
+ lastClick={id:null,t:0};if(drag.t!=='pan'){build();sync();props();zabList();if(mode==='play')showShot(selCam??0)}overlay();drag=null});
 sv.addEventListener('wheel',ev=>{if(mode!=='edit')return;ev.preventDefault();const p=toW(ev),f=Math.exp(ev.deltaY*0.0015),w=Math.min(9000,Math.max(300,view.w*f)),k=w/view.w;
  setView({x:p.x-(p.x-view.x)*k,y:p.y-(p.y-view.y)*k,w});overlay()},{passive:false});
 function fit(){const xs=[],ys=[];for(const z of S.zabery){xs.push(z.kamera.x,z.kamera.x+z.kamera.w);ys.push(z.kamera.y,z.kamera.y+z.kamera.w*9/16)}
@@ -293,6 +309,7 @@ $('kPrev').onclick=()=>goCam(-1);$('kNext').onclick=()=>goCam(1);
 $('kPlay').onclick=()=>playOne(selCam??0);
 
 /* ---------- načtení ---------- */
+window.__S=()=>S;
 (async()=>{try{
  const [sc,ru]=await Promise.all([fetch('scena.json').then(r=>r.json()),fetch('ruce/ruky.json').then(r=>r.json())]);S=sc;RUKY=ru;
  for(const h in RUKY)if(RUKY[h].web)RUKY[h].web.soubor_url='ruce/'+RUKY[h].web.soubor;
