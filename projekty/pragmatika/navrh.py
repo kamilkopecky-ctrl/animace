@@ -253,10 +253,10 @@ KAPITOLY = [
 HLAS_UVOD_A = ("Představte si třídu, která plánuje společný školní výlet. Tereza, Ondra, Marek a Ema sedí v lavicích a "
                "otevřeným oknem dovnitř fouká. Tereza řekne: Je tu zima. Je to jen poznámka o teplotě? Nebo tím Tereza "
                "vlastně prosí, ať někdo okno zavře?")
-HLAS_UVOD_B = ("Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá, "
-               "jak jazyk používáme: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, "
-               "co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci "
-               "a s konkrétním záměrem.")
+HLAS_UVOD_B = ("Slova jsou pořád stejná, co ale znamenají, to záleží na konkrétní situaci. A právě tím se zabývá "
+               "pragmatika. Zkoumá jazyk při jeho používání: kdo mluví, komu co říká, kde a kdy promluva probíhá, čeho "
+               "chce mluvčí dosáhnout a jak mu rozumí posluchač. Věta je to, co je napsané na papíře. Výpověď je táž věta "
+               "ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci a s konkrétním záměrem.")
 HLAS_ZAVER_A = ("Vraťme se do třídy, kde Tereza řekla: Je tu zima. Teď už víme, že taková věta může popisovat počasí, "
                 "být prosbou, nebo třeba ironickou poznámkou. Rozhoduje situace, vztah mezi mluvčími a jejich záměr.")
 HLAS_ZAVER_B = ("Pragmatika nám pomáhá rozumět nejen slovům, ale i tomu, co jimi lidé dělají a jak spolu význam "

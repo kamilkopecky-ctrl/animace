@@ -20,7 +20,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - podtrženo: „v konkrétní situaci“
 
 **Hlas** (`hlas/00b-uvod.txt`):
-> Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá, jak jazyk používáme: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci a s konkrétním záměrem.
+> Slova jsou pořád stejná, co ale znamenají, to záleží na konkrétní situaci. A právě tím se zabývá pragmatika. Zkoumá jazyk při jeho používání: kdo mluví, komu co říká, kde a kdy promluva probíhá, čeho chce mluvčí dosáhnout a jak mu rozumí posluchač. Věta je to, co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci a s konkrétním záměrem.
 
 ## 3. mluvime-sipka
 **Na obrazovce:**
@@ -278,4 +278,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 475, v mluveném slově: 976.
+Celkem slov na obrazovce: 475, v mluveném slově: 984.
