@@ -3,6 +3,7 @@
 # Výsledek se otevře přes lokální server: python3 -m http.server -d <slozka>
 set -euo pipefail
 P="${1:?název projektu}"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"; OUT="${2:-$ROOT/render/nahled-$P}"
+python3 "$ROOT/tools/prehled_textu.py" "$P" >/dev/null
 rm -rf "$OUT"; mkdir -p "$OUT/hlas" "$OUT/ruce"
 cp "$ROOT/tools/prehravac/index.html" "$OUT/"
 cp "$ROOT/projekty/$P/scena.json" "$OUT/"

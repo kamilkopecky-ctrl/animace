@@ -71,6 +71,7 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
  <label style="font-size:13px;color:var(--mut);display:inline-flex;gap:6px;align-items:center">Velikost <input id="rVel" type="range" min="0.2" max="0.6" step="0.02" style="width:110px"></label>
  <label style="font-size:13px;color:var(--mut);display:inline-flex;gap:6px;align-items:center">Chvění <input id="rChv" type="range" min="0" max="3" step="0.1" style="width:90px"></label>
  <span class="sp"></span>
+ <button id="bTexty">Texty</button>
  <button id="bUndo" title="Ctrl+Z">↶ Zpět</button>
  <button id="bCopy">Kopírovat scena.json</button>
  <button id="bSave">Stáhnout scena.json</button>
@@ -79,6 +80,7 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
 <main>
  <section>
   <div id="stage"><svg id="sv" xmlns="http://www.w3.org/2000/svg"><g id="W"></g><g id="O"></g></svg><div id="odkaz"></div><img id="ruka" alt=""></div>
+  <div id="texty" hidden style="margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px"></div>
   <div id="info"><span id="stav">Plátno: táhněte prvky a rámečky záběrů, kolečkem zoom, tažením pozadí posun.</span><span id="bar"><i></i></span><span id="cas"></span></div>
  </section>
  <aside>
@@ -105,7 +107,7 @@ function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setA
 function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)}
 function setView(v){view=v;sv.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.w*9/16}`);const h=stage.clientHeight;$('odkaz').style.fontSize=(h*0.0157)+'px'}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift()}
-function sync(){$('json').value=JSON.stringify(S,null,1)}
+function sync(){$('json').value=JSON.stringify(S,null,1);const t=$('texty');if(t&&!t.hidden)t.innerHTML=textyHtml()}
 
 /* ---------- stavba prvků ---------- */
 function headPath(p,s){const L=p.getTotalLength(),a=p.getPointAtLength(L),b=p.getPointAtLength(Math.max(0,L-10)),an=Math.atan2(a.y-b.y,a.x-b.x);
@@ -310,6 +312,15 @@ $('bar').addEventListener('click',e=>{if(!S)return;const r=$('bar').getBoundingC
 $('rVel').oninput=e=>{S.velikost_ruky=+e.target.value;if(handAt)handTo(handAt.x,handAt.y);else{const c=S.zabery[selCam??0].kamera;if(mode==='play'){setView(c);handTo(c.x+c.w*0.4,c.y+c.w*9/16*0.45)}}sync()};
 $('rChv').oninput=e=>{S.chveni_ruky=+e.target.value;sync()};
 $('sRuka').onchange=e=>{S.ruka=e.target.value;rukaImg.src=RUKY[S.ruka].web.soubor_url;sync()};
+function textyMd(){const P=Object.fromEntries(S.prvky.map(p=>[p.id,p]));const L=[`# Přehled textů: ${S.nazev}`,''];
+ S.zabery.forEach((z,i)=>{L.push(`## ${i+1}. ${z.id}`,'Na obrazovce:');let n=0;z.prvky.forEach(id=>{const p=P[id];if(!p)return;
+  if(p.text&&p.typ!=='podtrzeni'){L.push(`- ${p.text}`);n++}else if(p.typ==='podtrzeni'){L.push(`- podtrženo: „${p.cast}“`);n++}});if(!n)L.push('- (bez textu)');
+  if(z.hlas)L.push('',`Hlas: ${HLAS[z.hlas]?.txt||'(text hlasu chybí)'}`);L.push('')});return L.join('\n')}
+function textyHtml(){const P=Object.fromEntries(S.prvky.map(p=>[p.id,p]));return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><b style="font-weight:500;flex:1">Přehled textů po záběrech</b><button id="tCopy">Kopírovat</button></div>`+
+ S.zabery.map((z,i)=>{const it=z.prvky.map(id=>P[id]).filter(p=>p&&(p.text||p.typ==='podtrzeni')).map(p=>p.typ==='podtrzeni'?`<li style="color:var(--mut)">podtrženo: „${esc(p.cast)}“</li>`:`<li${p.typ!=='text'?' style="font-weight:500"':''}>${esc(p.text)}</li>`).join('');
+  return `<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="font-size:13px;color:var(--mut)">${i+1}. ${esc(z.id)} · od ${fmt(starts()[i])}</div><ul style="margin:4px 0;padding-left:20px">${it||'<li style="color:var(--mut)">(bez textu)</li>'}</ul>${z.hlas?`<div style="font-size:14px;color:var(--mut)"><i>Hlas:</i> ${esc(HLAS[z.hlas]?.txt||'(text hlasu chybí)')}</div>`:''}</div>`}).join('')}
+$('bTexty').onclick=()=>{const t=$('texty');t.hidden=!t.hidden;$('bTexty').classList.toggle('on',!t.hidden);if(!t.hidden){t.innerHTML=textyHtml();t.scrollIntoView({behavior:'smooth',block:'start'})}};
+$('texty').addEventListener('click',async e=>{if(e.target.id!=='tCopy')return;try{await navigator.clipboard.writeText(textyMd());toast('Přehled textů zkopírován')}catch{toast('Kopírování se nepovedlo')}});
 $('bUndo').onclick=()=>{if(!undo.length)return toast('Není co vracet');S=JSON.parse(undo.pop());build();overlay();props();zabList();sync()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('bUndo').click()}});
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S,null,1));toast('scena.json zkopírován, vložte ho do chatu')}catch{$('json').closest('details').open=true;$('json').select();toast('Zkopírujte text z pole scena.json')}};
@@ -329,9 +340,10 @@ window.__S=()=>S;
  $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;$('rChv').value=S.chveni_ruky??1;rukaImg.src=RUKY[S.ruka].web.soubor_url;
  await Promise.all(Object.entries(FONT).map(([k,[f,w]])=>document.fonts.load(`${w} 40px ${f}`,'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ')));
  const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))];
- await Promise.all(ids.map(async id=>{try{const r=await fetch(`hlas/${id}.timing.json`);if(!r.ok)throw 0;const t=await r.json();const a=new Audio(`hlas/${id}.mp3`);a.preload='auto';
-  HLAS[id]={a,dur:t.character_end_times_seconds.at(-1)}}catch{try{const r=await fetch(`hlas/${id}.txt`);if(!r.ok)throw 0;const tx=(await r.text()).trim();
-  HLAS[id]={a:null,dur:Math.max(2,tx.split(/\s+/).length*0.42+0.4),odhad:true}}catch{}}}));
+ await Promise.all(ids.map(async id=>{let tx0='';try{const r=await fetch(`hlas/${id}.txt`);if(r.ok)tx0=(await r.text()).trim()}catch{}
+ try{const r=await fetch(`hlas/${id}.timing.json`);if(!r.ok)throw 0;const t=await r.json();const a=new Audio(`hlas/${id}.mp3`);a.preload='auto';
+  HLAS[id]={a,dur:t.character_end_times_seconds.at(-1),txt:tx0}}catch{try{const r=await fetch(`hlas/${id}.txt`);if(!r.ok)throw 0;const tx=(await r.text()).trim();
+  HLAS[id]={a:null,dur:Math.max(2,tx.split(/\s+/).length*0.42+0.4),odhad:true,txt:tx}}catch{}}}));
  build();fit();overlay();zabList();sync()}
  catch(e){$('nazev').textContent='Nepodařilo se načíst scénu';$('stav').textContent=String(e)}})();
 }

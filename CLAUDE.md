@@ -35,4 +35,6 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
   - `hlas/` – texty k namluvení + vygenerované `.mp3` a `.timing.json`
   - `obrazky/` – obrázky použité v animaci (z databanky na Drive nebo na míru)
   - `video/` – hotové MP4 (po schválení)
+  - `TEXTY.md` – **přehled všech textů po záběrech** (na obrazovce + mluvené slovo); generuje
+    `python3 tools/prehled_textu.py <nazev>` (automaticky v `tools/nahled.sh`), po každé změně scény přegenerovat
   Nic z jedné animace nepatří do jiné; sdílené věci (ruce, nástroje, styl) jsou mimo `projekty/`.
