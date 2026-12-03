@@ -199,8 +199,8 @@ function wait(ms){return tw(ms,()=>{})}
 let handAt=null,drawing=false;const PH=[0,1,2,3,4,5].map(()=>Math.random()*6.28);
 function shake(){const t=performance.now()/1000,a=(S.chveni_ruky??1)*(drawing?1:0.25);
  return{x:a*(Math.sin(t*9.1+PH[0])*0.6+Math.sin(t*15.7+PH[1])*0.4),y:a*(Math.sin(t*8.3+PH[2])*0.6+Math.sin(t*13.9+PH[3])*0.4),r:a*0.5*(Math.sin(t*6.7+PH[4])+Math.sin(t*11.3+PH[5])*0.5)}}
-function handTo(wx,wy){const sw=stage.clientWidth,sh=stage.clientHeight,info=RUKY[S.ruka].web;const s=sw*(S.velikost_ruky||0.32)/info.sirka;
- const sx=(wx-view.x)/view.w*sw,sy=(wy-view.y)/(view.w*9/16)*sh;rukaImg.style.width=(info.sirka*s)+'px';
+function handTo(wx,wy){const sw=stage.clientWidth,sh=stage.clientHeight,info=RUKY[S.ruka].web;const sx=(wx-view.x)/view.w*sw,sy=(wy-view.y)/(view.w*9/16)*sh;
+ const s=Math.max(sw*(S.velikost_ruky||0.32)/info.sirka,(sh-sy+sh*0.03)/(info.vyska-info.hrot.y));rukaImg.style.width=(info.sirka*s)+'px';
  const j=shake(),u=sw/1000;rukaImg.style.transform=`translate(${sx-info.hrot.x*s+j.x*u*1.6}px,${sy-info.hrot.y*s+j.y*u*1.6}px) rotate(${j.r}deg)`;rukaImg.style.transformOrigin=`${info.hrot.x*s}px ${info.hrot.y*s}px`;rukaImg.style.opacity=1;handAt={x:wx,y:wy}}
 function handOut(){rukaImg.style.opacity=0;handAt=null}
 async function travel(x,y){if(!handAt){handTo(x+view.w*0.25,y+view.w*0.25)}const a={...handAt};await tw(220,k=>{k=ez(k);handTo(a.x+(x-a.x)*k,a.y+(y-a.y)*k)})}

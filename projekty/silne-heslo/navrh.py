@@ -8,6 +8,15 @@ INK = "#1a1a1a"
 ORANZ, MODRA, ZELENA, RUZOVA = "#f15a29", "#507dbf", "#5fbb46", "#ee3483"
 
 
+def vlnka(x1, y, x2, amp=3, krok=110):
+    """Rovná, jen mírně zvlněná čára (podtržení, spojnice) – jako tažená rukou."""
+    n = max(2, round((x2 - x1) / krok)); d = f"M{x1} {y}"
+    for i in range(1, n + 1):
+        x = x1 + (x2 - x1) * i / n; cx = x - (x2 - x1) / n / 2
+        d += f" Q{cx:.0f} {y + (amp if i % 2 else -amp)} {x:.0f} {y}"
+    return d
+
+
 def kruh(cx, cy, r):
     return f"M{cx - r} {cy} a{r} {r} 0 1 0 {2 * r} 0 a{r} {r} 0 1 0 {-2 * r} 0"
 
@@ -82,7 +91,7 @@ for c in KAP:
             pismo=pismo, vel=58 if pismo == "psane" else 44, barva=c["barva"] if pismo == "psane" else INK)
 
 # --- závěr ---
-add(id="podtrzeni", typ="sipka", d="M1250 1145 Q1600 1175 1950 1137", tloustka=9, barva=ORANZ, hrot=False)
+add(id="podtrzeni", typ="sipka", d=vlnka(1270, 1145, 1930), tloustka=9, barva=ORANZ, hrot=False)
 add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=4000, y=820, pismo="nadpis", vel=96, barva=INK)
 add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=4000, y=920, pismo="text", vel=46, barva=ORANZ)
 add(id="konec-kk", typ="text", text="KK", x=4000, y=1060, pismo="podpis", vel=90, barva=INK)
