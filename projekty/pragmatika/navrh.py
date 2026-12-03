@@ -414,7 +414,7 @@ for _z in zabery:
 
 # --- závěr: návrat do třídy, pak poslední pole mapy ---
 zabery.append({"id": "zaver", "hlas": hlas("08a-zaver", HLAS_ZAVER_A),
-               "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 900)),
+               "kamera": kam(CX, CY + 398, 1212),  # velký zoom na „Je tu zima.“ uprostřed obrazovky
                "prvky": [add(id="zaver-podtrh", typ="podtrzeni", k="uvod-zima", cast="zima", barva=ORANZ)]})
 gx, gy = SLOTY[7]
 zx, zy = CX + gx * DX, CY + gy * DY

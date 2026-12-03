@@ -2378,9 +2378,9 @@
    "id": "zaver",
    "hlas": "08a-zaver",
    "kamera": {
-    "x": 1508,
-    "y": 1498,
-    "w": 3385
+    "x": 2594,
+    "y": 2457,
+    "w": 1212
    },
    "prvky": [
     "zaver-podtrh"
