@@ -133,8 +133,8 @@ KAPITOLY = [
                 obrazek="obrazky/odvraceny-pohled.webp"),
          hlas_a="Když spolu mluvíme, nepředáváme si jen informace. Každé sdělení má stránku obsahovou, tedy co "
                 "říkáme, a stránku vztahovou, která napovídá, jak to máme brát a jaký k sobě máme vztah. Ondra přijde "
-                "pozdě a Marek prohodí: No, to jsi dorazil brzo. Ondra odpoví: Díky, spěchal jsem. Marek to myslel "
-                "ironicky, ale Ondra to vzal doslova. Obsah slyšel, vztahovou rovinu přeslechl.",
+                "pozdě a Marek prohodí: No, to jsi dorazil brzo! Ondra odpoví: Díky, spěchal jsem. Marek to myslel "
+                "ironicky, ale Ondra to vzal doslova. Obsah slyšel, ale vztahovou rovinu přeslechl.",
          hlas_b="Vedle slov přitom působí i tón hlasu, mimika, gesta, pohled nebo vzdálenost mezi lidmi. Někdy "
                 "promluví i mlčení: když Ema na návrh jen odvrátí pohled, ostatní to mohou vyložit jako nesouhlas. "
                 "Může to ale znamenat i něco úplně jiného. Vždycky rozhoduje situace."),

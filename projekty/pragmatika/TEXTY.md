@@ -39,7 +39,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - vezme doslova.  _(text)_
 
 **Hlas** (`hlas/01a-mluvime.txt`):
-> Když spolu mluvíme, nepředáváme si jen informace. Každé sdělení má stránku obsahovou, tedy co říkáme, a stránku vztahovou, která napovídá, jak to máme brát a jaký k sobě máme vztah. Ondra přijde pozdě a Marek prohodí: No, to jsi dorazil brzo. Ondra odpoví: Díky, spěchal jsem. Marek to myslel ironicky, ale Ondra to vzal doslova. Obsah slyšel, vztahovou rovinu přeslechl.
+> Když spolu mluvíme, nepředáváme si jen informace. Každé sdělení má stránku obsahovou, tedy co říkáme, a stránku vztahovou, která napovídá, jak to máme brát a jaký k sobě máme vztah. Ondra přijde pozdě a Marek prohodí: No, to jsi dorazil brzo! Ondra odpoví: Díky, spěchal jsem. Marek to myslel ironicky, ale Ondra to vzal doslova. Obsah slyšel, ale vztahovou rovinu přeslechl.
 
 ## 5. mluvime-2
 **Na obrazovce:**
@@ -278,4 +278,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 475, v mluveném slově: 984.
+Celkem slov na obrazovce: 475, v mluveném slově: 985.
