@@ -190,7 +190,7 @@ function starts(){let t=0;return S.zabery.map(z=>{const a=t;t+=shotLen(z);return
 function total(){return S.zabery.reduce((a,z)=>a+shotLen(z),0)}
 function fmt(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function timeline(){if(!S)return;const T0=total(),st=starts(),odh=S.zabery.some(z=>z.hlas&&HLAS[z.hlas]?.odhad);
- $('celk').textContent='Délka '+(odh?'~':'')+fmt(T0);const b=$('bar');b.querySelectorAll('b').forEach(x=>x.remove());st.slice(1).forEach(a=>{const m=document.createElement('b');m.style.left=(a/T0*100)+'%';b.appendChild(m)});
+ const kratka=T0<300;$('celk').textContent='Délka '+(odh?'~':'')+fmt(T0)+(kratka?' (cíl aspoň 5:00)':'');$('celk').style.color=kratka?'#c0392b':'';$('celk').title=kratka?'Animace má mít aspoň 5 minut':'';const b=$('bar');b.querySelectorAll('b').forEach(x=>x.remove());st.slice(1).forEach(a=>{const m=document.createElement('b');m.style.left=(a/T0*100)+'%';b.appendChild(m)});
  if(!running){b.firstElementChild.style.width=(selCam!=null?st[selCam]/T0*100:0)+'%';$('cas').textContent=fmt(selCam!=null?st[selCam]:0)+' / '+fmt(T0)}}
 let TH=[];
 function thumbNodes(){if(mode!=='edit'&&TH.length===S.zabery.length)return TH;TH=S.zabery.map((z,i)=>{const vis=new Set(S.zabery.slice(0,i+1).flatMap(q=>q.prvky));const cl=W.cloneNode(true);cl.removeAttribute('id');
