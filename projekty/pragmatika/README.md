@@ -4,6 +4,7 @@
   a schválení; **hlas zatím nenamluven** (namluvit až po schválení, 18 úseků v `hlas/`).
 - **Zdroj obsahu:** Lucie Saicová Římalová, Pragmatika (Karolinum 2014),
   https://ucjtk.ff.cuni.cz/wp-content/uploads/sites/57/2015/11/pragmatika.pdf
+  – příručka je jen **inspirace** (Kamil, 3. 12.): nemusíme se jí držet doslova, příklady (výlet třídy) jsou naše vlastní.
 - **Zadání (Kamil, 3. 12.):** dějová nit = třída plánuje školní výlet (Tereza, Ondra, Marek, Ema, paní učitelka);
   osnova: úvod („Je tu zima“), jak spolu mluvíme, záměr mluvčího, perspektiva a strategie, přesvědčování
   a argumentace, manipulace a asertivita, presupozice, reference a deixe, závěr.
