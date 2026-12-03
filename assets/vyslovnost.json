@@ -1,0 +1,6 @@
+{
+  "_popis": "Výslovnost pro ElevenLabs: začátek slova (bez ohledu na velikost písmen) -> jak ho napsat pro hlas. Texty v hlas/*.txt zůstávají správně česky, přepis se dělá až při namlouvání (tools/tts.py).",
+  "deix": "dejks",
+  "deiktick": "dejktyck",
+  "deikt": "dejkt"
+}

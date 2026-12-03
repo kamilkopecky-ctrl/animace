@@ -226,7 +226,7 @@
   {
    "id": "mluvime-a-t1",
    "typ": "text",
-   "text": "Každé sdělení má obsahovou a",
+   "text": "Každé sdělení má obsahovou",
    "x": 750,
    "y": -485,
    "pismo": "text",
@@ -236,7 +236,7 @@
   {
    "id": "mluvime-a-t1-2",
    "typ": "text",
-   "text": "vztahovou stránku.",
+   "text": "a vztahovou stránku.",
    "x": 750,
    "y": -422,
    "pismo": "text",
@@ -966,7 +966,7 @@
   {
    "id": "presvedcovani-b-t2",
    "typ": "text",
-   "text": "Dobrý argument souvisí s",
+   "text": "Dobrý argument souvisí",
    "x": 5050,
    "y": 2632,
    "pismo": "text",
@@ -976,7 +976,7 @@
   {
    "id": "presvedcovani-b-t2-2",
    "typ": "text",
-   "text": "tvrzením a dá se ověřit.",
+   "text": "s tvrzením a dá se ověřit.",
    "x": 5050,
    "y": 2694,
    "pismo": "text",
@@ -1496,7 +1496,7 @@
   {
    "id": "presupozice-b-t5",
    "typ": "text",
-   "text": "Předpoklad lze vytáhnout na světlo a",
+   "text": "Předpoklad lze vytáhnout na světlo",
    "x": 3200,
    "y": 5387,
    "pismo": "text",
@@ -1506,7 +1506,7 @@
   {
    "id": "presupozice-b-t5-2",
    "typ": "text",
-   "text": "odmítnout.",
+   "text": "a odmítnout.",
    "x": 3200,
    "y": 5450,
    "pismo": "text",
@@ -1602,7 +1602,7 @@
   {
    "id": "deixe-a-t4",
    "typ": "text",
-   "text": "„Sejdeme se tady zítra v",
+   "text": "„Sejdeme se tady zítra",
    "x": 750,
    "y": 4856,
    "pismo": "psane",
@@ -1619,7 +1619,7 @@
   {
    "id": "deixe-a-t4-2",
    "typ": "text",
-   "text": "osm.“",
+   "text": "v osm.“",
    "x": 750,
    "y": 4936,
    "pismo": "psane",
@@ -1677,56 +1677,74 @@
   {
    "id": "deixe-b-t1",
    "typ": "text",
-   "text": "Středem deixe bývá mluvčí. Patří sem i",
+   "text": "Středem deixe bývá mluvčí: tady = kde je",
    "x": 1050,
    "y": 5242,
    "pismo": "text",
    "vel": 44,
-   "barva": "#1a1a1a"
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "tady"
+   ],
+   "barva_zvyrazneni": "#0f8b8d"
   },
   {
    "id": "deixe-b-t1-2",
    "typ": "text",
-   "text": "tykání, vykání a oslovení.",
+   "text": "Tereza, zítra = den po její zprávě.",
    "x": 1050,
    "y": 5297,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "zítra"
+   ],
+   "barva_zvyrazneni": "#0f8b8d"
+  },
+  {
+   "id": "deixe-b-t2",
+   "typ": "text",
+   "text": "Patří sem i tykání, vykání a oslovení.",
+   "x": 1050,
+   "y": 5361,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
   },
   {
-   "id": "deixe-b-t2",
+   "id": "deixe-b-t3",
    "typ": "text",
    "text": "„Tam se sejdeme.“",
    "x": 1050,
-   "y": 5381,
+   "y": 5445,
    "pismo": "psane",
    "vel": 64,
    "barva": "#0f8b8d"
   },
   {
-   "id": "deixe-b-t2-podtrh",
+   "id": "deixe-b-t3-podtrh",
    "typ": "podtrzeni",
-   "k": "deixe-b-t2",
+   "k": "deixe-b-t3",
    "cast": "Tam",
    "barva": "#0f8b8d"
   },
   {
-   "id": "deixe-b-t3",
+   "id": "deixe-b-t4",
    "typ": "text",
    "text": "Ondra čeká u nádraží, Ema u školy.",
    "x": 1050,
-   "y": 5460,
+   "y": 5524,
    "pismo": "text",
    "vel": 50,
    "barva": "#1a1a1a"
   },
   {
-   "id": "deixe-b-t3-2",
+   "id": "deixe-b-t4-2",
    "typ": "text",
    "text": "Kde tedy?",
    "x": 1050,
-   "y": 5522,
+   "y": 5586,
    "pismo": "text",
    "vel": 50,
    "barva": "#1a1a1a"
@@ -1736,14 +1754,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/dve-mista.webp",
    "x": 1050,
-   "y": 5785,
+   "y": 5849,
    "sirka": 950,
    "vyska": 440
   },
   {
    "id": "deixe-sipka",
    "typ": "sipka",
-   "d": "M2489 3329 Q2082 3717 1784 4193",
+   "d": "M2497 3329 Q2086 3728 1784 4214",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -2280,9 +2298,9 @@
   {
    "id": "deixe-sipka",
    "kamera": {
-    "x": -2003,
-    "y": 1512,
-    "w": 8236
+    "x": -2063,
+    "y": 1511,
+    "w": 8355
    },
    "prvky": [
     "deixe-sipka"
@@ -2319,17 +2337,18 @@
    "id": "deixe-2",
    "hlas": "07b-deixe",
    "kamera": {
-    "x": 197,
+    "x": 134,
     "y": 5138,
-    "w": 1706
+    "w": 1833
    },
    "prvky": [
     "deixe-b-t1",
     "deixe-b-t1-2",
     "deixe-b-t2",
-    "deixe-b-t2-podtrh",
     "deixe-b-t3",
-    "deixe-b-t3-2",
+    "deixe-b-t3-podtrh",
+    "deixe-b-t4",
+    "deixe-b-t4-2",
     "deixe-b-obr"
    ]
   },
@@ -2367,9 +2386,9 @@
   {
    "id": "prehled",
    "kamera": {
-    "x": -3020,
+    "x": -3049,
     "y": -812,
-    "w": 12410
+    "w": 12467
    },
    "prvky": [],
    "pauza": 4

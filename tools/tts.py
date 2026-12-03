@@ -53,6 +53,20 @@ def list_voices(key):
         print(f"::warning::ElevenLabs odmítl klíč (HTTP {e.code}): {e.read().decode(errors='replace')[:300]}")
 
 
+def vyslovnost(text):
+    """Přepis slov, která ElevenLabs čte špatně (assets/vyslovnost.json, např. deixe -> dejkse)."""
+    import re
+    f = ROOT / "assets" / "vyslovnost.json"
+    if not f.exists():
+        return text
+    for z, na in json.loads(f.read_text(encoding="utf-8")).items():
+        if z.startswith("_"):
+            continue
+        text = re.sub(r"\b" + re.escape(z), lambda m: (na[0].upper() + na[1:]) if m.group(0)[0].isupper() else na,
+                      text, flags=re.IGNORECASE)
+    return text
+
+
 def main(argv):
     load_dotenv()
     key = os.environ.get("ELEVENLABS_API_KEY")
@@ -85,6 +99,7 @@ def main(argv):
         text = p.read_text(encoding="utf-8").strip()
         if not text:
             continue
+        text = vyslovnost(text)
         print(f"Namlouvám {p.relative_to(ROOT)} ({len(text)} znaků)…")
         try:
             res = synth(text, key, voice, model)

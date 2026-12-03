@@ -50,8 +50,14 @@ def zalom(text, vel, maxw, pismo):
     radky, r = [], ""
     for slovo in text.split():
         if r and len(r) + 1 + len(slovo) > na_radek:
-            radky.append(r)
-            r = slovo
+            # jednopísmenné předložky a spojky (v, z, k, s, o, u, a, i) nenechávat na konci řádku
+            *zbytek, posl = r.split(" ")
+            if zbytek and len(posl) == 1 and posl.lower() in "vzksouai":
+                radky.append(" ".join(zbytek))
+                r = f"{posl} {slovo}"
+            else:
+                radky.append(r)
+                r = slovo
         else:
             r = f"{r} {slovo}".strip()
     if r:
@@ -258,7 +264,8 @@ KAPITOLY = [
                        ("pr", "„Sejdeme se tady zítra v osm.“", "tady zítra"),
                        ("def", "Deixe: význam slov jako já, tady, zítra se mění podle toho, kdo, kde a kdy mluví.")],
                 obrazek="obrazky/kalendar-hodiny.webp"),
-         b=dict(texty=[("def", "Středem deixe bývá mluvčí. Patří sem i tykání, vykání a oslovení."),
+         b=dict(texty=[("def", "Středem deixe bývá mluvčí: tady = kde je Tereza, zítra = den po její zprávě."),
+                       ("def", "Patří sem i tykání, vykání a oslovení."),
                        ("pr", "„Tam se sejdeme.“", "Tam"),
                        ("tx", "Ondra čeká u nádraží, Ema u školy. Kde tedy?")],
                 obrazek="obrazky/dve-mista.webp", rozlozeni="pod"),
@@ -267,9 +274,9 @@ KAPITOLY = [
                 "jen tehdy, když posluchač pozná, o který vlak jde. Tady to všichni vědí: o ten do Olomouce. Tereza "
                 "pak napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se "
                 "jim deiktické výrazy.",
-         hlas_b="Jejich středem bývá mluvčí. Tady je místo, kde stojí Tereza, zítra je den po tom, kdy zprávu píše. Kdo "
-                "si ji přečte až druhý den, přijde o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, "
-                "vykání nebo oslovení pane řediteli. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra "
+         hlas_b="Jejich středem bývá mluvčí. Tady je místo, kde je Tereza, když zprávu píše, a zítra je den po tom, kdy ji "
+                "píše. Kdo si zprávu přečte až druhý den, může přijít o den později. Do deixe patří i to, jak vyjadřujeme "
+                "vztahy: tykání, vykání nebo oslovení paní učitelko. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra "
                 "čeká u nádraží, Ema u školy. Kde tedy?"),
 ]
 
@@ -445,7 +452,7 @@ for hid, text in HLAS.items():
 
 # --- Deixe: příklady slov (já, tady, zítra) barevně, ať je jasné, že jde o příklady ---
 for _p in prvky:
-    if _p["id"].startswith("deixe-a-t5"):
+    if _p["id"].startswith(("deixe-a-t5", "deixe-b-t1")):
         _z = [w for w in ("já", "tady", "zítra") if w in _p["text"]]
         if _z:
             _p.update(zvyrazni=_z, barva_zvyrazneni=TYRKYS)

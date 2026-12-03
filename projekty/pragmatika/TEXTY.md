@@ -29,8 +29,8 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 4. mluvime
 **Na obrazovce:**
 - JAK SPOLU MLUVÍME  _(nadpis v rámečku)_
-- Každé sdělení má obsahovou a  _(text)_
-- vztahovou stránku.  _(text)_
+- Každé sdělení má obsahovou  _(text)_
+- a vztahovou stránku.  _(text)_
 - Obsah: co říkáme. Vztah: jak to  _(text)_
 - máme brát a jaký k sobě máme  _(text)_
 - vztah.  _(text)_
@@ -157,8 +157,8 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 15. presvedcovani-2
 **Na obrazovce:**
 - „A kolik stojí jízdenka?“  _(psací písmo)_
-- Dobrý argument souvisí s  _(text)_
-- tvrzením a dá se ověřit.  _(text)_
+- Dobrý argument souvisí  _(text)_
+- s tvrzením a dá se ověřit.  _(text)_
 - HLASITOST NENÍ DŮKAZ  _(text)_
 - Chybné argumenty: citové  _(text)_
 - vydírání, falešná autorita,  _(text)_
@@ -245,8 +245,8 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - „znovu“.  _(text)_
 - „Místo jsem změnil jen jednou.“  _(psací písmo)_
 - podtrženo: „jen jednou“
-- Předpoklad lze vytáhnout na světlo a  _(text)_
-- odmítnout.  _(text)_
+- Předpoklad lze vytáhnout na světlo  _(text)_
+- a odmítnout.  _(text)_
 
 **Hlas** (`hlas/06b-presupozice.txt`):
 > Poznáte ji tak, že platí, i když větu popřeme. Nepřestal jsi měnit místo pořád předpokládá, že jsi ho měnil. Presupozice často spouštějí určitá slova, třeba přestat nebo znovu. Ondra se může ohradit: Místo jsem změnil jen jednou. Tím skrytý předpoklad vytáhne na světlo a může ho odmítnout.
@@ -265,9 +265,9 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - na věci, lidi a místa.  _(text)_
 - Funguje, jen když posluchač  _(text)_
 - pozná, o který vlak jde.  _(text)_
-- „Sejdeme se tady zítra v  _(psací písmo)_
+- „Sejdeme se tady zítra  _(psací písmo)_
 - podtrženo: „tady zítra“
-- osm.“  _(psací písmo)_
+- v osm.“  _(psací písmo)_
 - Deixe: význam slov jako já,  _(text)_
 - tady, zítra se mění podle toho,  _(text)_
 - kdo, kde a kdy mluví.  _(text)_
@@ -277,15 +277,16 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 
 ## 25. deixe-2
 **Na obrazovce:**
-- Středem deixe bývá mluvčí. Patří sem i  _(text)_
-- tykání, vykání a oslovení.  _(text)_
+- Středem deixe bývá mluvčí: tady = kde je  _(text)_
+- Tereza, zítra = den po její zprávě.  _(text)_
+- Patří sem i tykání, vykání a oslovení.  _(text)_
 - „Tam se sejdeme.“  _(psací písmo)_
 - podtrženo: „Tam“
 - Ondra čeká u nádraží, Ema u školy.  _(text)_
 - Kde tedy?  _(text)_
 
 **Hlas** (`hlas/07b-deixe.txt`):
-> Jejich středem bývá mluvčí. Tady je místo, kde stojí Tereza, zítra je den po tom, kdy zprávu píše. Kdo si ji přečte až druhý den, přijde o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, vykání nebo oslovení pane řediteli. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra čeká u nádraží, Ema u školy. Kde tedy?
+> Jejich středem bývá mluvčí. Tady je místo, kde je Tereza, když zprávu píše, a zítra je den po tom, kdy ji píše. Kdo si zprávu přečte až druhý den, může přijít o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, vykání nebo oslovení paní učitelko. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra čeká u nádraží, Ema u školy. Kde tedy?
 
 ## 26. zaver
 **Na obrazovce:**
@@ -319,4 +320,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 510, v mluveném slově: 1073.
+Celkem slov na obrazovce: 521, v mluveném slově: 1078.
