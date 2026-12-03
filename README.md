@@ -39,7 +39,7 @@ Hodnotu tajemství po uložení už nikdo neuvidí, ani Claude; workflow ho jen 
 - Náhled projektu: `./tools/nahled.sh <projekt> [slozka]` přibalí `scena.json`, hlas a ruce; pak
   `python3 -m http.server -d <slozka>` a otevřít v prohlížeči. Claude ho zveřejňuje jako artifact.
 - V editoru: tažení prvků a rámečků záběrů (roh = velikost), kolečko = zoom, tažení pozadí = posun,
-  Ctrl+Z = zpět. Upravenou scénu zkopírujte tlačítkem **Kopírovat scena.json** a vložte do chatu.
+  Ctrl+Z = zpět, dvojklik na text = přepsání (změna se ukazuje hned). Upravenou scénu zkopírujte tlačítkem **Kopírovat scena.json** a vložte do chatu.
 
 ### Formát `scena.json`
 - `prvky`: `text` (text, x, y, pismo: nadpis/text/psane/podpis, vel, barva), `pruh` (text, x, y, sirka, vyska, vel, barva),

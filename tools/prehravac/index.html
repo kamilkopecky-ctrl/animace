@@ -161,8 +161,11 @@ function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){
  if(p.typ==='kresba')inp('mer','Měřítko','number',0.05);
  if(p.typ==='sipka')inp('tloustka','Tloušťka');
  if(p.typ!=='kresba')F.push(`<label class="f"><span>Barva</span><input data-k="barva" type="color" value="${esc(p.barva||'#1a1a1a')}"></label>`);
- el.innerHTML=F.join('')+'<p class="hint">Šipky a stmívání posunete tažením, X/Y je u nich posun.</p>'}
-$('props').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const p=S.prvky.find(q=>q.id===sel);snap();
+ el.innerHTML=F.join('')+'<p class="hint">Text přepíšete i dvojklikem na plátně. Šipky posunete tažením, X/Y je u nich posun.</p>'}
+$('props').addEventListener('input',e=>{if(e.target.dataset.k!=='text')return;const p=S.prvky.find(q=>q.id===sel);if(!p._snap){snap();p._snap=1}p.text=e.target.value;build();overlay()});
+$('props').addEventListener('focusout',e=>{const p=S&&S.prvky.find(q=>q.id===sel);if(p){delete p._snap;sync()}});
+function editText(){drag=null;props();overlay();const t=document.querySelector('#props textarea[data-k=text]');if(t){setTimeout(()=>{t.focus();t.select()},0)}}
+$('props').addEventListener('change',e=>{if(e.target.dataset.k==='text')return;const k=e.target.dataset.k;if(!k)return;const p=S.prvky.find(q=>q.id===sel);snap();
  let v=e.target.value;if(e.target.type==='number')v=parseFloat(v)||0;p[k]=v;build();overlay();sync()});
 $('zab').addEventListener('click',e=>{const pb=e.target.closest('[data-play]');if(pb){play(+pb.dataset.play);return}
  const li=e.target.closest('li');if(!li)return;selCam=+li.dataset.i;sel=null;props();zabList();
@@ -175,7 +178,7 @@ sv.addEventListener('pointerdown',ev=>{if(mode!=='edit')return;const p0=toW(ev);
  const h=ev.target.closest('.camh'),cr=ev.target.closest('.camrect'),g=ev.target.closest('[data-id]');
  if(h){const i=+h.dataset.cam;snap();drag={t:'res',i,p0,c:{...S.zabery[i].kamera}}}
  else if(cr){const i=+cr.dataset.cam;selCam=i;sel=null;snap();drag={t:'cam',i,p0,c:{...S.zabery[i].kamera}};zabList();props()}
- else if(g){sel=g.dataset.id;selCam=null;const p=S.prvky.find(q=>q.id===sel);snap();drag={t:'el',p,p0,x:p.x||0,y:p.y||0,moved:false};props();zabList()}
+ else if(g){const now=performance.now();if(sel===g.dataset.id&&now-(window._lastDown||0)<450){window._lastDown=0;editText();return}window._lastDown=now;sel=g.dataset.id;selCam=null;const p=S.prvky.find(q=>q.id===sel);snap();drag={t:'el',p,p0,x:p.x||0,y:p.y||0,moved:false};props();zabList()}
  else{drag={t:'pan',s:{x:ev.clientX,y:ev.clientY},v:{...view}};sel=null;selCam=null;props();zabList()}
  overlay()});
 sv.addEventListener('pointermove',ev=>{if(!drag)return;

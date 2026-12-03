@@ -38,6 +38,10 @@ Pruhy všech kapitol stejně vysoké. Po popisu pauza 2–3 s.
 Velké, tlusté, černé, ručně kreslené (zakřivené / rovné / čárkované). Délka zhruba čtvrtina až třetina
 vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá v záběru.
 
+## Příklady
+- **Příklady se píšou psacím písmem** (jako v Kamilových videích). Přesné písmo Kamil dohledá;
+  do té doby Caveat (`pismo: "psane"` ve scéně), barvou kapitoly.
+
 ## Čáry a podtržení
 - Podtržení a spojnice **rovné, jen mírně zvlněné** (jako tažené rukou, amplituda cca 3 px na 1000 px),
   ne do oblouku. V `navrh.py` funkce `vlnka(x1, y, x2)`.
