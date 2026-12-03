@@ -18,16 +18,19 @@ LAYOUT: lišta, plátno + panel, pod 900 px pod sebou
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Rubik,system-ui,sans-serif}
-header{display:flex;flex-direction:column;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
-header .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-header .transport{padding-top:8px;border-top:1px solid var(--line)}
-.grp{display:inline-flex;gap:6px;align-items:center}
-.grp.opt{gap:14px}.grp.opt label{font-size:13px;color:var(--mut);display:inline-flex;gap:6px;align-items:center}
+header{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+header button,header select,header summary{min-height:32px;padding:0 9px;font-size:13.5px}
+header button.pl{min-width:34px;padding:0 8px}
+.dv{width:1px;align-self:stretch;background:var(--line);margin:2px 4px}
+.grp{display:inline-flex;gap:4px;align-items:center}
+.dd{position:relative}.dd summary{list-style:none;display:inline-flex;align-items:center;border-radius:8px;border:1px solid var(--line);cursor:pointer;user-select:none}
+.dd summary::-webkit-details-marker{display:none}.dd summary:hover{border-color:var(--mut)}.dd[open] summary{background:var(--ink);color:var(--panel)}
+.dd .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:flex;flex-direction:column;gap:10px;min-width:250px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dd .menu label{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;color:var(--mut)}.dd .menu input[type=range]{width:120px}
 .mut{font-size:13px;color:var(--mut)}.num{font-variant-numeric:tabular-nums}
-button.pl{min-width:44px;font-size:15px;padding:0 10px}
 #bPlay{background:var(--acc,#f15a29);border-color:var(--acc,#f15a29);color:#fff}
 button:disabled{opacity:.4;cursor:default}
-header h1{font-size:16px;font-weight:500;margin:0 12px 0 0}
+header h1{font-size:15px;font-weight:500;margin:0 6px 0 0;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 button,select{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--mut)}button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
@@ -68,31 +71,30 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
 </head>
 <body>
 <header>
- <div class="row">
-  <h1 id="nazev">Načítám…</h1>
-  <span class="seg"><button id="mEdit" class="on">Plátno</button><button id="mPlay">Pohled kamery</button></span>
+ <h1 id="nazev" title="">Načítám…</h1>
+ <span class="seg"><button id="mEdit" class="on">Plátno</button><button id="mPlay" title="Pohled kamery: co uvidí divák">Kamera</button></span>
+ <span class="dv" style="margin:2px 0"></span>
+ <span class="grp">
+  <button id="bPlay" class="pl" title="Přehrát od začátku (mezerník = přehrát / pauza)" aria-label="Přehrát">▶</button>
+  <button id="bPause" class="pl" title="Pauza" aria-label="Pauza" disabled>❚❚</button>
+  <button id="bStop" class="pl" title="Zastavit" aria-label="Zastavit" disabled>■</button>
+  <button id="bFrom" title="Přehrát od záběru vybraného v pásu náhledů">▶ Od záběru</button>
+ </span>
+ <span id="celk" class="mut num"></span>
+ <span class="sp"></span>
+ <button id="bTexty">Texty</button>
+ <button id="bUndo" title="Zpět (Ctrl+Z)" aria-label="Zpět">↶</button>
+ <button id="bHlas" title="Nechat namluvit texty hlasu (ElevenLabs) – až budou texty hotové">🎙 Hlas</button>
+ <details class="dd"><summary title="Ruka, hudba, rámečky záběrů">⚙ Nastavení</summary><div class="menu">
+  <label>Ruka <select id="sRuka"><option value="pero2">pero (celá ruka)</option><option value="tuzka2">tužka (celá ruka)</option><option value="fix2">fix (celá ruka)</option><option value="fix">fix</option><option value="tuzka">tužka</option><option value="pero">pero</option></select></label>
+  <label>Velikost ruky <input id="rVel" type="range" min="0.2" max="0.6" step="0.02"></label>
+  <label>Chvění ruky <input id="rChv" type="range" min="0" max="3" step="0.1"></label>
+  <label title="Hlasitost hudby na pozadí (pod hlasem se sama ztiší)">Hudba <input id="rHud" type="range" min="0" max="0.4" step="0.01"></label>
   <button id="bRam" title="Zobrazit/skrýt rámečky záběrů na plátně">Rámečky: ano</button>
-  <span class="sp"></span>
-  <span class="grp"><button id="bTexty">Texty</button><button id="bUndo" title="Ctrl+Z">↶ Zpět</button></span>
-  <span class="grp"><button id="bCopy">Kopírovat scena.json</button><button id="bSave">Stáhnout scena.json</button></span>
- </div>
- <div class="row transport">
-  <span class="grp">
-   <button id="bPlay" class="pl" title="Přehrát od začátku (mezerník = přehrát / pauza)" aria-label="Přehrát">▶</button>
-   <button id="bPause" class="pl" title="Pauza" aria-label="Pauza" disabled>❚❚</button>
-   <button id="bStop" class="pl" title="Zastavit" aria-label="Zastavit" disabled>■</button>
-  </span>
-  <button id="bFrom" title="Přehrát od záběru vybraného v pásu náhledů">▶ Od vybraného záběru</button>
-  <span id="celk" class="mut num"></span>
-  <button id="bHlas" title="Nechat namluvit texty hlasu (ElevenLabs) – až budou texty hotové">🎙 Vygenerovat hlas</button>
-  <span class="sp"></span>
-  <span class="grp opt">
-   <label>Ruka <select id="sRuka"><option value="pero2">pero (celá ruka)</option><option value="tuzka2">tužka (celá ruka)</option><option value="fix2">fix (celá ruka)</option><option value="fix">fix</option><option value="tuzka">tužka</option><option value="pero">pero</option></select></label>
-   <label>Velikost <input id="rVel" type="range" min="0.2" max="0.6" step="0.02" style="width:100px"></label>
-   <label>Chvění <input id="rChv" type="range" min="0" max="3" step="0.1" style="width:80px"></label>
- <label class="mut" style="font-size:13px;display:inline-flex;gap:6px;align-items:center" title="Hlasitost hudby na pozadí (pod hlasem se sama ztiší)">Hudba <input id="rHud" type="range" min="0" max="0.4" step="0.01" style="width:90px"></label>
-  </span>
- </div>
+ </div></details>
+ <details class="dd"><summary title="Uložit scénu (scena.json)">💾 Uložit</summary><div class="menu">
+  <button id="bCopy">Kopírovat scena.json</button><button id="bSave">Stáhnout scena.json</button>
+ </div></details>
 </header>
 <nav id="pas" class="pas" aria-label="Záběry kamery"></nav>
 <main>
@@ -213,7 +215,7 @@ function starts(){let t=0;return S.zabery.map(z=>{const a=t;t+=shotLen(z);return
 function total(){return S.zabery.reduce((a,z)=>a+shotLen(z),0)}
 function fmt(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function timeline(){if(!S)return;const T0=total(),st=starts(),odh=S.zabery.some(z=>z.hlas&&HLAS[z.hlas]?.odhad);
- const kratka=T0<300;$('celk').textContent='Délka '+(odh?'~':'')+fmt(T0)+(kratka?' (cíl aspoň 5:00)':'');$('celk').style.color=kratka?'#c0392b':'';$('celk').title=kratka?'Animace má mít aspoň 5 minut':'';const b=$('bar');b.querySelectorAll('b').forEach(x=>x.remove());st.slice(1).forEach(a=>{const m=document.createElement('b');m.style.left=(a/T0*100)+'%';b.appendChild(m)});
+ const kratka=T0<300;$('celk').textContent='Délka '+(odh?'~':'')+fmt(T0)+(kratka?' ⚠':'');$('celk').style.color=kratka?'#c0392b':'';$('celk').title=kratka?'Animace je kratší než 5 minut (cíl aspoň 5:00)':'Celková délka animace';const b=$('bar');b.querySelectorAll('b').forEach(x=>x.remove());st.slice(1).forEach(a=>{const m=document.createElement('b');m.style.left=(a/T0*100)+'%';b.appendChild(m)});
  if(!running){b.firstElementChild.style.width=(selCam!=null?st[selCam]/T0*100:0)+'%';$('cas').textContent=fmt(selCam!=null?st[selCam]:0)+' / '+fmt(T0)}}
 let TH=[];
 function thumbNodes(){if(mode!=='edit'&&TH.length===S.zabery.length)return TH;TH=S.zabery.map((z,i)=>{const vis=new Set(S.zabery.slice(0,i+1).flatMap(q=>q.prvky));const cl=W.cloneNode(true);cl.removeAttribute('id');
@@ -448,6 +450,8 @@ new ResizeObserver(()=>{setView(view);overlay()}).observe(stage);
 new ResizeObserver(()=>camPrev()).observe($('kam'));
 function goCam(d){if(!S)return;if(running){skokNa(Math.max(0,Math.min(S.zabery.length-1,(selCam??0)+d)));return}selCam=Math.max(0,Math.min(S.zabery.length-1,(selCam??0)+d));sel=null;props();zabList();
  if(mode==='edit'){const c=S.zabery[selCam].kamera;const w=c.w*1.35;setView({x:c.x+c.w/2-w/2,y:c.y+c.w*9/32-w*9/32,w})}else{showShot(selCam);return}overlay()}
+document.querySelectorAll('details.dd').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;const m=d.querySelector('.menu'),r=d.getBoundingClientRect();m.style.left=r.right<270?'0':'auto';m.style.right=r.right<270?'auto':'0'}));
+document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 $('kPrev').onclick=()=>goCam(-1);$('kNext').onclick=()=>goCam(1);
 $('kPlay').onclick=()=>playOne(selCam??0);
 
@@ -456,7 +460,7 @@ window.__S=()=>S;
 (async()=>{try{
  const [sc,ru]=await Promise.all([fetch('scena.json').then(r=>r.json()),fetch('ruce/ruky.json').then(r=>r.json())]);S=sc;RUKY=ru;
  for(const h in RUKY)if(RUKY[h].web)RUKY[h].web.soubor_url='ruce/'+RUKY[h].web.soubor;
- $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;$('rChv').value=S.chveni_ruky??1;$('rHud').value=hudbaCfg().hlasitost;rukaImg.src=RUKY[S.ruka].web.soubor_url;
+ $('nazev').textContent=S.nazev;$('nazev').title=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;$('rChv').value=S.chveni_ruky??1;$('rHud').value=hudbaCfg().hlasitost;rukaImg.src=RUKY[S.ruka].web.soubor_url;
  await Promise.all(Object.entries(FONT).map(([k,[f,w]])=>document.fonts.load(`${w} 40px ${f}`,'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ')));
  await Promise.all([...new Set(S.prvky.filter(p=>p.typ==='obrazek').map(p=>p.soubor))].map(async f=>{try{const r=await fetch(f.replace(/\.\w+$/,'.tahy.json'));if(r.ok)TAHY[f]=await r.json()}catch{}}));
  const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))];
