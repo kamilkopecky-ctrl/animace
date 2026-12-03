@@ -28,7 +28,8 @@ TEMA = {
     "kapitoly": [
         # nadpis (VERZÁLKY), definice (malé písmo), příklady [(věta, podtržená část nebo None)],
         # obrazek (obrazky/....webp nebo None), hlas (mluvené slovo k této kapitole)
-        dict(nadpis="KAPITOLA 1", definice="Krátká definice z textu.",
+        # volitelně: podnadpis (menší řádek v obdélníku, např. anglický termín), zvyraznit (slova definice červeně a tučně)
+        dict(nadpis="KAPITOLA 1", podnadpis="(PODNADPIS)", definice="Krátká definice z textu.", zvyraznit=["definice"],
              priklady=[("Příklad s podtrženou částí.", "podtrženou částí")],
              obrazek=None, hlas="Mluvené slovo ke kapitole 1."),
         dict(nadpis="KAPITOLA 2", definice="Krátká definice z textu.",
@@ -36,6 +37,8 @@ TEMA = {
     ],
     "hlas_zaver": "Shrnutí na závěr (při oddálení na celou mapu).",
     "e_bezpeci": None,  # pro E-Bezpečí hlavní odkaz tématu, např. "E-BEZPECI.CZ/PRORODICE"
+    # nadpisy kapitol: "obdelnik" = vyplněný barevný obdélník s bílým textem (a podnadpisem), "ramecek" = bílý rámeček
+    "styl_nadpisu": "obdelnik",
     # zdroje na závěrečný slajd: jen „Autor: Název“, bez nakladatelství a roku (ty patří do popisku videa)
     "zdroje": ["Autor Příjmení: Název knihy"],
 }
@@ -91,10 +94,20 @@ for i, c in enumerate(K):
     x, y = round(x), round(y - vyska_bloku + 60 if math.sin(a) < -0.2 else y - 60)
     barva = c.get("barva") or BARVY[i % len(BARVY)]
     k = f"k{i + 1}"
-    ids = [add(id=f"{k}-nadpis", typ="ramecek", text=c["nadpis"], x=x, y=y, sirka=sirka_ramecku(c["nadpis"]),
-               vyska=100, vel=54, barva=barva, tloustka=4)]
-    yy = y + 105 + 34 * 1.35
-    ids.append(add(id=f"{k}-def", typ="text", text=c["definice"], x=x, y=round(yy), pismo="text", vel=34, barva=INK))
+    if TEMA.get("styl_nadpisu", "obdelnik") == "obdelnik":
+        sir = max(sirka_ramecku(c["nadpis"], 50), sirka_ramecku(c.get("podnadpis") or "", 31))
+        ids = [add(id=f"{k}-nadpis", typ="pruh", text=c["nadpis"], podtext=c.get("podnadpis") or None, x=x,
+                   y=y + (12 if c.get("podnadpis") else 0), sirka=sir, vyska=124 if c.get("podnadpis") else 100, vel=50,
+                   barva=barva)]
+        yy = y + 105 + (24 if c.get("podnadpis") else 0) + 34 * 1.35
+    else:
+        ids = [add(id=f"{k}-nadpis", typ="ramecek", text=c["nadpis"], x=x, y=y, sirka=sirka_ramecku(c["nadpis"]),
+                   vyska=100, vel=54, barva=barva, tloustka=4)]
+        yy = y + 105 + 34 * 1.35
+    d = dict(id=f"{k}-def", typ="text", text=c["definice"], x=x, y=round(yy), pismo="text", vel=34, barva=INK)
+    if c.get("zvyraznit"):
+        d.update(zvyrazni=c["zvyraznit"], barva_zvyrazneni="#d91b26", zvyrazneni_tucne=True)
+    ids.append(add(**d))
     yy += 20
     for j, (veta, podtrh) in enumerate(c.get("priklady", [])):
         yy += 48 * 1.35

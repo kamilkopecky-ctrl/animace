@@ -106,3 +106,15 @@ okraj od pravého a dolního kraje cca 2,5 % výšky. Nesmí ho zakrýt ruka; kd
 ## Zakončení
 Samostatný záběr: obrázek nahoře, pod ním odkazy (u E-Bezpečí hlavní odkaz tématu a pracoviště),
 případně „další videa na youtube.com/kopeckyk“ a podpis KK.
+
+## Vyplněné barevné obdélníky (Kamil, 3. 12. – používat v dalších animacích)
+Podle Kamilovy ukázky (apel na autoritu / generalizace / argumentace v kruhu):
+- **Nadpis kapitoly ve vyplněném obdélníku** v barvě kapitoly (i černý, hnědý, fialový), tmavší okraj,
+  **bílý text VERZÁLKAMI** Baloo Da 2 ExtraBold, pod ním menší řádek, např. anglický termín v závorce
+  (`pruh` s `podtext`; okraj se dopočítá sám, `okraj: false` bez okraje, `barva_textu` jiná barva písma).
+- Pod obdélníkem vycentrovaný popis Baloo Da 2 Medium; **klíčová slova červeně a tučně** (#d91b26;
+  u textu `zvyrazni` + `barva_zvyrazneni` + `zvyrazneni_tucne: true`).
+- Pod tím příklady psacím písmem v barvě kapitoly. Obrázek nad obdélníkem.
+- V šabloně: `TEMA["styl_nadpisu"] = "obdelnik"` (výchozí) nebo `"ramecek"` (bílý rámeček), u kapitoly
+  `podnadpis` a `zvyraznit`.
+- Písmo **Pacifico** (`pismo: "pacifico"`) – podle Kamila psací písmo jeho příkladů; zatím jako možnost vedle Caveat.

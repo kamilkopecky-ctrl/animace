@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atma:wght@600&family=Baloo+Da+2:wght@500;800&family=Caveat:wght@500&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
 <style>/* písma i bez internetu (náhled, výroba videa) */
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:block;src:url(fonty/pacifico-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:block;src:url(fonty/pacifico-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:500;font-display:block;src:url(fonty/baloo-da-2-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:500;font-display:block;src:url(fonty/baloo-da-2-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Baloo Da 2';font-style:normal;font-weight:800;font-display:block;src:url(fonty/baloo-da-2-latin-800-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -134,7 +136,7 @@ body.render main{display:block;padding:0}body.render #stage{position:fixed;inset
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
 const sv=$('sv'),W=$('W'),O=$('O'),stage=$('stage'),rukaImg=$('ruka');
-const FONT={nadpis:["'Baloo Da 2'",800],text:["'Baloo Da 2'",500],psane:['Caveat',500],podpis:['Atma',600]};
+const FONT={nadpis:["'Baloo Da 2'",800],text:["'Baloo Da 2'",500],psane:['Caveat',500],pacifico:['Pacifico',400],podpis:['Atma',600]};
 const BARVY=['#d91b26','#5fbb46','#507dbf','#f15a29','#ee3483','#4f2b83','#0f8b8d','#b2192a','#8a6d1d','#2b7a3d','#7b3fa0'];
 let S=null,RUKY=null,HLAS={},TAHY={},mode='edit',sel=null,selCam=null,view={x:0,y:0,w:3200},undo=[],T=0,parts={};
 
@@ -178,10 +180,15 @@ function build(){W.innerHTML='';parts={};
    E('rect',{x:x0,y:y0,width:w,height:h,fill:'transparent'},g);const B=[];
    for(let j=0;j<n;j++){const bg=E('g',{},g),L=[];for(let i=0;i<N*2;i++)L.push(E('line',{'stroke-linecap':'round'},bg));const raketa=E('line',{'stroke-linecap':'round','stroke-width':4},bg);B.push({bg,L,raketa})}
    P.push({k:'fx',e:g,fx:{sd:[...p.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%97,x0,y0,w,h,B,N,R:p.polomer||Math.min(w,h)*0.3,barvy:p.barvy||['#f15a29','#507dbf','#5fbb46','#ee3483','#4f2b83','#f5b800']}})}
-  else if(p.typ==='pruh'){const r=E('rect',{x:p.x-p.sirka/2,y:p.y-p.vyska/2,width:p.sirka,height:p.vyska,fill:p.barva,rx:4},g);P.push({k:'bar',e:r,w:p.sirka});
-   const [f,wt]=FONT.nadpis;const t=document.createElementNS(NS,'text');
-   Object.entries({x:p.x,y:p.y+p.vel*0.36,'text-anchor':'middle',fill:'#fff',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
-   t.textContent=p.text;const cr=clipFor(g,t);P.push({k:'text',e:t,r:cr})}
+  else if(p.typ==='pruh'){const ok=p.okraj===false?null:(p.okraj||tmavsi(p.barva,0.55)),tl=ok?(p.tloustka||Math.max(4,p.vyska*0.06)):0;
+   const r=E('rect',{x:p.x-p.sirka/2,y:p.y-p.vyska/2,width:p.sirka,height:p.vyska,fill:p.barva,rx:ok?2:4},g);if(ok){r.setAttribute('stroke',ok);r.setAttribute('stroke-width',tl)}P.push({k:'bar',e:r,w:p.sirka});
+   const [f,wt]=FONT.nadpis,ct=p.barva_textu||'#fff',ps=p.podtext?p.vel*0.62:0,y1=p.podtext?p.y-ps*0.35+p.vel*0.2:p.y+p.vel*0.36;
+   const t=document.createElementNS(NS,'text');
+   Object.entries({x:p.x,y:y1,'text-anchor':'middle',fill:ct,style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
+   t.textContent=p.text;const cr=clipFor(g,t);P.push({k:'text',e:t,r:cr});
+   if(p.podtext){const t2=document.createElementNS(NS,'text');
+    Object.entries({x:p.x,y:y1+ps*1.25,'text-anchor':'middle',fill:ct,style:`font-family:${f};font-weight:${wt};font-size:${ps}px`}).forEach(([k,v])=>t2.setAttribute(k,v));
+    t2.textContent=p.podtext;const cr2=clipFor(g,t2);P.push({k:'text',e:t2,r:cr2})}}
   else if(p.typ==='obrazek'){const w=p.sirka||400,h=p.vyska||w,x0=p.x-w/2,y0=p.y-h/2,id='m'+Math.random().toString(36).slice(2);
    let d,sw;const th=TAHY[p.soubor];
    if(th){sw=Math.max(w,h)*0.05;d=th.d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,a,b)=>`${(x0+a*w/1000).toFixed(1)} ${(y0+b*h/1000).toFixed(1)}`)}
@@ -252,6 +259,7 @@ function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){
  if(p.typ==='podtrzeni')F.push(`<label class="f"><span>Slova</span><input data-k="cast" type="text" value="${esc(p.cast)}"></label>`);
  if(p.typ==='text')F.push(`<label class="f"><span>Písmo</span><select data-k="pismo">${Object.keys(FONT).map(f=>`<option ${p.pismo===f?'selected':''}>${f}</option>`).join('')}</select></label>`);
  if(p.typ!=='podtrzeni'){inp('x','X');inp('y','Y')}
+ if(p.typ==='pruh')inp('podtext','Podnadpis','text');
  if(p.typ==='text'||p.typ==='pruh'||p.typ==='ramecek')inp('vel','Velikost');
  if(p.typ==='pruh'||p.typ==='ramecek'){inp('sirka','Šířka');inp('vyska','Výška')}
  if(p.typ==='kresba')inp('mer','Měřítko','number',0.05);
@@ -349,9 +357,11 @@ async function travel(x,y){if(!handAt){handTo(x+view.w*0.25,y+view.w*0.25)}const
 function wpt(e,l,ref){const pt=e.getPointAtLength(l),wm=W.getCTM().inverse().multiply((ref||e).getCTM());return new DOMPoint(pt.x,pt.y).matrixTransform(wm)}
 
 /* text s barevně zvýrazněnými slovy (příklady): p.zvyrazni = ["já","tady"], p.barva_zvyrazneni */
+/* tmavší odstín barvy (okraj vyplněného obdélníku) */
+function tmavsi(h,k){const m=/^#?([\da-f]{6})$/i.exec(h||'');if(!m)return '#1a1a1a';const n=parseInt(m[1],16);return '#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*k).toString(16).padStart(2,'0')).join('')}
 function barevnyText(t,p){const Z=(p.zvyrazni||[]).filter(Boolean);if(!Z.length){t.textContent=p.text;return}
  const txt=p.text,M=[];for(const w of Z){const re=new RegExp('(^|[^\\p{L}])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\p{L}])','u');const m=re.exec(txt);if(m)M.push([m.index+m[1].length,w.length])}
- M.sort((a,b)=>a[0]-b[0]);let i=0;const sp=(x,c)=>{if(!x)return;const e=document.createElementNS(NS,'tspan');e.textContent=x;if(c)e.setAttribute('fill',c);t.appendChild(e)};
+ M.sort((a,b)=>a[0]-b[0]);let i=0;const sp=(x,c)=>{if(!x)return;const e=document.createElementNS(NS,'tspan');e.textContent=x;if(c){e.setAttribute('fill',c);if(p.zvyrazneni_tucne)e.setAttribute('font-weight',800)}t.appendChild(e)};
  for(const [a,n] of M){if(a<i)continue;sp(txt.slice(i,a));sp(txt.slice(a,a+n),p.barva_zvyrazneni||'#f15a29');i=a+n}sp(txt.slice(i))}
 function rnd(i,j){const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)}
 function glyphPts(ch,i){const d=ch.normalize('NFD'),b=d[0],lo=b.toLowerCase(),dia=d.length>1||/[ěščřžýáíéůúťďňó]/i.test(ch);let P;
