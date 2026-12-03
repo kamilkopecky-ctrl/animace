@@ -369,6 +369,17 @@ for n, c in enumerate(KAPITOLY, 1):
     zabery.append({"id": k, "hlas": hlas(f"{n:02d}a-{k}", c["hlas_a"]), "kamera": kam_box(a_box), "prvky": [nad] + a_ids})
     zabery.append({"id": f"{k}-2", "hlas": hlas(f"{n:02d}b-{k}", c["hlas_b"]), "kamera": kam_box(b_box, nahore=True), "prvky": b_ids})
 
+# --- Záměr mluvčího: oblouková šipka od slibu k Tereze ---
+_P = {p["id"]: p for p in prvky}
+_t, _o = _P["zamer-a-t2"], _P["zamer-a-obr"]
+_sx, _sy = _t["x"] + len(_t["text"]) * _t["vel"] * SIRKA_ZNAKU["psane"] / 2 + 30, _t["y"] - _t["vel"] * 0.45
+_ex, _ey = _o["x"] - _o["sirka"] / 2 - 15, _o["y"] - _o["vyska"] * 0.22
+add(id="zamer-a-sipka-slib", typ="sipka", d=f"M{_sx:.0f} {_sy:.0f} Q{(_sx + _ex) / 2:.0f} {min(_sy, _ey) - 150:.0f} {_ex:.0f} {_ey:.0f}",
+    tloustka=6, barva=MODRA)
+for _z in zabery:
+    if _z["id"] == "zamer":
+        _z["prvky"].insert(_z["prvky"].index("zamer-a-obr"), "zamer-a-sipka-slib")
+
 # --- závěr: návrat do třídy, pak poslední pole mapy ---
 zabery.append({"id": "zaver", "hlas": hlas("08a-zaver", HLAS_ZAVER_A),
                "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 900)),

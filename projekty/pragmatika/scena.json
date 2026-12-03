@@ -1543,6 +1543,13 @@
    "barva": "#1a1a1a"
   },
   {
+   "id": "zamer-a-sipka-slib",
+   "typ": "sipka",
+   "d": "M3238 165 Q3345 15 3452 170",
+   "tloustka": 6,
+   "barva": "#507dbf"
+  },
+  {
    "id": "zaver-podtrh",
    "typ": "podtrzeni",
    "k": "uvod-zima",
@@ -1790,6 +1797,7 @@
     "zamer-a-t5",
     "zamer-a-t5-podtrh",
     "zamer-a-t6",
+    "zamer-a-sipka-slib",
     "zamer-a-obr"
    ]
   },
