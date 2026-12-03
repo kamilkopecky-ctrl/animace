@@ -8,14 +8,14 @@
  "pozadi": "#ffffff",
  "ruka": "pero2",
  "velikost_ruky": 0.54,
- "chveni_ruky": 1,
+ "chveni_ruky": 1.0,
  "hudba": {
   "soubor": "exploring-the-unknown.mp3",
   "hlasitost": 0.25,
   "pod_hlasem": 0.11
  },
  "odkaz": "www.kopeckykamil.cz",
- "prejezd": 1,
+ "prejezd": 1.0,
  "prvky": [
   {
    "id": "uvod-obr",
@@ -27,10 +27,32 @@
    "vyska": 675
   },
   {
+   "id": "nadpis",
+   "typ": "ramecek",
+   "text": "PRAGMATIKA ČEŠTINY",
+   "x": 3200,
+   "y": 2410,
+   "sirka": 1260,
+   "vyska": 170,
+   "vel": 100,
+   "barva": "#1a1a1a",
+   "tloustka": 5
+  },
+  {
+   "id": "podnadpis",
+   "typ": "text",
+   "text": "Jak jazyk užíváme v kontextu",
+   "x": 3200,
+   "y": 2550,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a"
+  },
+  {
    "id": "uvod-vlocky",
    "typ": "kresba",
    "x": 3131,
-   "y": 1752,
+   "y": 1758,
    "mer": 1,
    "cary": [
     {
@@ -61,28 +83,6 @@
    ]
   },
   {
-   "id": "nadpis",
-   "typ": "ramecek",
-   "text": "PRAGMATIKA ČEŠTINY",
-   "x": 3200,
-   "y": 2410,
-   "sirka": 1260,
-   "vyska": 170,
-   "vel": 100,
-   "barva": "#1a1a1a",
-   "tloustka": 5
-  },
-  {
-   "id": "podnadpis",
-   "typ": "text",
-   "text": "Jak jazyk užíváme v kontextu",
-   "x": 3200,
-   "y": 2550,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
    "id": "uvod-zima",
    "typ": "text",
    "text": "„Je tu zima.“",
@@ -91,45 +91,6 @@
    "pismo": "psane",
    "vel": 76,
    "barva": "#f15a29"
-  },
-  {
-   "id": "uvod-zima-vlocky",
-   "typ": "kresba",
-   "x": 3200,
-   "y": 2680,
-   "mer": 1,
-   "cary": [
-    {
-     "d": "M-400 -35 L-400.0 -57.0 M-400.0 -48.2 L-396.0 -54.0 M-400.0 -48.2 L-404.0 -54.0 M-400 -35 L-419.1 -46.0 M-411.4 -41.6 L-414.5 -47.9 M-411.4 -41.6 L-418.5 -41.1 M-400 -35 L-419.1 -24.0 M-411.4 -28.4 L-418.5 -28.9 M-411.4 -28.4 L-414.5 -22.1 M-400 -35 L-400.0 -13.0 M-400.0 -21.8 L-404.0 -16.0 M-400.0 -21.8 L-396.0 -16.0 M-400 -35 L-380.9 -24.0 M-388.6 -28.4 L-385.5 -22.1 M-388.6 -28.4 L-381.5 -28.9 M-400 -35 L-380.9 -46.0 M-388.6 -41.6 L-381.5 -41.1 M-388.6 -41.6 L-385.5 -47.9",
-     "barva": "#507dbf",
-     "sirka": 4
-    },
-    {
-     "d": "M-320 20 L-320.0 4.0 M-320.0 10.4 L-317.1 6.2 M-320.0 10.4 L-322.9 6.2 M-320 20 L-333.9 12.0 M-328.3 15.2 L-330.5 10.6 M-328.3 15.2 L-333.4 15.6 M-320 20 L-333.9 28.0 M-328.3 24.8 L-333.4 24.4 M-328.3 24.8 L-330.5 29.4 M-320 20 L-320.0 36.0 M-320.0 29.6 L-322.9 33.8 M-320.0 29.6 L-317.1 33.8 M-320 20 L-306.1 28.0 M-311.7 24.8 L-309.5 29.4 M-311.7 24.8 L-306.6 24.4 M-320 20 L-306.1 12.0 M-311.7 15.2 L-306.6 15.6 M-311.7 15.2 L-309.5 10.6",
-     "barva": "#507dbf",
-     "sirka": 4
-    },
-    {
-     "d": "M-450 35 L-450.0 22.0 M-450.0 27.2 L-447.7 23.8 M-450.0 27.2 L-452.3 23.8 M-450 35 L-461.3 28.5 M-456.8 31.1 L-458.6 27.3 M-456.8 31.1 L-460.9 31.4 M-450 35 L-461.3 41.5 M-456.8 38.9 L-460.9 38.6 M-456.8 38.9 L-458.6 42.7 M-450 35 L-450.0 48.0 M-450.0 42.8 L-452.3 46.2 M-450.0 42.8 L-447.7 46.2 M-450 35 L-438.7 41.5 M-443.2 38.9 L-441.4 42.7 M-443.2 38.9 L-439.1 38.6 M-450 35 L-438.7 28.5 M-443.2 31.1 L-439.1 31.4 M-443.2 31.1 L-441.4 27.3",
-     "barva": "#507dbf",
-     "sirka": 4
-    },
-    {
-     "d": "M330 -30 L330.0 -50.0 M330.0 -42.0 L333.6 -47.3 M330.0 -42.0 L326.4 -47.3 M330 -30 L312.7 -40.0 M319.6 -36.0 L316.8 -41.8 M319.6 -36.0 L313.2 -35.5 M330 -30 L312.7 -20.0 M319.6 -24.0 L313.2 -24.5 M319.6 -24.0 L316.8 -18.2 M330 -30 L330.0 -10.0 M330.0 -18.0 L326.4 -12.7 M330.0 -18.0 L333.6 -12.7 M330 -30 L347.3 -20.0 M340.4 -24.0 L343.2 -18.2 M340.4 -24.0 L346.8 -24.5 M330 -30 L347.3 -40.0 M340.4 -36.0 L346.8 -35.5 M340.4 -36.0 L343.2 -41.8",
-     "barva": "#507dbf",
-     "sirka": 4
-    },
-    {
-     "d": "M410 15 L410.0 -1.0 M410.0 5.4 L412.9 1.2 M410.0 5.4 L407.1 1.2 M410 15 L396.1 7.0 M401.7 10.2 L399.5 5.6 M401.7 10.2 L396.6 10.6 M410 15 L396.1 23.0 M401.7 19.8 L396.6 19.4 M401.7 19.8 L399.5 24.4 M410 15 L410.0 31.0 M410.0 24.6 L407.1 28.8 M410.0 24.6 L412.9 28.8 M410 15 L423.9 23.0 M418.3 19.8 L420.5 24.4 M418.3 19.8 L423.4 19.4 M410 15 L423.9 7.0 M418.3 10.2 L423.4 10.6 M418.3 10.2 L420.5 5.6",
-     "barva": "#507dbf",
-     "sirka": 4
-    },
-    {
-     "d": "M355 55 L355.0 43.0 M355.0 47.8 L357.2 44.6 M355.0 47.8 L352.8 44.6 M355 55 L344.6 49.0 M348.8 51.4 L347.1 47.9 M348.8 51.4 L344.9 51.7 M355 55 L344.6 61.0 M348.8 58.6 L344.9 58.3 M348.8 58.6 L347.1 62.1 M355 55 L355.0 67.0 M355.0 62.2 L352.8 65.4 M355.0 62.2 L357.2 65.4 M355 55 L365.4 61.0 M361.2 58.6 L362.9 62.1 M361.2 58.6 L365.1 58.3 M355 55 L365.4 49.0 M361.2 51.4 L365.1 51.7 M361.2 51.4 L362.9 47.9",
-     "barva": "#507dbf",
-     "sirka": 4
-    }
-   ]
   },
   {
    "id": "uvod-s1",
@@ -186,6 +147,45 @@
    "barva": "#f15a29"
   },
   {
+   "id": "uvod-zima-vlocky",
+   "typ": "kresba",
+   "x": 3200,
+   "y": 2680,
+   "mer": 1,
+   "cary": [
+    {
+     "d": "M-400 -35 L-400.0 -57.0 M-400.0 -48.2 L-396.0 -54.0 M-400.0 -48.2 L-404.0 -54.0 M-400 -35 L-419.1 -46.0 M-411.4 -41.6 L-414.5 -47.9 M-411.4 -41.6 L-418.5 -41.1 M-400 -35 L-419.1 -24.0 M-411.4 -28.4 L-418.5 -28.9 M-411.4 -28.4 L-414.5 -22.1 M-400 -35 L-400.0 -13.0 M-400.0 -21.8 L-404.0 -16.0 M-400.0 -21.8 L-396.0 -16.0 M-400 -35 L-380.9 -24.0 M-388.6 -28.4 L-385.5 -22.1 M-388.6 -28.4 L-381.5 -28.9 M-400 -35 L-380.9 -46.0 M-388.6 -41.6 L-381.5 -41.1 M-388.6 -41.6 L-385.5 -47.9",
+     "barva": "#507dbf",
+     "sirka": 4
+    },
+    {
+     "d": "M-320 20 L-320.0 4.0 M-320.0 10.4 L-317.1 6.2 M-320.0 10.4 L-322.9 6.2 M-320 20 L-333.9 12.0 M-328.3 15.2 L-330.5 10.6 M-328.3 15.2 L-333.4 15.6 M-320 20 L-333.9 28.0 M-328.3 24.8 L-333.4 24.4 M-328.3 24.8 L-330.5 29.4 M-320 20 L-320.0 36.0 M-320.0 29.6 L-322.9 33.8 M-320.0 29.6 L-317.1 33.8 M-320 20 L-306.1 28.0 M-311.7 24.8 L-309.5 29.4 M-311.7 24.8 L-306.6 24.4 M-320 20 L-306.1 12.0 M-311.7 15.2 L-306.6 15.6 M-311.7 15.2 L-309.5 10.6",
+     "barva": "#507dbf",
+     "sirka": 4
+    },
+    {
+     "d": "M-450 35 L-450.0 22.0 M-450.0 27.2 L-447.7 23.8 M-450.0 27.2 L-452.3 23.8 M-450 35 L-461.3 28.5 M-456.8 31.1 L-458.6 27.3 M-456.8 31.1 L-460.9 31.4 M-450 35 L-461.3 41.5 M-456.8 38.9 L-460.9 38.6 M-456.8 38.9 L-458.6 42.7 M-450 35 L-450.0 48.0 M-450.0 42.8 L-452.3 46.2 M-450.0 42.8 L-447.7 46.2 M-450 35 L-438.7 41.5 M-443.2 38.9 L-441.4 42.7 M-443.2 38.9 L-439.1 38.6 M-450 35 L-438.7 28.5 M-443.2 31.1 L-439.1 31.4 M-443.2 31.1 L-441.4 27.3",
+     "barva": "#507dbf",
+     "sirka": 4
+    },
+    {
+     "d": "M330 -30 L330.0 -50.0 M330.0 -42.0 L333.6 -47.3 M330.0 -42.0 L326.4 -47.3 M330 -30 L312.7 -40.0 M319.6 -36.0 L316.8 -41.8 M319.6 -36.0 L313.2 -35.5 M330 -30 L312.7 -20.0 M319.6 -24.0 L313.2 -24.5 M319.6 -24.0 L316.8 -18.2 M330 -30 L330.0 -10.0 M330.0 -18.0 L326.4 -12.7 M330.0 -18.0 L333.6 -12.7 M330 -30 L347.3 -20.0 M340.4 -24.0 L343.2 -18.2 M340.4 -24.0 L346.8 -24.5 M330 -30 L347.3 -40.0 M340.4 -36.0 L346.8 -35.5 M340.4 -36.0 L343.2 -41.8",
+     "barva": "#507dbf",
+     "sirka": 4
+    },
+    {
+     "d": "M410 15 L410.0 -1.0 M410.0 5.4 L412.9 1.2 M410.0 5.4 L407.1 1.2 M410 15 L396.1 7.0 M401.7 10.2 L399.5 5.6 M401.7 10.2 L396.6 10.6 M410 15 L396.1 23.0 M401.7 19.8 L396.6 19.4 M401.7 19.8 L399.5 24.4 M410 15 L410.0 31.0 M410.0 24.6 L407.1 28.8 M410.0 24.6 L412.9 28.8 M410 15 L423.9 23.0 M418.3 19.8 L420.5 24.4 M418.3 19.8 L423.4 19.4 M410 15 L423.9 7.0 M418.3 10.2 L423.4 10.6 M418.3 10.2 L420.5 5.6",
+     "barva": "#507dbf",
+     "sirka": 4
+    },
+    {
+     "d": "M355 55 L355.0 43.0 M355.0 47.8 L357.2 44.6 M355.0 47.8 L352.8 44.6 M355 55 L344.6 49.0 M348.8 51.4 L347.1 47.9 M348.8 51.4 L344.9 51.7 M355 55 L344.6 61.0 M348.8 58.6 L344.9 58.3 M348.8 58.6 L347.1 62.1 M355 55 L355.0 67.0 M355.0 62.2 L352.8 65.4 M355.0 62.2 L357.2 65.4 M355 55 L365.4 61.0 M361.2 58.6 L362.9 62.1 M361.2 58.6 L365.1 58.3 M355 55 L365.4 49.0 M361.2 51.4 L365.1 51.7 M361.2 51.4 L362.9 47.9",
+     "barva": "#507dbf",
+     "sirka": 4
+    }
+   ]
+  },
+  {
    "id": "uvod-vyp-podtrh",
    "typ": "podtrzeni",
    "k": "uvod-vyp",
@@ -209,7 +209,7 @@
    "typ": "text",
    "text": "Každé sdělení má obsahovou a",
    "x": 850,
-   "y": 4,
+   "y": 59,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -219,7 +219,7 @@
    "typ": "text",
    "text": "vztahovou stránku.",
    "x": 850,
-   "y": 59,
+   "y": 114,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -229,7 +229,7 @@
    "typ": "text",
    "text": "Obsah: co říkáme. Vztah: jak to máme",
    "x": 850,
-   "y": 117,
+   "y": 172,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -239,7 +239,7 @@
    "typ": "text",
    "text": "brát a jaký k sobě máme vztah.",
    "x": 850,
-   "y": 164,
+   "y": 219,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -249,7 +249,7 @@
    "typ": "text",
    "text": "„No, to jsi dorazil brzo.“",
    "x": 850,
-   "y": 237,
+   "y": 292,
    "pismo": "psane",
    "vel": 56,
    "barva": "#f15a29"
@@ -266,7 +266,7 @@
    "typ": "text",
    "text": "Marek to myslí ironicky, Ondra to",
    "x": 850,
-   "y": 301,
+   "y": 356,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -276,7 +276,7 @@
    "typ": "text",
    "text": "vezme doslova.",
    "x": 850,
-   "y": 348,
+   "y": 403,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -286,7 +286,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/pozde.webp",
    "x": 1550,
-   "y": 198,
+   "y": 253,
    "sirka": 500,
    "vyska": 456
   },
@@ -295,7 +295,7 @@
    "typ": "text",
    "text": "Působí i tón hlasu, mimika,",
    "x": 850,
-   "y": 530,
+   "y": 585,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -305,7 +305,7 @@
    "typ": "text",
    "text": "gesta, pohled a vzdálenost.",
    "x": 850,
-   "y": 585,
+   "y": 640,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -315,7 +315,7 @@
    "typ": "text",
    "text": "I mlčení nebo odvrácený pohled si",
    "x": 850,
-   "y": 643,
+   "y": 698,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -325,7 +325,7 @@
    "typ": "text",
    "text": "ostatní mohou nějak vyložit.",
    "x": 850,
-   "y": 690,
+   "y": 745,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -335,7 +335,7 @@
    "typ": "text",
    "text": "VŽDY ROZHODUJE SITUACE",
    "x": 850,
-   "y": 749,
+   "y": 804,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#f15a29"
@@ -345,14 +345,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/odvraceny-pohled.webp",
    "x": 1550,
-   "y": 736,
+   "y": 791,
    "sirka": 240,
    "vyska": 480
   },
   {
    "id": "mluvime-sipka",
    "typ": "sipka",
-   "d": "M2464 1670 Q2183 1311 1807 1054",
+   "d": "M2463 1680 Q2202 1343 1846 1109",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -373,7 +373,7 @@
    "typ": "text",
    "text": "Mluvením nejen popisujeme svět,",
    "x": 2900,
-   "y": 4,
+   "y": 59,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -383,7 +383,7 @@
    "typ": "text",
    "text": "ale také jednáme.",
    "x": 2900,
-   "y": 59,
+   "y": 114,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -393,7 +393,7 @@
    "typ": "text",
    "text": "„Slibuji, že zjistím ceny",
    "x": 2900,
-   "y": 135,
+   "y": 190,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -410,7 +410,7 @@
    "typ": "text",
    "text": "vlaku.“",
    "x": 2900,
-   "y": 205,
+   "y": 260,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -420,7 +420,7 @@
    "typ": "text",
    "text": "Co se doslova říká – co tím mluvčí",
    "x": 2900,
-   "y": 268,
+   "y": 323,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -430,7 +430,7 @@
    "typ": "text",
    "text": "zamýšlí – jak to zapůsobí.",
    "x": 2900,
-   "y": 316,
+   "y": 370,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -440,7 +440,7 @@
    "typ": "text",
    "text": "CO ŘÍKÁM × CO TÍM DĚLÁM",
    "x": 2900,
-   "y": 375,
+   "y": 430,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#507dbf"
@@ -450,7 +450,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/chat.webp",
    "x": 3600,
-   "y": 210,
+   "y": 265,
    "sirka": 397,
    "vyska": 480
   },
@@ -459,7 +459,7 @@
    "typ": "text",
    "text": "„Můžeš mi poslat odkaz?“",
    "x": 2900,
-   "y": 566,
+   "y": 621,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -469,7 +469,7 @@
    "typ": "text",
    "text": "Gramaticky otázka, ve skutečnosti",
    "x": 2900,
-   "y": 629,
+   "y": 684,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -479,7 +479,7 @@
    "typ": "text",
    "text": "žádost.",
    "x": 2900,
-   "y": 677,
+   "y": 732,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -489,7 +489,7 @@
    "typ": "text",
    "text": "„To je krásné počasí na",
    "x": 2900,
-   "y": 750,
+   "y": 805,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -499,7 +499,7 @@
    "typ": "text",
    "text": "výlet.“",
    "x": 2900,
-   "y": 820,
+   "y": 875,
    "pismo": "psane",
    "vel": 56,
    "barva": "#507dbf"
@@ -509,7 +509,7 @@
    "typ": "text",
    "text": "Řečeno při lijáku: ironie.",
    "x": 2900,
-   "y": 883,
+   "y": 938,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -519,7 +519,7 @@
    "typ": "text",
    "text": "Posluchač musí záměr odhadnout",
    "x": 2900,
-   "y": 944,
+   "y": 999,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -529,7 +529,7 @@
    "typ": "text",
    "text": "– a může se splést.",
    "x": 2900,
-   "y": 999,
+   "y": 1054,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -539,14 +539,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/lijak.webp",
    "x": 3600,
-   "y": 764,
+   "y": 819,
    "sirka": 409,
    "vyska": 480
   },
   {
    "id": "zamer-sipka",
    "typ": "sipka",
-   "d": "M3184 1573 Q3250 1344 3176 1119",
+   "d": "M3184 1573 Q3250 1372 3176 1174",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -567,7 +567,7 @@
    "typ": "text",
    "text": "Mluvčí volí slova podle toho, komu je řeč určena.",
    "x": 5250,
-   "y": 4,
+   "y": 59,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -577,7 +577,7 @@
    "typ": "text",
    "text": "„Lidi, potřebuju odpověď do pátku.“",
    "x": 5250,
-   "y": 80,
+   "y": 135,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -587,7 +587,7 @@
    "typ": "text",
    "text": "„Paní učitelko, mohla byste nám schválit termín?“",
    "x": 5250,
-   "y": 161,
+   "y": 216,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -604,7 +604,7 @@
    "typ": "text",
    "text": "„Mami, dáš mi pět stovek?“",
    "x": 5250,
-   "y": 242,
+   "y": 297,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -614,7 +614,7 @@
    "typ": "text",
    "text": "Sebestylizace: jak se mluvčí sám představuje.",
    "x": 5250,
-   "y": 305,
+   "y": 360,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -624,7 +624,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/tri-role.webp",
    "x": 5250,
-   "y": 545,
+   "y": 600,
    "sirka": 1300,
    "vyska": 405
   },
@@ -633,7 +633,7 @@
    "typ": "text",
    "text": "„jen pět set“ × „celých pět",
    "x": 4950,
-   "y": 864,
+   "y": 918,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -650,7 +650,7 @@
    "typ": "text",
    "text": "set“",
    "x": 4950,
-   "y": 934,
+   "y": 988,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -660,7 +660,7 @@
    "typ": "text",
    "text": "Komunikační perspektiva: úhel",
    "x": 4950,
-   "y": 997,
+   "y": 1052,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -670,7 +670,7 @@
    "typ": "text",
    "text": "pohledu, ze kterého o věci mluvíme.",
    "x": 4950,
-   "y": 1044,
+   "y": 1099,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -680,7 +680,7 @@
    "typ": "text",
    "text": "Strategie: postup, kterým",
    "x": 4950,
-   "y": 1105,
+   "y": 1160,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -690,7 +690,7 @@
    "typ": "text",
    "text": "mluvčí míří k cíli.",
    "x": 4950,
-   "y": 1160,
+   "y": 1215,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -700,7 +700,7 @@
    "typ": "text",
    "text": "Získat souhlas, uklidnit spor,",
    "x": 4950,
-   "y": 1218,
+   "y": 1273,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -710,7 +710,7 @@
    "typ": "text",
    "text": "vyhnout se odpovědi. Záleží na cíli a",
    "x": 4950,
-   "y": 1266,
+   "y": 1321,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -720,7 +720,7 @@
    "typ": "text",
    "text": "způsobu.",
    "x": 4950,
-   "y": 1313,
+   "y": 1368,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -730,14 +730,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/cenovky.webp",
    "x": 5650,
-   "y": 1069,
+   "y": 1124,
    "sirka": 434,
    "vyska": 480
   },
   {
    "id": "perspektiva-sipka",
    "typ": "sipka",
-   "d": "M3938 1724 Q4253 1545 4477 1259",
+   "d": "M3938 1734 Q4253 1558 4477 1276",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -758,7 +758,7 @@
    "typ": "text",
    "text": "Přesvědčování: ovlivnit",
    "x": 4950,
-   "y": 1904,
+   "y": 1959,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -768,7 +768,7 @@
    "typ": "text",
    "text": "rozhodnutí, ale tak, aby se",
    "x": 4950,
-   "y": 1959,
+   "y": 2014,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -778,7 +778,7 @@
    "typ": "text",
    "text": "druzí rozhodli sami.",
    "x": 4950,
-   "y": 2014,
+   "y": 2069,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -788,7 +788,7 @@
    "typ": "text",
    "text": "Argumentace: uvádím důvody.",
    "x": 4950,
-   "y": 2072,
+   "y": 2127,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -798,7 +798,7 @@
    "typ": "text",
    "text": "„Navrhuju Olomouc, protože tam",
    "x": 4950,
-   "y": 2145,
+   "y": 2200,
    "pismo": "psane",
    "vel": 56,
    "barva": "#ee3483"
@@ -815,7 +815,7 @@
    "typ": "text",
    "text": "můžeme do muzea a vlak jede",
    "x": 4950,
-   "y": 2215,
+   "y": 2270,
    "pismo": "psane",
    "vel": 56,
    "barva": "#ee3483"
@@ -825,7 +825,7 @@
    "typ": "text",
    "text": "přímo.“",
    "x": 4950,
-   "y": 2285,
+   "y": 2340,
    "pismo": "psane",
    "vel": 56,
    "barva": "#ee3483"
@@ -835,7 +835,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/mapa-olomouc.webp",
    "x": 5650,
-   "y": 2085,
+   "y": 2140,
    "sirka": 500,
    "vyska": 430
   },
@@ -844,7 +844,7 @@
    "typ": "text",
    "text": "„A kolik stojí jízdenka?“",
    "x": 4950,
-   "y": 2426,
+   "y": 2481,
    "pismo": "psane",
    "vel": 56,
    "barva": "#ee3483"
@@ -854,7 +854,7 @@
    "typ": "text",
    "text": "Dobrý argument souvisí s",
    "x": 4950,
-   "y": 2495,
+   "y": 2550,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -864,7 +864,7 @@
    "typ": "text",
    "text": "tvrzením a dá se ověřit.",
    "x": 4950,
-   "y": 2550,
+   "y": 2605,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -874,7 +874,7 @@
    "typ": "text",
    "text": "HLASITOST NENÍ DŮKAZ",
    "x": 4950,
-   "y": 2612,
+   "y": 2667,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#ee3483"
@@ -884,7 +884,7 @@
    "typ": "text",
    "text": "Chybné argumenty: citové vydírání,",
    "x": 4950,
-   "y": 2669,
+   "y": 2724,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -894,7 +894,7 @@
    "typ": "text",
    "text": "falešná autorita, urážka.",
    "x": 4950,
-   "y": 2716,
+   "y": 2772,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -904,14 +904,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/vahy.webp",
    "x": 5650,
-   "y": 2571,
+   "y": 2626,
    "sirka": 500,
    "vyska": 381
   },
   {
    "id": "presvedcovani-sipka",
    "typ": "sipka",
-   "d": "M3950 2326 Q4208 2384 4460 2302",
+   "d": "M3950 2336 Q4207 2398 4460 2319",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -932,7 +932,7 @@
    "typ": "text",
    "text": "„Jestli s námi nepojedeš, všem",
    "x": 4950,
-   "y": 3816,
+   "y": 3871,
    "pismo": "psane",
    "vel": 56,
    "barva": "#4f2b83"
@@ -942,7 +942,7 @@
    "typ": "text",
    "text": "zkazíš výlet.“",
    "x": 4950,
-   "y": 3886,
+   "y": 3941,
    "pismo": "psane",
    "vel": 56,
    "barva": "#4f2b83"
@@ -952,7 +952,7 @@
    "typ": "text",
    "text": "Manipulace: skrytý nátlak místo",
    "x": 4950,
-   "y": 3955,
+   "y": 4010,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -962,7 +962,7 @@
    "typ": "text",
    "text": "důvodů.",
    "x": 4950,
-   "y": 4010,
+   "y": 4065,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -972,7 +972,7 @@
    "typ": "text",
    "text": "Přesvědčování dává důvody a nechává",
    "x": 4950,
-   "y": 4068,
+   "y": 4123,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -982,7 +982,7 @@
    "typ": "text",
    "text": "prostor k rozhodnutí. Manipulace ten",
    "x": 4950,
-   "y": 4116,
+   "y": 4170,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -992,7 +992,7 @@
    "typ": "text",
    "text": "prostor bere.",
    "x": 4950,
-   "y": 4163,
+   "y": 4218,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1002,7 +1002,7 @@
    "typ": "text",
    "text": "Obrana: manipulaci poznat, pak se",
    "x": 4950,
-   "y": 4218,
+   "y": 4273,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1012,7 +1012,7 @@
    "typ": "text",
    "text": "doptat, nevšímat si jí, nebo reagovat",
    "x": 4950,
-   "y": 4266,
+   "y": 4321,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1022,7 +1022,7 @@
    "typ": "text",
    "text": "asertivně.",
    "x": 4950,
-   "y": 4313,
+   "y": 4368,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1032,7 +1032,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/marek-natlak.webp",
    "x": 5650,
-   "y": 4045,
+   "y": 4100,
    "sirka": 500,
    "vyska": 459
   },
@@ -1041,7 +1041,7 @@
    "typ": "text",
    "text": "AGRESE",
    "x": 4950,
-   "y": 4432,
+   "y": 4487,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#4f2b83"
@@ -1051,7 +1051,7 @@
    "typ": "text",
    "text": "„Ty jsi ale sobec!“",
    "x": 4950,
-   "y": 4507,
+   "y": 4562,
    "pismo": "psane",
    "vel": 56,
    "barva": "#4f2b83"
@@ -1061,7 +1061,7 @@
    "typ": "text",
    "text": "PASIVITA",
    "x": 4950,
-   "y": 4574,
+   "y": 4629,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#4f2b83"
@@ -1071,7 +1071,7 @@
    "typ": "text",
    "text": "„No… tak dobře, jak chceš.“",
    "x": 4950,
-   "y": 4649,
+   "y": 4704,
    "pismo": "psane",
    "vel": 56,
    "barva": "#4f2b83"
@@ -1081,7 +1081,7 @@
    "typ": "text",
    "text": "ASERTIVITA",
    "x": 4950,
-   "y": 4716,
+   "y": 4771,
    "pismo": "nadpis",
    "vel": 42,
    "barva": "#4f2b83"
@@ -1091,7 +1091,7 @@
    "typ": "text",
    "text": "„Ráda pojedu, ale pojďme",
    "x": 4950,
-   "y": 4791,
+   "y": 4846,
    "pismo": "psane",
    "vel": 56,
    "barva": "#4f2b83"
@@ -1101,7 +1101,7 @@
    "typ": "text",
    "text": "porovnat možnosti.“",
    "x": 4950,
-   "y": 4861,
+   "y": 4916,
    "pismo": "psane",
    "vel": 56,
    "barva": "#4f2b83"
@@ -1118,14 +1118,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/tri-odpovedi.webp",
    "x": 5650,
-   "y": 4638,
+   "y": 4693,
    "sirka": 500,
    "vyska": 355
   },
   {
    "id": "manipulace-sipka",
    "typ": "sipka",
-   "d": "M3936 3055 Q4173 3374 4507 3592",
+   "d": "M3936 3065 Q4164 3379 4488 3592",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1146,7 +1146,7 @@
    "typ": "text",
    "text": "„Kdy konečně přestaneš měnit",
    "x": 2900,
-   "y": 3816,
+   "y": 3871,
    "pismo": "psane",
    "vel": 56,
    "barva": "#d91b26"
@@ -1163,7 +1163,7 @@
    "typ": "text",
    "text": "místo výletu?“",
    "x": 2900,
-   "y": 3886,
+   "y": 3941,
    "pismo": "psane",
    "vel": 56,
    "barva": "#d91b26"
@@ -1173,7 +1173,7 @@
    "typ": "text",
    "text": "Presupozice: skrytý předpoklad,",
    "x": 2900,
-   "y": 3955,
+   "y": 4010,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1183,7 +1183,7 @@
    "typ": "text",
    "text": "který věta podává jako",
    "x": 2900,
-   "y": 4010,
+   "y": 4065,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1193,7 +1193,7 @@
    "typ": "text",
    "text": "samozřejmý.",
    "x": 2900,
-   "y": 4065,
+   "y": 4120,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1203,7 +1203,7 @@
    "typ": "text",
    "text": "Tady: že Ondra místo už několikrát",
    "x": 2900,
-   "y": 4123,
+   "y": 4178,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1213,7 +1213,7 @@
    "typ": "text",
    "text": "měnil.",
    "x": 2900,
-   "y": 4170,
+   "y": 4226,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1223,7 +1223,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/krabice.webp",
    "x": 3600,
-   "y": 4007,
+   "y": 4062,
    "sirka": 500,
    "vyska": 474
   },
@@ -1232,7 +1232,7 @@
    "typ": "text",
    "text": "Test: předpoklad platí, i když větu popřeme.",
    "x": 3200,
-   "y": 4342,
+   "y": 4397,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1242,7 +1242,7 @@
    "typ": "text",
    "text": "„Nepřestal jsi měnit místo.“",
    "x": 3200,
-   "y": 4415,
+   "y": 4470,
    "pismo": "psane",
    "vel": 56,
    "barva": "#d91b26"
@@ -1252,7 +1252,7 @@
    "typ": "text",
    "text": "Spouštějí ji slova jako „přestat“ nebo „znovu“.",
    "x": 3200,
-   "y": 4478,
+   "y": 4533,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1262,7 +1262,7 @@
    "typ": "text",
    "text": "„Místo jsem změnil jen jednou.“",
    "x": 3200,
-   "y": 4551,
+   "y": 4606,
    "pismo": "psane",
    "vel": 56,
    "barva": "#d91b26"
@@ -1279,7 +1279,7 @@
    "typ": "text",
    "text": "Předpoklad lze vytáhnout na světlo a odmítnout.",
    "x": 3200,
-   "y": 4621,
+   "y": 4676,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1287,7 +1287,7 @@
   {
    "id": "presupozice-sipka",
    "typ": "sipka",
-   "d": "M3196 3150 Q3124 3360 3193 3570",
+   "d": "M3196 3150 Q3125 3360 3193 3570",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1308,7 +1308,7 @@
    "typ": "text",
    "text": "Reference: slovy odkazujeme na",
    "x": 850,
-   "y": 3804,
+   "y": 3859,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1318,7 +1318,7 @@
    "typ": "text",
    "text": "věci, lidi a místa.",
    "x": 850,
-   "y": 3859,
+   "y": 3914,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1328,7 +1328,7 @@
    "typ": "text",
    "text": "„Ten autobus“ funguje, jen když",
    "x": 850,
-   "y": 3917,
+   "y": 3972,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1338,7 +1338,7 @@
    "typ": "text",
    "text": "posluchač pozná, který autobus.",
    "x": 850,
-   "y": 3964,
+   "y": 4019,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1348,7 +1348,7 @@
    "typ": "text",
    "text": "„Sejdeme se tady zítra v osm.“",
    "x": 850,
-   "y": 4037,
+   "y": 4092,
    "pismo": "psane",
    "vel": 56,
    "barva": "#0f8b8d"
@@ -1365,7 +1365,7 @@
    "typ": "text",
    "text": "Deixe: význam slov jako já, tady,",
    "x": 850,
-   "y": 4101,
+   "y": 4156,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1375,7 +1375,7 @@
    "typ": "text",
    "text": "zítra se mění podle toho, kdo, kde a",
    "x": 850,
-   "y": 4148,
+   "y": 4203,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1385,7 +1385,7 @@
    "typ": "text",
    "text": "kdy mluví.",
    "x": 850,
-   "y": 4196,
+   "y": 4251,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1395,7 +1395,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/kalendar-hodiny.webp",
    "x": 1550,
-   "y": 3986,
+   "y": 4041,
    "sirka": 500,
    "vyska": 352
   },
@@ -1404,7 +1404,7 @@
    "typ": "text",
    "text": "Středem deixe bývá mluvčí. Patří sem i tykání, vykání a",
    "x": 1150,
-   "y": 4311,
+   "y": 4366,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1414,7 +1414,7 @@
    "typ": "text",
    "text": "oslovení.",
    "x": 1150,
-   "y": 4358,
+   "y": 4413,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -1424,7 +1424,7 @@
    "typ": "text",
    "text": "„Tam se sejdeme.“",
    "x": 1150,
-   "y": 4431,
+   "y": 4486,
    "pismo": "psane",
    "vel": 56,
    "barva": "#0f8b8d"
@@ -1441,7 +1441,7 @@
    "typ": "text",
    "text": "Ondra čeká u nádraží, Ema u školy. Kde tedy?",
    "x": 1150,
-   "y": 4501,
+   "y": 4556,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1451,14 +1451,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/dve-mista.webp",
    "x": 1150,
-   "y": 4760,
+   "y": 4815,
    "sirka": 950,
    "vyska": 440
   },
   {
    "id": "deixe-sipka",
    "typ": "sipka",
-   "d": "M2464 3063 Q2134 3281 1901 3600",
+   "d": "M2464 3073 Q2134 3295 1900 3618",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1642,7 +1642,7 @@
    "hlas": "01a-mluvime",
    "kamera": {
     "x": 303,
-    "y": -325,
+    "y": -297,
     "w": 1664
    },
    "prvky": [
@@ -1663,7 +1663,7 @@
    "hlas": "01b-mluvime",
    "kamera": {
     "x": 312,
-    "y": 426,
+    "y": 481,
     "w": 1546
    },
    "prvky": [
@@ -1692,7 +1692,7 @@
    "hlas": "02a-zamer",
    "kamera": {
     "x": 2358,
-    "y": -296,
+    "y": -268,
     "w": 1603
    },
    "prvky": [
@@ -1713,7 +1713,7 @@
    "hlas": "02b-zamer",
    "kamera": {
     "x": 2357,
-    "y": 450,
+    "y": 505,
     "w": 1610
    },
    "prvky": [
@@ -1744,9 +1744,9 @@
    "id": "perspektiva",
    "hlas": "03a-perspektiva",
    "kamera": {
-    "x": 4256,
-    "y": -255,
-    "w": 1988
+    "x": 4198,
+    "y": -260,
+    "w": 2103
    },
    "prvky": [
     "perspektiva-nadpis",
@@ -1764,7 +1764,7 @@
    "hlas": "03b-perspektiva",
    "kamera": {
     "x": 4406,
-    "y": 748,
+    "y": 802,
     "w": 1625
    },
    "prvky": [
@@ -1798,7 +1798,7 @@
    "hlas": "04a-presvedcovani",
    "kamera": {
     "x": 4403,
-    "y": 1567,
+    "y": 1595,
     "w": 1664
    },
    "prvky": [
@@ -1819,7 +1819,7 @@
    "hlas": "04b-presvedcovani",
    "kamera": {
     "x": 4403,
-    "y": 2310,
+    "y": 2365,
     "w": 1664
    },
    "prvky": [
@@ -1835,9 +1835,9 @@
   {
    "id": "manipulace-sipka",
    "kamera": {
-    "x": 1146,
-    "y": 1540,
-    "w": 6149
+    "x": 1094,
+    "y": 1539,
+    "w": 6251
    },
    "prvky": [
     "manipulace-sipka"
@@ -1849,7 +1849,7 @@
    "hlas": "05a-manipulace",
    "kamera": {
     "x": 4403,
-    "y": 3527,
+    "y": 3555,
     "w": 1664
    },
    "prvky": [
@@ -1872,7 +1872,7 @@
    "hlas": "05b-manipulace",
    "kamera": {
     "x": 4403,
-    "y": 4330,
+    "y": 4385,
     "w": 1664
    },
    "prvky": [
@@ -1890,9 +1890,9 @@
   {
    "id": "presupozice-sipka",
    "kamera": {
-    "x": 345,
-    "y": 1546,
-    "w": 5689
+    "x": 294,
+    "y": 1545,
+    "w": 5792
    },
    "prvky": [
     "presupozice-sipka"
@@ -1904,7 +1904,7 @@
    "hlas": "06a-presupozice",
    "kamera": {
     "x": 2353,
-    "y": 3484,
+    "y": 3512,
     "w": 1664
    },
    "prvky": [
@@ -1925,7 +1925,7 @@
    "hlas": "06b-presupozice",
    "kamera": {
     "x": 2374,
-    "y": 4244,
+    "y": 4299,
     "w": 1652
    },
    "prvky": [
@@ -1940,9 +1940,9 @@
   {
    "id": "deixe-sipka",
    "kamera": {
-    "x": -997,
-    "y": 1538,
-    "w": 6324
+    "x": -1048,
+    "y": 1536,
+    "w": 6427
    },
    "prvky": [
     "deixe-sipka"
@@ -1954,7 +1954,7 @@
    "hlas": "07a-deixe",
    "kamera": {
     "x": 303,
-    "y": 3468,
+    "y": 3496,
     "w": 1664
    },
    "prvky": [
@@ -1976,7 +1976,7 @@
    "hlas": "07b-deixe",
    "kamera": {
     "x": 324,
-    "y": 4213,
+    "y": 4268,
     "w": 1652
    },
    "prvky": [
@@ -2022,9 +2022,9 @@
   {
    "id": "prehled",
    "kamera": {
-    "x": -1544,
+    "x": -1594,
     "y": -238,
-    "w": 9467
+    "w": 9568
    },
    "prvky": [],
    "pauza": 4

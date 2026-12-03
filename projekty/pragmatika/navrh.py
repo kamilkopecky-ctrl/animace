@@ -344,7 +344,7 @@ for n, c in enumerate(KAPITOLY, 1):
     k = c["k"]
     nad = add(id=f"{k}-nadpis", typ="ramecek", text=c["nadpis"], x=x0, y=y0,
               sirka=round(len(c["nadpis"]) * 54 * 0.66 + 120), vyska=100, vel=54, barva=c["barva"], tloustka=4)
-    a_ids, a_spodek, a_box = polovina(f"{k}-a", x0, y0 + 60, c["barva"], c["a"]["texty"], c["a"].get("obrazek"),
+    a_ids, a_spodek, a_box = polovina(f"{k}-a", x0, y0 + 115, c["barva"], c["a"]["texty"], c["a"].get("obrazek"),
                                       c["a"].get("rozlozeni", "vedle"))
     b_ids, b_spodek, b_box = polovina(f"{k}-b", x0, a_spodek + 60, c["barva"], c["b"]["texty"], c["b"].get("obrazek"),
                                       c["b"].get("rozlozeni", "vedle"))
