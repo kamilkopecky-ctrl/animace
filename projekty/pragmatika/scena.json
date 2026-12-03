@@ -8,14 +8,14 @@
  "pozadi": "#ffffff",
  "ruka": "pero2",
  "velikost_ruky": 0.54,
- "chveni_ruky": 1.0,
+ "chveni_ruky": 1,
  "hudba": {
   "soubor": "exploring-the-unknown.mp3",
   "hlasitost": 0.25,
   "pod_hlasem": 0.11
  },
  "odkaz": "www.kopeckykamil.cz",
- "prejezd": 1.0,
+ "prejezd": 1,
  "prvky": [
   {
    "id": "uvod-obr",
