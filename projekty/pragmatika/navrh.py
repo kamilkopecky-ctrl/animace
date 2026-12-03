@@ -265,7 +265,7 @@ KAPITOLY = [
                        ("def", "Deixe: význam slov jako já, tady, zítra se mění podle toho, kdo, kde a kdy mluví.")],
                 obrazek="obrazky/kalendar-hodiny.webp"),
          b=dict(texty=[("tx", "Středem deixe bývá mluvčí, v našem příkladu Tereza."),
-                       ("def", "„tady“ = kde je Tereza, když zprávu píše"),
+                       ("def", "„tady“ = místo, kde je Tereza, když zprávu píše"),
                        ("def", "„zítra“ = den po tom, co zprávu napsala"),
                        ("def", "Patří sem i tykání, vykání a oslovení."),
                        ("pr", "„Tam se sejdeme.“", "Tam"),
