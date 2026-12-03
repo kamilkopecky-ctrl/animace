@@ -17,5 +17,10 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
 - Videa pro E-Bezpečí: v závěru hlavní odkaz tématu a pracoviště („E-Bezpečí, pracoviště Institutu výzkumu
   a vzdělávání v oblasti digitálních technologií a kyberbezpečnosti, Pedagogická fakulta Univerzity Palackého
   v Olomouci“ + INSTITUT.UPOL.CZ).
-- Nejdřív se doladí plátno a scénář (náhled), teprve potom výroba videa.
+- Postup každé animace:
+  1. **Scénář**: texty kapitol + mluvené slovo (`hlas/*.txt`).
+  2. **Interaktivní plátno**: všechny prvky (texty, obrázky, šipky, pruhy) rozmístěné na plátně, Kamil je
+     posouvá a upravuje v editoru; uložení = `projekty/<nazev>/scena.json`.
+  3. **Animace**: pořadí kreslení, záběry kamery, časy navázané na hlas; náhled přehrávání.
+  4. **Výroba MP4** až po odsouhlasení náhledu.
 - Každý projekt v `projekty/<nazev>/`.
