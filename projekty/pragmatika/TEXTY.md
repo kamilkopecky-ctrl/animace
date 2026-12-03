@@ -258,10 +258,13 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 24. deixe
 **Na obrazovce:**
 - REFERENCE A DEIXE  _(nadpis v rámečku)_
+- „Jízdenky na ten vlak už  _(psací písmo)_
+- podtrženo: „ten vlak“
+- mám.“  _(psací písmo)_
 - Reference: slovy odkazujeme  _(text)_
 - na věci, lidi a místa.  _(text)_
-- „Ten autobus“ funguje, jen když  _(text)_
-- posluchač pozná, který autobus.  _(text)_
+- Funguje, jen když posluchač  _(text)_
+- pozná, o který vlak jde.  _(text)_
 - „Sejdeme se tady zítra v  _(psací písmo)_
 - podtrženo: „tady zítra“
 - osm.“  _(psací písmo)_
@@ -270,7 +273,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - kdo, kde a kdy mluví.  _(text)_
 
 **Hlas** (`hlas/07a-deixe.txt`):
-> Poslední zprávy ve skupině. Když řekneme ten autobus, odkazujeme na konkrétní věc ve světě. Tomu se říká reference. Funguje ale jen tehdy, když posluchač pozná, o který autobus jde. Tereza napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se jim deiktické výrazy.
+> Výlet je domluvený a ve skupině třídy padají poslední zprávy před odjezdem. Ondra napíše: Jízdenky na ten vlak už mám. Slovy ten vlak odkazuje na konkrétní věc ve světě. Tomu se říká reference. Funguje ale jen tehdy, když posluchač pozná, o který vlak jde. Tady to všichni vědí: o ten do Olomouce. Tereza pak napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se jim deiktické výrazy.
 
 ## 25. deixe-2
 **Na obrazovce:**
@@ -316,4 +319,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 504, v mluveném slově: 1049.
+Celkem slov na obrazovce: 510, v mluveném slově: 1073.

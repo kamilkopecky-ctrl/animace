@@ -252,8 +252,9 @@ KAPITOLY = [
                 "měnil. Presupozice často spouštějí určitá slova, třeba přestat nebo znovu. Ondra se může ohradit: Místo "
                 "jsem změnil jen jednou. Tím skrytý předpoklad vytáhne na světlo a může ho odmítnout."),
     dict(k="deixe", nadpis="REFERENCE A DEIXE", barva=TYRKYS,
-         a=dict(texty=[("tx", "Reference: slovy odkazujeme na věci, lidi a místa."),
-                       ("def", "„Ten autobus“ funguje, jen když posluchač pozná, který autobus."),
+         a=dict(texty=[("pr", "„Jízdenky na ten vlak už mám.“", "ten vlak"),
+                       ("tx", "Reference: slovy odkazujeme na věci, lidi a místa."),
+                       ("def", "Funguje, jen když posluchač pozná, o který vlak jde."),
                        ("pr", "„Sejdeme se tady zítra v osm.“", "tady zítra"),
                        ("def", "Deixe: význam slov jako já, tady, zítra se mění podle toho, kdo, kde a kdy mluví.")],
                 obrazek="obrazky/kalendar-hodiny.webp"),
@@ -261,9 +262,10 @@ KAPITOLY = [
                        ("pr", "„Tam se sejdeme.“", "Tam"),
                        ("tx", "Ondra čeká u nádraží, Ema u školy. Kde tedy?")],
                 obrazek="obrazky/dve-mista.webp", rozlozeni="pod"),
-         hlas_a="Poslední zprávy ve skupině. Když řekneme ten autobus, odkazujeme na konkrétní věc ve světě. Tomu se říká "
-                "reference. Funguje ale jen tehdy, když posluchač pozná, o který autobus jde. Tereza napíše: Sejdeme se "
-                "tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se "
+         hlas_a="Výlet je domluvený a ve skupině třídy padají poslední zprávy před odjezdem. Ondra napíše: Jízdenky na "
+                "ten vlak už mám. Slovy ten vlak odkazuje na konkrétní věc ve světě. Tomu se říká reference. Funguje ale "
+                "jen tehdy, když posluchač pozná, o který vlak jde. Tady to všichni vědí: o ten do Olomouce. Tereza "
+                "pak napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se "
                 "jim deiktické výrazy.",
          hlas_b="Jejich středem bývá mluvčí. Tady je místo, kde stojí Tereza, zítra je den po tom, kdy zprávu píše. Kdo "
                 "si ji přečte až druhý den, přijde o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, "
