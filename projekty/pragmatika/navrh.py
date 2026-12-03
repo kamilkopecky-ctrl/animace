@@ -443,6 +443,13 @@ hd.mkdir(exist_ok=True)
 for hid, text in HLAS.items():
     (hd / f"{hid}.txt").write_text(text + "\n", encoding="utf-8")
 
+# --- Deixe: příklady slov (já, tady, zítra) barevně, ať je jasné, že jde o příklady ---
+for _p in prvky:
+    if _p["id"].startswith("deixe-a-t5"):
+        _z = [w for w in ("já", "tady", "zítra") if w in _p["text"]]
+        if _z:
+            _p.update(zvyrazni=_z, barva_zvyrazneni=TYRKYS)
+
 scena = {
     "nazev": "Pragmatika češtiny",
     "format": {"sirka": 1920, "vyska": 1080, "fps": 30},

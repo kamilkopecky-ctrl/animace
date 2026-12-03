@@ -1634,7 +1634,11 @@
    "y": 5008,
    "pismo": "text",
    "vel": 44,
-   "barva": "#1a1a1a"
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "já"
+   ],
+   "barva_zvyrazneni": "#0f8b8d"
   },
   {
    "id": "deixe-a-t5-2",
@@ -1644,7 +1648,12 @@
    "y": 5063,
    "pismo": "text",
    "vel": 44,
-   "barva": "#1a1a1a"
+   "barva": "#1a1a1a",
+   "zvyrazni": [
+    "tady",
+    "zítra"
+   ],
+   "barva_zvyrazneni": "#0f8b8d"
   },
   {
    "id": "deixe-a-t5-3",

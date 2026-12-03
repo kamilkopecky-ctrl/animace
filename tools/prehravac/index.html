@@ -144,7 +144,7 @@ function build(){W.innerHTML='';parts={};
    if(p.hrot!==false){const h=E('path',{d:headPath(e,(p.tloustka||10)*3.2),fill:'none',stroke:p.barva||'#1a1a1a','stroke-width':p.tloustka||10,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e:h})}}
   else if(p.typ==='text'){const [f,wt]=FONT[p.pismo]||FONT.text;const t=document.createElementNS(NS,'text');
    Object.entries({x:p.x,y:p.y,'text-anchor':'middle',fill:p.barva||'#1a1a1a',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
-   t.textContent=p.text;const r=clipFor(g,t);P.push({k:'text',e:t,r})}
+   barevnyText(t,p);const r=clipFor(g,t);P.push({k:'text',e:t,r})}
   else if(p.typ==='podtrzeni'){const T=W.querySelector(`[data-id="${CSS.escape(p.k)}"] text`),tp=S.prvky.find(q=>q.id===p.k);
    if(T&&tp){const i=tp.text.indexOf(p.cast);if(i>=0){const n=p.cast.length,x1=T.getStartPositionOfChar(i).x,x2=T.getEndPositionOfChar(i+n-1).x,v=tp.vel,y=tp.y+v*0.24;
     const seg=Math.max(2,Math.round((x2-x1)/(v*1.6))),a=v*0.035;let d=`M${x1} ${y}`;for(let j=1;j<=seg;j++){const x=x1+(x2-x1)*j/seg;d+=` Q${x-(x2-x1)/seg/2} ${y+(j%2?a:-a)} ${x} ${y+(j===seg?-a*0.6:0)}`}
@@ -314,6 +314,11 @@ function handOut(){rukaImg.style.opacity=0;handAt=null}
 async function travel(x,y){if(!handAt){handTo(x+view.w*0.25,y+view.w*0.25)}const a={...handAt};await tw(220,k=>{k=ez(k);handTo(a.x+(x-a.x)*k,a.y+(y-a.y)*k)})}
 function wpt(e,l,ref){const pt=e.getPointAtLength(l),wm=W.getCTM().inverse().multiply((ref||e).getCTM());return new DOMPoint(pt.x,pt.y).matrixTransform(wm)}
 
+/* text s barevně zvýrazněnými slovy (příklady): p.zvyrazni = ["já","tady"], p.barva_zvyrazneni */
+function barevnyText(t,p){const Z=(p.zvyrazni||[]).filter(Boolean);if(!Z.length){t.textContent=p.text;return}
+ const txt=p.text,M=[];for(const w of Z){const re=new RegExp('(^|[^\\p{L}])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\p{L}])','u');const m=re.exec(txt);if(m)M.push([m.index+m[1].length,w.length])}
+ M.sort((a,b)=>a[0]-b[0]);let i=0;const sp=(x,c)=>{if(!x)return;const e=document.createElementNS(NS,'tspan');e.textContent=x;if(c)e.setAttribute('fill',c);t.appendChild(e)};
+ for(const [a,n] of M){if(a<i)continue;sp(txt.slice(i,a));sp(txt.slice(a,a+n),p.barva_zvyrazneni||'#f15a29');i=a+n}sp(txt.slice(i))}
 function rnd(i,j){const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)}
 function glyphPts(ch,i){const d=ch.normalize('NFD'),b=d[0],lo=b.toLowerCase(),dia=d.length>1||/[ěščřžýáíéůúťďňó]/i.test(ch);let P;
  if(ch===' ')P=[[0,.8],[1,.8]];
