@@ -80,7 +80,12 @@
      "barva": "#507dbf",
      "sirka": 4
     }
-   ]
+   ],
+   "pohyb": {
+    "typ": "snezeni",
+    "draha": 46,
+    "rychlost": 14
+   }
   },
   {
    "id": "uvod-zima",
@@ -183,7 +188,12 @@
      "barva": "#507dbf",
      "sirka": 4
     }
-   ]
+   ],
+   "pohyb": {
+    "typ": "snezeni",
+    "draha": 110,
+    "rychlost": 26
+   }
   },
   {
    "id": "uvod-vyp-podtrh",

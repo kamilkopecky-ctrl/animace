@@ -135,7 +135,8 @@ function clipFor(g,text){const id='c'+Math.random().toString(36).slice(2);const 
 function build(){W.innerHTML='';parts={};
  for(const p of S.prvky){const g=E('g',{'data-id':p.id});const P=[];
   if(p.typ==='kresba'){g.setAttribute('transform',`translate(${p.x},${p.y}) scale(${p.mer||1})`);
-   for(const c of p.cary){const e=E('path',{d:c.d,fill:'none',stroke:c.barva||'#1a1a1a','stroke-width':c.sirka||5.5,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e})}}
+   for(const [ci,c] of p.cary.entries()){const e=E('path',{d:c.d,fill:'none',stroke:c.barva||'#1a1a1a','stroke-width':c.sirka||5.5,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+    const q={k:'path',e};if(p.pohyb&&p.pohyb.typ==='snezeni'){q.snih={draha:p.pohyb.draha||80,rychlost:(p.pohyb.rychlost||22)*(0.65+0.7*((ci*0.618)%1)),faze:ci*1.7}}P.push(q)}}
   else if(p.typ==='sipka'){g.setAttribute('transform',`translate(${p.x||0},${p.y||0})`);
    const e=E('path',{d:p.d,fill:'none',stroke:p.barva||'#1a1a1a','stroke-width':p.tloustka||10,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e});
    if(p.hrot!==false){const h=E('path',{d:headPath(e,(p.tloustka||10)*3.2),fill:'none',stroke:p.barva||'#1a1a1a','stroke-width':p.tloustka||10,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e:h})}}
@@ -171,11 +172,13 @@ function build(){W.innerHTML='';parts={};
    P.push({k:'img',e:vod,mps,o,c,b:{x:x0,y:y0,width:w,height:h}})}
   for(const q of P){q.s=p.typ==='kresba'?(p.mer||1):1;if(q.k==='path'){q.L=q.e.getTotalLength();q.e.style.strokeDasharray=q.L+' '+(q.L+2)}
    if(q.k==='img'){let acc=0;for(const m of q.mps){m.L=m.el.getTotalLength();m.start=acc;acc+=m.L;m.el.style.strokeDasharray=m.L+' '+(m.L+2)}q.L=acc}
-   if(q.k==='text'){q.b=q.e.getBBox()}}
+   if(q.k==='text'){q.b=q.e.getBBox()}
+   if(q.snih){const bb=q.e.getBBox();q.snih.cx=bb.x+bb.width/2;q.snih.cy=bb.y+bb.height/2}}
   parts[p.id]=P}
  showAll(mode==='edit')}
 function showAll(v){for(const id in parts)for(const q of parts[id])setPart(q,v?1:0)}
-function setPart(q,k){if(q.k==='path')q.e.style.strokeDashoffset=k>=1?0:k<=0?q.L+2:q.L*(1-k);
+function setPart(q,k){if(q.snih){if(k>=1){if(q.snih.t0==null)q.snih.t0=clk()}else{q.snih.t0=null;q.e.removeAttribute('transform');q.e.style.opacity=''}}
+ if(q.k==='path')q.e.style.strokeDashoffset=k>=1?0:k<=0?q.L+2:q.L*(1-k);
  if(q.k==='text'){const b=q.b;q.r.setAttribute('x',b.x-4);q.r.setAttribute('y',b.y-30);q.r.setAttribute('height',b.height+60);q.r.setAttribute('width',k>=1?b.width+8:b.width*k)}
  if(q.k==='bar'){q.e.setAttribute('width',q.w*k)}
  if(q.k==='img'){const a=Math.min(1,Math.max(0,k/0.88)),c=Math.min(1,Math.max(0,(k-0.88)/0.12));const R=a*q.L;for(const m of q.mps){const loc=Math.min(m.L,Math.max(0,R-m.start)),on=a>0&&(R>m.start||(m.L<1&&R>=m.start&&R>0));m.el.style.visibility=on?'visible':'hidden';m.el.style.strokeDashoffset=loc>=m.L?0:loc<=0?m.L+2:m.L-loc}q.c.setAttribute('opacity',c)}}
@@ -289,6 +292,13 @@ function fit(){const xs=[],ys=[];for(const z of S.zabery){xs.push(z.kamera.x,z.k
 /* ---------- přehrávání ---------- */
 const ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 let paused=false,pAt=0,pSum=0;
+/* padající vločky: prvek kresba s "pohyb": {"typ": "snezeni", "draha": px, "rychlost": px/s} */
+(function snezeni(){requestAnimationFrame(snezeni);const ted=clk();
+ for(const id in parts)for(const q of parts[id]){const s=q.snih;if(!s)continue;
+  if(s.t0==null||mode==='edit'){if(q.e.getAttribute('transform')){q.e.removeAttribute('transform');q.e.style.opacity=''}continue}
+  const t=(ted-s.t0)/1000,R=s.draha,dy=((t*s.rychlost+R/2)%R)-R/2,dx=Math.sin(t*1.3+s.faze)*R*0.12,
+   ok=Math.min(1,Math.max(0,(R/2-Math.abs(dy))/(R*0.18))),uhel=Math.sin(t*0.8+s.faze)*25;
+  q.e.setAttribute('transform',`translate(${dx.toFixed(1)} ${dy.toFixed(1)}) rotate(${uhel.toFixed(1)} ${s.cx} ${s.cy})`);q.e.style.opacity=ok}})();
 function clk(){return (paused?pAt:performance.now())-pSum}
 function tw(ms,f){const tok=T;return new Promise((res,rej)=>{const t0=clk();(function s(){if(tok!==T)return rej('stop');const k=Math.min(1,(clk()-t0)/ms);f(k);k<1?requestAnimationFrame(s):res()})()})}
 function wait(ms){return tw(ms,()=>{})}

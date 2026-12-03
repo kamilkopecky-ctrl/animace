@@ -294,7 +294,7 @@ def vlocka(cx, cy, r):
     return d.strip()
 
 
-uvod_a.insert(1, add(id="uvod-vlocky", typ="kresba", x=round(CX - ow / 2 + ow * 0.399), y=round(CY - 440 - oh / 2 + oh * 0.2),
+uvod_a.insert(1, add(id="uvod-vlocky", typ="kresba", pohyb={"typ": "snezeni", "draha": 46, "rychlost": 14}, x=round(CX - ow / 2 + ow * 0.399), y=round(CY - 440 - oh / 2 + oh * 0.2),
                      mer=1, cary=[{"d": vlocka(x, y, r), "barva": MODRA, "sirka": 4}
                                   for x, y, r in [(-75, -20, 21), (0, -34, 16), (70, -16, 22), (-30, 26, 18), (48, 30, 15)]]))
 uvod_b = [add(id="uvod-zima", typ="text", text="„Je tu zima.“", x=CX, y=CY + 300, pismo="psane", vel=76, barva=ORANZ),
@@ -307,7 +307,7 @@ uvod_b = [add(id="uvod-zima", typ="text", text="„Je tu zima.“", x=CX, y=CY +
           add(id="uvod-veta", typ="text", text="VĚTA = co je napsáno", x=CX, y=CY + 590, pismo="nadpis", vel=46, barva=ORANZ),
           add(id="uvod-vyp", typ="text", text="VÝPOVĚĎ = věta řečená v konkrétní situaci", x=CX, y=CY + 665, pismo="nadpis",
               vel=46, barva=ORANZ)]
-uvod_b.insert(1, add(id="uvod-zima-vlocky", typ="kresba", x=CX, y=CY + 280, mer=1,
+uvod_b.insert(1, add(id="uvod-zima-vlocky", typ="kresba", pohyb={"typ": "snezeni", "draha": 110, "rychlost": 26}, x=CX, y=CY + 280, mer=1,
                     cary=[{"d": vlocka(x, y, r), "barva": MODRA, "sirka": 4} for x, y, r in
                           [(-400, -35, 22), (-320, 20, 16), (-450, 35, 13), (330, -30, 20), (410, 15, 16), (355, 55, 12)]]))
 uvod_b.append(add(id="uvod-vyp-podtrh", typ="podtrzeni", k="uvod-vyp", cast="v konkrétní situaci", barva=ORANZ))
