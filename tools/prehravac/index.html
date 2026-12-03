@@ -116,7 +116,7 @@ const $=id=>document.getElementById(id);
 const sv=$('sv'),W=$('W'),O=$('O'),stage=$('stage'),rukaImg=$('ruka');
 const FONT={nadpis:["'Baloo Da 2'",800],text:["'Baloo Da 2'",500],psane:['Caveat',500],podpis:['Atma',600]};
 const BARVY=['#d91b26','#5fbb46','#507dbf','#f15a29','#ee3483','#4f2b83','#0f8b8d','#b2192a','#8a6d1d','#2b7a3d','#7b3fa0'];
-let S=null,RUKY=null,HLAS={},mode='edit',sel=null,selCam=null,view={x:0,y:0,w:3200},undo=[],T=0,parts={};
+let S=null,RUKY=null,HLAS={},TAHY={},mode='edit',sel=null,selCam=null,view={x:0,y:0,w:3200},undo=[],T=0,parts={};
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||W).appendChild(e);return e}
@@ -157,11 +157,13 @@ function build(){W.innerHTML='';parts={};
    Object.entries({x:p.x,y:p.y+p.vel*0.36,'text-anchor':'middle',fill:'#fff',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
    t.textContent=p.text;const cr=clipFor(g,t);P.push({k:'text',e:t,r:cr})}
   else if(p.typ==='obrazek'){const w=p.sirka||400,h=p.vyska||w,x0=p.x-w/2,y0=p.y-h/2,id='m'+Math.random().toString(36).slice(2);
-   const n=Math.max(4,Math.round(h/70)),sw=h/n*1.9;let d=`M${x0-sw/3} ${y0}`;for(let i=0;i<=n;i++){const y=y0+h*i/n;d+=` L${i%2?x0-sw/3:x0+w+sw/3} ${y+h/n*0.5}`}
+   let d,sw;const th=TAHY[p.soubor];
+   if(th){sw=Math.max(w,h)*0.065;d=th.d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,a,b)=>`${(x0+a*w/1000).toFixed(1)} ${(y0+b*h/1000).toFixed(1)}`)}
+   else{const n=Math.max(4,Math.round(h/70));sw=h/n*1.9;d=`M${x0-sw/3} ${y0}`;for(let i=0;i<=n;i++){const y=y0+h*i/n;d+=` L${i%2?x0-sw/3:x0+w+sw/3} ${y+h/n*0.5}`}}
    const m=E('mask',{id,maskUnits:'userSpaceOnUse',x:x0-sw,y:y0-sw,width:w+2*sw,height:h+2*sw},g);
    const mp=E('path',{d,fill:'none',stroke:'#fff','stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round'},m);
    const vod=E('path',{d,fill:'none',stroke:'none'},g);
-   const o=E('image',{href:p.soubor,x:x0,y:y0,width:w,height:h,preserveAspectRatio:'xMidYMid meet',mask:`url(#${id})`,filter:'url(#obrys)'},g);
+   const o=E('image',{href:p.soubor,x:x0,y:y0,width:w,height:h,preserveAspectRatio:'xMidYMid meet',mask:`url(#${id})`},g);
    const c=E('image',{href:p.soubor,x:x0,y:y0,width:w,height:h,preserveAspectRatio:'xMidYMid meet',opacity:0},g);
    E('rect',{x:x0,y:y0,width:w,height:h,fill:'transparent'},g);
    P.push({k:'img',e:vod,mp,o,c,b:{x:x0,y:y0,width:w,height:h}})}
@@ -174,7 +176,7 @@ function showAll(v){for(const id in parts)for(const q of parts[id])setPart(q,v?1
 function setPart(q,k){if(q.k==='path')q.e.style.strokeDashoffset=k>=1?0:k<=0?q.L+2:q.L*(1-k);
  if(q.k==='text'){const b=q.b;q.r.setAttribute('x',b.x-4);q.r.setAttribute('y',b.y-30);q.r.setAttribute('height',b.height+60);q.r.setAttribute('width',k>=1?b.width+8:b.width*k)}
  if(q.k==='bar'){q.e.setAttribute('width',q.w*k)}
- if(q.k==='img'){const a=Math.min(1,Math.max(0,k/0.7)),c=Math.min(1,Math.max(0,(k-0.7)/0.3));q.mp.style.strokeDashoffset=a>=1?0:a<=0?q.L+2:q.L*(1-a);q.c.setAttribute('opacity',c)}}
+ if(q.k==='img'){const a=Math.min(1,Math.max(0,k/0.88)),c=Math.min(1,Math.max(0,(k-0.88)/0.12));q.mp.style.strokeDashoffset=a>=1?0:a<=0?q.L+2:q.L*(1-a);q.c.setAttribute('opacity',c)}}
 
 /* ---------- překryv: rámečky záběrů, výběr ---------- */
 let ram=true;
@@ -299,11 +301,11 @@ async function travel(x,y){if(!handAt){handTo(x+view.w*0.25,y+view.w*0.25)}const
 function wpt(e,l){const pt=e.getPointAtLength(l),wm=W.getCTM().inverse().multiply(e.getCTM());return new DOMPoint(pt.x,pt.y).matrixTransform(wm)}
 function partStart(q){if(q.k==='path'||q.k==='img')return wpt(q.e,0);const b=q.k==='text'?q.b:q.e.getBBox();return{x:b.x,y:b.y+b.height*0.6}}
 function partMs(q){if(q.k==='path')return Math.max(250,Math.min(2200,q.L*(q.s||1)*1.1));
- if(q.k==='text')return Math.max(500,q.e.textContent.length*85);if(q.k==='img')return 2800;return 500}
+ if(q.k==='text')return Math.max(500,q.e.textContent.length*85);if(q.k==='img')return Math.max(2500,Math.min(6500,q.L*0.45));return 500}
 async function drawPart(q,ms){const s=partStart(q);await travel(s.x,s.y);drawing=true;try{await drawPart2(q,ms)}finally{drawing=false}}
 async function drawPart2(q,ms){
  if(q.k==='path')await tw(ms,k=>{setPart(q,k);const p=wpt(q.e,q.L*k);handTo(p.x,p.y)});
- else if(q.k==='img'){const b=q.b;await tw(ms,k=>{setPart(q,k);if(k<0.7){const p=wpt(q.e,q.L*k/0.7);handTo(p.x,p.y)}else{const u=(k-0.7)/0.3;handTo(b.x+b.width*(0.15+0.7*u),b.y+b.height*(0.5+0.3*Math.sin(u*Math.PI*8)))}})}
+ else if(q.k==='img'){const b=q.b;await tw(ms,k=>{setPart(q,k);if(k<0.88){const p=wpt(q.e,q.L*k/0.88);handTo(p.x,p.y)}else{const u=(k-0.88)/0.12;handTo(b.x+b.width*(0.15+0.7*u),b.y+b.height*(0.5+0.3*Math.sin(u*Math.PI*8)))}})}
  else if(q.k==='text'){const b=q.b,n=Math.max(1,q.e.textContent.length);await tw(ms,k=>{setPart(q,k);handTo(b.x+b.width*k,b.y+b.height*(0.55+0.22*Math.sin(k*n*Math.PI*1.3)))})}
  else{const b=q.e.getBBox();await tw(ms,k=>{setPart(q,k);handTo(b.x+q.w*k,b.y+b.height*(0.5+0.35*Math.sin(k*Math.PI*6)))})}}
 async function moveCam(c,ms){handOut();const a={...view};await tw(ms,k=>{k=ez(k);setView({x:a.x+(c.x-a.x)*k,y:a.y+(c.y-a.y)*k,w:a.w+(c.w-a.w)*k})})}
@@ -375,6 +377,7 @@ window.__S=()=>S;
  for(const h in RUKY)if(RUKY[h].web)RUKY[h].web.soubor_url='ruce/'+RUKY[h].web.soubor;
  $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;$('rChv').value=S.chveni_ruky??1;rukaImg.src=RUKY[S.ruka].web.soubor_url;
  await Promise.all(Object.entries(FONT).map(([k,[f,w]])=>document.fonts.load(`${w} 40px ${f}`,'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ')));
+ await Promise.all([...new Set(S.prvky.filter(p=>p.typ==='obrazek').map(p=>p.soubor))].map(async f=>{try{const r=await fetch(f.replace(/\.\w+$/,'.tahy.json'));if(r.ok)TAHY[f]=await r.json()}catch{}}));
  const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))];
  await Promise.all(ids.map(async id=>{let tx0='';try{const r=await fetch(`hlas/${id}.txt`);if(r.ok)tx0=(await r.text()).trim()}catch{}
  try{const r=await fetch(`hlas/${id}.timing.json`);if(!r.ok)throw 0;const t=await r.json();const a=new Audio(`hlas/${id}.mp3`);a.preload='auto';
