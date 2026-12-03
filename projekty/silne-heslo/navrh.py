@@ -107,6 +107,7 @@ scena = {
     "format": {"sirka": 1920, "vyska": 1080, "fps": 30},
     "pozadi": "#ffffff",
     "ruka": "fix",
+    "velikost_ruky": 0.32,
     "odkaz": "www.kopeckykamil.cz",
     "prejezd": 1.0,
     "prvky": prvky,

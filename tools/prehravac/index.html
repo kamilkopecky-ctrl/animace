@@ -56,6 +56,7 @@ textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;borde
  <button id="bPlay">▶ Přehrát od začátku</button>
  <button id="bStop">■ Zastavit</button>
  <label style="font-size:13px;color:var(--mut)">Ruka <select id="sRuka"><option value="fix">fix</option><option value="tuzka">tužka</option><option value="pero">pero</option></select></label>
+ <label style="font-size:13px;color:var(--mut);display:inline-flex;gap:6px;align-items:center">Velikost <input id="rVel" type="range" min="0.2" max="0.6" step="0.02" style="width:110px"></label>
  <span class="sp"></span>
  <button id="bUndo" title="Ctrl+Z">↶ Zpět</button>
  <button id="bCopy">Kopírovat scena.json</button>
@@ -179,7 +180,7 @@ const ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 function tw(ms,f){const tok=T;return new Promise((res,rej)=>{const t0=performance.now();(function s(n){if(tok!==T)return rej('stop');const k=Math.min(1,(n-t0)/ms);f(k);k<1?requestAnimationFrame(s):res()})(t0)})}
 function wait(ms){return tw(ms,()=>{})}
 let handAt=null;
-function handTo(wx,wy){const sw=stage.clientWidth,sh=stage.clientHeight,info=RUKY[S.ruka].web;const s=sw*0.5/info.sirka;
+function handTo(wx,wy){const sw=stage.clientWidth,sh=stage.clientHeight,info=RUKY[S.ruka].web;const s=sw*(S.velikost_ruky||0.32)/info.sirka;
  const sx=(wx-view.x)/view.w*sw,sy=(wy-view.y)/(view.w*9/16)*sh;rukaImg.style.width=(info.sirka*s)+'px';
  rukaImg.style.transform=`translate(${sx-info.hrot.x*s}px,${sy-info.hrot.y*s}px)`;rukaImg.style.opacity=1;handAt={x:wx,y:wy}}
 function handOut(){rukaImg.style.opacity=0;handAt=null}
@@ -221,6 +222,7 @@ function setMode(m,keep){mode=m;$('mEdit').classList.toggle('on',m==='edit');$('
  overlay()}
 $('mEdit').onclick=()=>setMode('edit');$('mPlay').onclick=()=>{setMode('play');$('stav').textContent='Náhled. Spusťte ▶ Přehrát od začátku nebo ▶ u záběru.'};
 $('bPlay').onclick=()=>play(0);$('bStop').onclick=()=>{stop();$('stav').textContent='Zastaveno.'};
+$('rVel').oninput=e=>{S.velikost_ruky=+e.target.value;if(handAt)handTo(handAt.x,handAt.y);else{const c=S.zabery[selCam??0].kamera;if(mode==='play'){setView(c);handTo(c.x+c.w*0.4,c.y+c.w*9/16*0.45)}}sync()};
 $('sRuka').onchange=e=>{S.ruka=e.target.value;rukaImg.src=RUKY[S.ruka].web.soubor_url;sync()};
 $('bUndo').onclick=()=>{if(!undo.length)return toast('Není co vracet');S=JSON.parse(undo.pop());build();overlay();props();zabList();sync()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('bUndo').click()}});
@@ -232,7 +234,7 @@ new ResizeObserver(()=>{setView(view);overlay()}).observe(stage);
 (async()=>{try{
  const [sc,ru]=await Promise.all([fetch('scena.json').then(r=>r.json()),fetch('ruce/ruky.json').then(r=>r.json())]);S=sc;RUKY=ru;
  for(const h in RUKY)if(RUKY[h].web)RUKY[h].web.soubor_url='ruce/'+RUKY[h].web.soubor;
- $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;rukaImg.src=RUKY[S.ruka].web.soubor_url;
+ $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;$('rVel').value=S.velikost_ruky||0.32;rukaImg.src=RUKY[S.ruka].web.soubor_url;
  await Promise.all(Object.entries(FONT).map(([k,[f,w]])=>document.fonts.load(`${w} 40px ${f}`,'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ')));
  const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))];
  await Promise.all(ids.map(async id=>{try{const t=await fetch(`hlas/${id}.timing.json`).then(r=>r.json());const a=new Audio(`hlas/${id}.mp3`);a.preload='auto';
