@@ -1,0 +1,585 @@
+{
+ "nazev": "Pragmatika češtiny",
+ "format": {
+  "sirka": 1920,
+  "vyska": 1080,
+  "fps": 30
+ },
+ "pozadi": "#ffffff",
+ "ruka": "pero2",
+ "velikost_ruky": 0.54,
+ "chveni_ruky": 1.0,
+ "odkaz": "www.kopeckykamil.cz",
+ "prejezd": 1.0,
+ "prvky": [
+  {
+   "id": "bubliny",
+   "typ": "kresba",
+   "x": 1600,
+   "y": 660,
+   "mer": 1.5,
+   "cary": [
+    {
+     "d": "M-145.0 -95.0 h150 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-80 l-40 35 v-35 h-30 a20 20 0 0 1 -20 -20 v-70 a20 20 0 0 1 20 -20 Z"
+    },
+    {
+     "d": "M-130 -55 h120 M-130 -25 h80",
+     "barva": "#f15a29"
+    },
+    {
+     "d": "M25.0 20.0 h130 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-30 v35 l-40 -35 h-60 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20 Z"
+    },
+    {
+     "d": "M40 55 h100 M40 85 h60",
+     "barva": "#507dbf"
+    }
+   ]
+  },
+  {
+   "id": "nadpis",
+   "typ": "ramecek",
+   "text": "PRAGMATIKA",
+   "x": 1600,
+   "y": 1000,
+   "sirka": 880,
+   "vyska": 170,
+   "vel": 110,
+   "barva": "#1a1a1a",
+   "tloustka": 5
+  },
+  {
+   "id": "podnadpis",
+   "typ": "text",
+   "text": "Jak jazyk užíváme v kontextu",
+   "x": 1600,
+   "y": 1150,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "kontext-sipka",
+   "typ": "sipka",
+   "d": "M1280 640 Q1190 585 1135 525",
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "kontext-pruh",
+   "typ": "ramecek",
+   "text": "KONTEXT",
+   "x": 700,
+   "y": 450,
+   "sirka": 348,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#f15a29",
+   "tloustka": 4
+  },
+  {
+   "id": "kontext-r1",
+   "typ": "text",
+   "text": "Význam slov závisí na tom, kdo mluví, kde a kdy.",
+   "x": 700,
+   "y": 601,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "kontext-r2",
+   "typ": "text",
+   "text": "Tomuto jevu se říká deixe.",
+   "x": 700,
+   "y": 667,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "kontext-r3",
+   "typ": "text",
+   "text": "„tady“, „my“, „už běžím“",
+   "x": 700,
+   "y": 768,
+   "pismo": "psane",
+   "vel": 60,
+   "barva": "#f15a29"
+  },
+  {
+   "id": "kontext-ikona",
+   "typ": "kresba",
+   "x": 700,
+   "y": 928,
+   "mer": 0.9,
+   "cary": [
+    {
+     "d": "M-60 40 c-50 -60 -50 -110 0 -110 c50 0 50 50 0 110 Z"
+    },
+    {
+     "d": "M-76 -35 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0",
+     "barva": "#f15a29"
+    },
+    {
+     "d": "M20 -15 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0"
+    },
+    {
+     "d": "M70 -15 v-32 M70 -15 h24",
+     "barva": "#f15a29"
+    }
+   ]
+  },
+  {
+   "id": "kontext-podtrh",
+   "typ": "podtrzeni",
+   "k": "kontext-r2",
+   "cast": "deixe",
+   "barva": "#f15a29"
+  },
+  {
+   "id": "mluvni-akty-sipka",
+   "typ": "sipka",
+   "d": "M1920 640 Q2010 585 2065 525",
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "mluvni-akty-pruh",
+   "typ": "ramecek",
+   "text": "MLUVNÍ AKTY",
+   "x": 2500,
+   "y": 450,
+   "sirka": 484,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#507dbf",
+   "tloustka": 4
+  },
+  {
+   "id": "mluvni-akty-r1",
+   "typ": "text",
+   "text": "Mluvením také jednáme: slibujeme, prosíme, žádáme.",
+   "x": 2500,
+   "y": 601,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "mluvni-akty-r2",
+   "typ": "text",
+   "text": "„Slibuji, že přijdu.“",
+   "x": 2500,
+   "y": 702,
+   "pismo": "psane",
+   "vel": 60,
+   "barva": "#507dbf"
+  },
+  {
+   "id": "mluvni-akty-r3",
+   "typ": "text",
+   "text": "„Můžeš mi podat sůl?“",
+   "x": 2500,
+   "y": 793,
+   "pismo": "psane",
+   "vel": 60,
+   "barva": "#507dbf"
+  },
+  {
+   "id": "mluvni-akty-ikona",
+   "typ": "kresba",
+   "x": 2500,
+   "y": 953,
+   "mer": 0.9,
+   "cary": [
+    {
+     "d": "M-90.0 -65.0 h180 a20 20 0 0 1 20 20 v90 a20 20 0 0 1 -20 20 h-110 l-40 35 v-35 h-30 a20 20 0 0 1 -20 -20 v-90 a20 20 0 0 1 20 -20 Z"
+    },
+    {
+     "d": "M0 -40 v45",
+     "barva": "#507dbf"
+    },
+    {
+     "d": "M-6 30 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0",
+     "barva": "#507dbf"
+    }
+   ]
+  },
+  {
+   "id": "spoluprace-sipka",
+   "typ": "sipka",
+   "d": "M1920 1150 Q2010 1205 2065 1265",
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "spoluprace-pruh",
+   "typ": "ramecek",
+   "text": "SPOLUPRÁCE",
+   "x": 2500,
+   "y": 1380,
+   "sirka": 450,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#5fbb46",
+   "tloustka": 4
+  },
+  {
+   "id": "spoluprace-r1",
+   "typ": "text",
+   "text": "V rozhovoru se řídíme kooperačním principem.",
+   "x": 2500,
+   "y": 1531,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "spoluprace-r2",
+   "typ": "text",
+   "text": "Množství, pravdivost, relevance, způsob",
+   "x": 2500,
+   "y": 1616,
+   "pismo": "text",
+   "vel": 48,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "spoluprace-r3",
+   "typ": "text",
+   "text": "Co sdělíme nad rámec doslovného významu, je implikatura.",
+   "x": 2500,
+   "y": 1672,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "spoluprace-ikona",
+   "typ": "kresba",
+   "x": 2500,
+   "y": 1842,
+   "mer": 0.9,
+   "cary": [
+    {
+     "d": "M-80 -60 l10 12 l20 -24",
+     "barva": "#5fbb46"
+    },
+    {
+     "d": "M-80 -20 l10 12 l20 -24",
+     "barva": "#5fbb46"
+    },
+    {
+     "d": "M-80 20 l10 12 l20 -24",
+     "barva": "#5fbb46"
+    },
+    {
+     "d": "M-80 60 l10 12 l20 -24",
+     "barva": "#5fbb46"
+    },
+    {
+     "d": "M-35 -60 h120"
+    },
+    {
+     "d": "M-35 -20 h90"
+    },
+    {
+     "d": "M-35 20 h120"
+    },
+    {
+     "d": "M-35 60 h90"
+    }
+   ]
+  },
+  {
+   "id": "spoluprace-podtrh",
+   "typ": "podtrzeni",
+   "k": "spoluprace-r3",
+   "cast": "implikatura",
+   "barva": "#5fbb46"
+  },
+  {
+   "id": "zdvorilost-sipka",
+   "typ": "sipka",
+   "d": "M1280 1150 Q1190 1205 1135 1265",
+   "tloustka": 6,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "zdvorilost-pruh",
+   "typ": "ramecek",
+   "text": "ZDVOŘILOST",
+   "x": 700,
+   "y": 1380,
+   "sirka": 450,
+   "vyska": 100,
+   "vel": 54,
+   "barva": "#ee3483",
+   "tloustka": 4
+  },
+  {
+   "id": "zdvorilost-r1",
+   "typ": "text",
+   "text": "Stejnou prosbu můžeme vyjádřit různě.",
+   "x": 700,
+   "y": 1531,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "zdvorilost-r2",
+   "typ": "text",
+   "text": "„Mohl byste mi napsat mail?“",
+   "x": 700,
+   "y": 1632,
+   "pismo": "psane",
+   "vel": 60,
+   "barva": "#ee3483"
+  },
+  {
+   "id": "zdvorilost-r3",
+   "typ": "text",
+   "text": "Patří sem i volba mezi tykáním a vykáním.",
+   "x": 700,
+   "y": 1688,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "zdvorilost-ikona",
+   "typ": "kresba",
+   "x": 700,
+   "y": 1858,
+   "mer": 0.9,
+   "cary": [
+    {
+     "d": "M-75 0 a75 75 0 1 0 150 0 a75 75 0 1 0 -150 0"
+    },
+    {
+     "d": "M-32 -20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"
+    },
+    {
+     "d": "M20 -20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0"
+    },
+    {
+     "d": "M-35 20 Q0 55 35 20",
+     "barva": "#ee3483"
+    }
+   ]
+  },
+  {
+   "id": "zdvorilost-podtrh",
+   "typ": "podtrzeni",
+   "k": "zdvorilost-r3",
+   "cast": "tykáním a vykáním",
+   "barva": "#ee3483"
+  },
+  {
+   "id": "podtrzeni",
+   "typ": "podtrzeni",
+   "k": "podnadpis",
+   "cast": "v kontextu",
+   "barva": "#f15a29"
+  },
+  {
+   "id": "konec-diky",
+   "typ": "text",
+   "text": "Děkuji za pozornost",
+   "x": 4000,
+   "y": 820,
+   "pismo": "nadpis",
+   "vel": 96,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "konec-zdroj",
+   "typ": "text",
+   "text": "Zdroj: Pragmatika, studijní příručka (FF UK, Karolinum 2014)",
+   "x": 4000,
+   "y": 920,
+   "pismo": "text",
+   "vel": 34,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "konec-yt",
+   "typ": "text",
+   "text": "další videa: youtube.com/kopeckyk",
+   "x": 4000,
+   "y": 990,
+   "pismo": "text",
+   "vel": 46,
+   "barva": "#f15a29"
+  },
+  {
+   "id": "konec-kk",
+   "typ": "text",
+   "text": "KK",
+   "x": 4000,
+   "y": 1120,
+   "pismo": "podpis",
+   "vel": 90,
+   "barva": "#1a1a1a"
+  }
+ ],
+ "zabery": [
+  {
+   "id": "uvod",
+   "hlas": "00-uvod",
+   "kamera": {
+    "x": 900,
+    "y": 406,
+    "w": 1400
+   },
+   "prvky": [
+    "bubliny",
+    "nadpis",
+    "podnadpis"
+   ]
+  },
+  {
+   "id": "kontext-sipka",
+   "kamera": {
+    "x": 300,
+    "y": 120,
+    "w": 2600
+   },
+   "prvky": [
+    "kontext-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "kontext",
+   "hlas": "01-kontext",
+   "kamera": {
+    "x": 75,
+    "y": 328,
+    "w": 1250
+   },
+   "prvky": [
+    "kontext-pruh",
+    "kontext-r1",
+    "kontext-r2",
+    "kontext-r3",
+    "kontext-podtrh",
+    "kontext-ikona"
+   ]
+  },
+  {
+   "id": "mluvni-akty-sipka",
+   "kamera": {
+    "x": 300,
+    "y": 120,
+    "w": 2600
+   },
+   "prvky": [
+    "mluvni-akty-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "mluvni-akty",
+   "hlas": "02-mluvni-akty",
+   "kamera": {
+    "x": 1875,
+    "y": 328,
+    "w": 1250
+   },
+   "prvky": [
+    "mluvni-akty-pruh",
+    "mluvni-akty-r1",
+    "mluvni-akty-r2",
+    "mluvni-akty-r3",
+    "mluvni-akty-ikona"
+   ]
+  },
+  {
+   "id": "spoluprace-sipka",
+   "kamera": {
+    "x": 300,
+    "y": 120,
+    "w": 2600
+   },
+   "prvky": [
+    "spoluprace-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "spoluprace",
+   "hlas": "03-spoluprace",
+   "kamera": {
+    "x": 1875,
+    "y": 1258,
+    "w": 1250
+   },
+   "prvky": [
+    "spoluprace-pruh",
+    "spoluprace-r1",
+    "spoluprace-r2",
+    "spoluprace-r3",
+    "spoluprace-podtrh",
+    "spoluprace-ikona"
+   ]
+  },
+  {
+   "id": "zdvorilost-sipka",
+   "kamera": {
+    "x": 300,
+    "y": 120,
+    "w": 2600
+   },
+   "prvky": [
+    "zdvorilost-sipka"
+   ],
+   "pauza": 0.3
+  },
+  {
+   "id": "zdvorilost",
+   "hlas": "04-zdvorilost",
+   "kamera": {
+    "x": 75,
+    "y": 1258,
+    "w": 1250
+   },
+   "prvky": [
+    "zdvorilost-pruh",
+    "zdvorilost-r1",
+    "zdvorilost-r2",
+    "zdvorilost-r3",
+    "zdvorilost-podtrh",
+    "zdvorilost-ikona"
+   ]
+  },
+  {
+   "id": "prehled",
+   "hlas": "05-zaver",
+   "kamera": {
+    "x": 0,
+    "y": 0,
+    "w": 3200
+   },
+   "prvky": [
+    "podtrzeni"
+   ]
+  },
+  {
+   "id": "konec",
+   "kamera": {
+    "x": 3375,
+    "y": 608,
+    "w": 1250
+   },
+   "prvky": [
+    "konec-diky",
+    "konec-zdroj",
+    "konec-yt",
+    "konec-kk"
+   ],
+   "pauza": 3
+  }
+ ]
+}
