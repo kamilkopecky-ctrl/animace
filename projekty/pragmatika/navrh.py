@@ -162,7 +162,9 @@ KAPITOLY = [
                        ("pr", "„Lidi, potřebuju odpověď do pátku.“"),
                        ("pr", "„Paní učitelko, mohla byste nám schválit termín?“", "Paní učitelko"),
                        ("pr", "„Mami, dáš mi pět stovek?“"),
-                       ("def", "Sebestylizace: jak se mluvčí sám představuje.")],
+                       ("lbl", "ORGANIZÁTORKA · ŽÁKYNĚ · DCERA"),
+                       ("def", "Sebestylizace: jak mluvčí ztvárňuje sám sebe."),
+                       ("def", "Tebestylizace: jak ztvárňuje adresáta (tykání, vykání, oslovení).")],
                 obrazek="obrazky/tri-role.webp", rozlozeni="pod"),
          b=dict(texty=[("pr", "„jen pět set“ × „celých pět set“", "jen"),
                        ("def", "Komunikační perspektiva: úhel pohledu, ze kterého o věci mluvíme."),
@@ -170,10 +172,13 @@ KAPITOLY = [
                        ("def", "Získat souhlas, uklidnit spor, vyhnout se odpovědi. Záleží na cíli a způsobu.")],
                 obrazek="obrazky/cenovky.webp"),
          hlas_a="V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle "
-                "nich mluvčí volí slova. Tereza před třídou vystupuje jako organizátorka: Lidi, potřebuju od vás do pátku "
-                "odpověď. Paní učitelce řekne: Paní učitelko, mohla byste nám prosím schválit termín? A doma u večeře: "
-                "Mami, jedeme na výlet, dáš mi pět stovek? Tomu, jak se mluvčí sám představuje, se říká sebestylizace. "
-                "Mluvčí ale ztvárňuje i adresáta, třeba tím, jestli mu tyká, nebo vyká, a jak ho oslovuje.",
+                "nich mluvčí volí slova. Podívejme se na Terezu. Před třídou se staví do role organizátorky: Lidi, "
+                "potřebuju od vás do pátku odpověď. U paní učitelky je v roli žákyně, která o něco zdvořile žádá: Paní "
+                "učitelko, mohla byste nám prosím schválit termín? A doma u večeře je dcerou, která s mámou mluví "
+                "uvolněně: Mami, jedeme na výlet, dáš mi pět stovek? Je to pořád stejná Tereza, ale pokaždé se "
+                "představuje jinak. Tomu, jak mluvčí ztvárňuje sám sebe, se říká sebestylizace. Zároveň Tereza "
+                "ztvárňuje i toho, s kým mluví: spolužákům říká lidi, učitelce vyká a oslovuje ji paní učitelko, mámě "
+                "tyká. Tomu se říká tebestylizace.",
          hlas_b="Důležitá je také komunikační perspektiva, tedy úhel pohledu, ze kterého o věci mluvíme. Výlet stojí "
                 "jen pět set zní jinak než výlet stojí celých pět set, přestože cena je stejná. A komunikační strategie "
                 "je postup, kterým mluvčí míří ke svému cíli: chce získat souhlas, uklidnit spor, nebo se vyhnout "

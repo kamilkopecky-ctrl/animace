@@ -631,9 +631,39 @@
   {
    "id": "perspektiva-a-t5",
    "typ": "text",
-   "text": "Sebestylizace: jak se mluvčí sám představuje.",
+   "text": "ORGANIZÁTORKA · ŽÁKYNĚ · DCERA",
    "x": 5250,
-   "y": 360,
+   "y": 364,
+   "pismo": "nadpis",
+   "vel": 42,
+   "barva": "#5fbb46"
+  },
+  {
+   "id": "perspektiva-a-t6",
+   "typ": "text",
+   "text": "Sebestylizace: jak mluvčí ztvárňuje sám sebe.",
+   "x": 5250,
+   "y": 421,
+   "pismo": "text",
+   "vel": 38,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "perspektiva-a-t7",
+   "typ": "text",
+   "text": "Tebestylizace: jak ztvárňuje adresáta (tykání, vykání,",
+   "x": 5250,
+   "y": 476,
+   "pismo": "text",
+   "vel": 38,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "perspektiva-a-t7-2",
+   "typ": "text",
+   "text": "oslovení).",
+   "x": 5250,
+   "y": 524,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -643,7 +673,7 @@
    "typ": "obrazek",
    "soubor": "obrazky/tri-role.webp",
    "x": 5250,
-   "y": 600,
+   "y": 764,
    "sirka": 1300,
    "vyska": 405
   },
@@ -652,7 +682,7 @@
    "typ": "text",
    "text": "„jen pět set“ × „celých pět",
    "x": 4950,
-   "y": 918,
+   "y": 1082,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -669,7 +699,7 @@
    "typ": "text",
    "text": "set“",
    "x": 4950,
-   "y": 988,
+   "y": 1152,
    "pismo": "psane",
    "vel": 56,
    "barva": "#5fbb46"
@@ -679,7 +709,7 @@
    "typ": "text",
    "text": "Komunikační perspektiva: úhel",
    "x": 4950,
-   "y": 1052,
+   "y": 1215,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -689,7 +719,7 @@
    "typ": "text",
    "text": "pohledu, ze kterého o věci mluvíme.",
    "x": 4950,
-   "y": 1099,
+   "y": 1263,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -699,7 +729,7 @@
    "typ": "text",
    "text": "Strategie: postup, kterým",
    "x": 4950,
-   "y": 1160,
+   "y": 1324,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -709,7 +739,7 @@
    "typ": "text",
    "text": "mluvčí míří k cíli.",
    "x": 4950,
-   "y": 1215,
+   "y": 1379,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -719,7 +749,7 @@
    "typ": "text",
    "text": "Získat souhlas, uklidnit spor,",
    "x": 4950,
-   "y": 1273,
+   "y": 1437,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -729,7 +759,7 @@
    "typ": "text",
    "text": "vyhnout se odpovědi. Záleží na cíli a",
    "x": 4950,
-   "y": 1321,
+   "y": 1484,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -739,7 +769,7 @@
    "typ": "text",
    "text": "způsobu.",
    "x": 4950,
-   "y": 1368,
+   "y": 1532,
    "pismo": "text",
    "vel": 38,
    "barva": "#1a1a1a"
@@ -749,14 +779,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/cenovky.webp",
    "x": 5650,
-   "y": 1124,
+   "y": 1287,
    "sirka": 434,
    "vyska": 480
   },
   {
    "id": "perspektiva-sipka",
    "typ": "sipka",
-   "d": "M3937 1795 Q4254 1605 4478 1311",
+   "d": "M3938 1824 Q4253 1647 4477 1363",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -1764,9 +1794,9 @@
    "id": "perspektiva",
    "hlas": "03a-perspektiva",
    "kamera": {
-    "x": 4198,
-    "y": -260,
-    "w": 2103
+    "x": 4027,
+    "y": -275,
+    "w": 2446
    },
    "prvky": [
     "perspektiva-nadpis",
@@ -1776,6 +1806,9 @@
     "perspektiva-a-t3-podtrh",
     "perspektiva-a-t4",
     "perspektiva-a-t5",
+    "perspektiva-a-t6",
+    "perspektiva-a-t7",
+    "perspektiva-a-t7-2",
     "perspektiva-a-obr"
    ]
   },
@@ -1784,7 +1817,7 @@
    "hlas": "03b-perspektiva",
    "kamera": {
     "x": 4406,
-    "y": 802,
+    "y": 966,
     "w": 1625
    },
    "prvky": [

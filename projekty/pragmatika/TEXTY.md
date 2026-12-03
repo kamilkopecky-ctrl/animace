@@ -97,10 +97,13 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - „Paní učitelko, mohla byste nám schválit termín?“  _(psací písmo)_
 - podtrženo: „Paní učitelko“
 - „Mami, dáš mi pět stovek?“  _(psací písmo)_
-- Sebestylizace: jak se mluvčí sám představuje.  _(text)_
+- ORGANIZÁTORKA · ŽÁKYNĚ · DCERA  _(text)_
+- Sebestylizace: jak mluvčí ztvárňuje sám sebe.  _(text)_
+- Tebestylizace: jak ztvárňuje adresáta (tykání, vykání,  _(text)_
+- oslovení).  _(text)_
 
 **Hlas** (`hlas/03a-perspektiva.txt`):
-> V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle nich mluvčí volí slova. Tereza před třídou vystupuje jako organizátorka: Lidi, potřebuju od vás do pátku odpověď. Paní učitelce řekne: Paní učitelko, mohla byste nám prosím schválit termín? A doma u večeře: Mami, jedeme na výlet, dáš mi pět stovek? Tomu, jak se mluvčí sám představuje, se říká sebestylizace. Mluvčí ale ztvárňuje i adresáta, třeba tím, jestli mu tyká, nebo vyká, a jak ho oslovuje.
+> V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle nich mluvčí volí slova. Podívejme se na Terezu. Před třídou se staví do role organizátorky: Lidi, potřebuju od vás do pátku odpověď. U paní učitelky je v roli žákyně, která o něco zdvořile žádá: Paní učitelko, mohla byste nám prosím schválit termín? A doma u večeře je dcerou, která s mámou mluví uvolněně: Mami, jedeme na výlet, dáš mi pět stovek? Je to pořád stejná Tereza, ale pokaždé se představuje jinak. Tomu, jak mluvčí ztvárňuje sám sebe, se říká sebestylizace. Zároveň Tereza ztvárňuje i toho, s kým mluví: spolužákům říká lidi, učitelce vyká a oslovuje ji paní učitelko, mámě tyká. Tomu se říká tebestylizace.
 
 ## 11. perspektiva-2
 **Na obrazovce:**
@@ -278,4 +281,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 475, v mluveném slově: 986.
+Celkem slov na obrazovce: 487, v mluveném slově: 1025.
