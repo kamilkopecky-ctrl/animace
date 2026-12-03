@@ -1,0 +1,10 @@
+{
+ "soubor": "ruka.png",
+ "sirka": 1260,
+ "vyska": 950,
+ "hrot": {
+  "x": 0,
+  "y": 744
+ },
+ "pozn": "hrot = bod, který se kryje s koncem kreslené čáry"
+}

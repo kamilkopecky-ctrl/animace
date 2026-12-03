@@ -1,0 +1,10 @@
+# Tajné klíče – NIKDY necommitovat
+.env
+.env.*
+!.env.example
+
+node_modules/
+__pycache__/
+*.pyc
+render/out*/
+.DS_Store

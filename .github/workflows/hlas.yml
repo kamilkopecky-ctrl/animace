@@ -1,0 +1,36 @@
+name: Namluvit texty (ElevenLabs)
+
+on:
+  push:
+    paths:
+      - "projekty/*/hlas/*.txt"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Přegenerovat i existující nahrávky"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Namluvit
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+        run: python3 tools/tts.py ${{ inputs.force && '--force' || '' }}
+      - name: Uložit nahrávky do repozitáře
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add projekty/*/hlas/*.mp3 projekty/*/hlas/*.timing.json || true
+          git diff --cached --quiet || (git commit -m "Hlas: nové nahrávky z ElevenLabs" && git push)

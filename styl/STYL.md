@@ -1,0 +1,59 @@
+# Grafický styl (podle Kamilových animací, youtube.com/kopeckyk)
+
+Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYLE.md`).
+
+## Plátno a kamera
+- **Bílé pozadí** (`#FFFFFF`), případně velmi světlé tematické pozadí.
+- **Jedno velké plátno = myšlenková mapa tématu.** Uprostřed nadpis s ilustrací, šipky vedou ke kapitolám,
+  kamera mezi nimi jezdí a zoomuje. Na konci se oddálí na celou mapu.
+- Rozvržení: hvězdice (mind-map), strom (klasifikace), galerie osobností, dva sloupce (srovnání).
+
+## Ruka
+- Realistická ruka s tužkou: `assets/ruka.png` (průhledné pozadí), hrot tužky viz `assets/ruka.json`.
+- Ruka přichází zprava dole a její oříznutý okraj musí být vždy mimo záběr.
+
+## Písma (Google Fonts, s češtinou)
+- Nadpisy: **Baloo 2 ExtraBold** (nebo Rubik Black), u pruhů VERZÁLKAMI.
+- Text: **Rubik** Regular / Medium, černě.
+- Ukázkové „psané“ věty: Caveat. Podpis „KK“: Atma.
+
+## Barvy
+- Text a obrysy černé.
+- Akcenty, každá kapitola jiná barva: oranžová `#f15a29` (nejčastější), modrá `#507dbf`,
+  zelená `#5fbb46`, růžová `#ee3483`, červená `#d91b26`, fialová `#4f2b83`.
+
+## Blok kapitoly
+Obrázek nahoře → barevný pruh s nadpisem (bílé písmo, verzálky) → 2–4 krátké řádky popisu pod ním, vše na střed.
+Pruhy všech kapitol stejně vysoké. Po popisu pauza 2–3 s.
+
+## Šipky
+Velké, tlusté, černé, ručně kreslené (zakřivené / rovné / čárkované). Délka zhruba čtvrtina až třetina
+vzdálenosti střed → kapitola. Každá šipka musí být při kreslení celá v záběru.
+
+## Časování (orientačně)
+| Prvek | kreslení | pauza |
+|---|---|---|
+| nadpis kapitoly | 3–3,5 s | 0,5 s |
+| vysvětlení | cca 0,4 s / slovo | 0,5 s |
+| šipka | 1 s | 0,5 s |
+| ilustrace | 2–3 s | 0,5 s |
+| konec záběru | – | 2–4 s |
+| přejezd kamery | 1 s | |
+U nás se časování navíc řídí hlasem (ElevenLabs vrací časy slov).
+
+## Obrázky
+Všechny obrázky se kreslí rukou. Úvodní ilustrace bývá barevná (akvarelový dojem), ikony v kapitolách
+jednoduché. Postup pro barevné obrázky: nejdřív se tužkou nakreslí obrys, pak se plocha „dobarví“.
+
+### Zadání pro ChatGPT
+Ikony a kresby do kapitol:
+> Simple hand-drawn illustration of [OBJEKT], bold black ink outline, minimal flat colour,
+> no text, pure white background, centered with generous margin, educational whiteboard style.
+
+Úvodní ilustrace:
+> Watercolour illustration of [SCÉNA], soft colours, clean black outlines, isolated on pure white
+> background, no text, educational explainer style.
+
+## Zakončení
+Samostatný záběr: obrázek nahoře, pod ním odkazy (u E-Bezpečí hlavní odkaz tématu a pracoviště),
+případně „další videa na youtube.com/kopeckyk“ a podpis KK.
