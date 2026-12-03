@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Složí náhled projektu: ./tools/nahled.sh silne-heslo [cilova_slozka]
+# Výsledek se otevře přes lokální server: python3 -m http.server -d <slozka>
+set -euo pipefail
+P="${1:?název projektu}"; ROOT="$(cd "$(dirname "$0")/.." && pwd)"; OUT="${2:-$ROOT/render/nahled-$P}"
+rm -rf "$OUT"; mkdir -p "$OUT/hlas" "$OUT/ruce"
+cp "$ROOT/tools/prehravac/index.html" "$OUT/"
+cp "$ROOT/projekty/$P/scena.json" "$OUT/"
+cp "$ROOT/projekty/$P/hlas/"*.mp3 "$ROOT/projekty/$P/hlas/"*.timing.json "$OUT/hlas/" 2>/dev/null || true
+cp "$ROOT/assets/ruky.json" "$ROOT/assets/"*-web.webp "$OUT/ruce/"
+echo "$OUT"

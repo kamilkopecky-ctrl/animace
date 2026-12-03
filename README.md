@@ -33,3 +33,16 @@ Hodnotu tajemství po uložení už nikdo neuvidí, ani Claude; workflow ho jen 
 - Ručně: záložka **Actions** → „Namluvit texty (ElevenLabs)“ → **Run workflow** (volba přegenerovat vše).
 - Lokálně na vlastním počítači: zkopírovat `.env.example` na `.env`, doplnit klíč a spustit
   `python3 tools/tts.py`.
+
+## Plátno a přehrávač
+- `tools/prehravac/index.html` = editor plátna i přehrávač v jednom (režimy **Plátno** a **Přehrát**).
+- Náhled projektu: `./tools/nahled.sh <projekt> [slozka]` přibalí `scena.json`, hlas a ruce; pak
+  `python3 -m http.server -d <slozka>` a otevřít v prohlížeči. Claude ho zveřejňuje jako artifact.
+- V editoru: tažení prvků a rámečků záběrů (roh = velikost), kolečko = zoom, tažení pozadí = posun,
+  Ctrl+Z = zpět. Upravenou scénu zkopírujte tlačítkem **Kopírovat scena.json** a vložte do chatu.
+
+### Formát `scena.json`
+- `prvky`: `text` (text, x, y, pismo: nadpis/text/psane/podpis, vel, barva), `pruh` (text, x, y, sirka, vyska, vel, barva),
+  `kresba` (x, y, mer, cary: [{d, barva}]), `sipka` (d, tloustka, barva, hrot, posun x/y).
+- `zabery`: `kamera` {x, y, w} (16:9), `prvky` = co se v záběru nakreslí (v tomto pořadí), `hlas` = soubor
+  z `hlas/` (kreslení se roztáhne na délku nahrávky), `pauza` v sekundách.

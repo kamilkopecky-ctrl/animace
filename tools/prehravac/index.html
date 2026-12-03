@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animace: plátno a přehrávač</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atma:wght@600&family=Baloo+2:wght@800&family=Caveat:wght@500&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: klidný pracovní nástroj, ať vynikne bílé plátno videa
+IDEA: střižna – plátno nahoře, záběry a vlastnosti po straně
+PICTURE: samotné 16:9 plátno s rukou
+COLOUR and TYPE: neutrální šedé ovládání, akcenty jen z videa; Rubik
+LAYOUT: lišta, plátno + panel, pod 900 px pod sebou
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f3f2ef,#1b1b1a);--panel:light-dark(#ffffff,#252524);--ink:light-dark(#1d1d1b,#ecebe7);--mut:light-dark(#6b6a66,#a3a29d);--line:light-dark(#dcdad4,#3a3a38);--acc:#f15a29}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Rubik,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;font-weight:500;margin:0 12px 0 0}
+button,select{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mut)}button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.sp{flex:1}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;padding:14px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);touch-action:none;user-select:none}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ruka{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform}
+#odkaz{position:absolute;right:2.5%;bottom:2.2%;color:#8a8a8a;font-family:Rubik;pointer-events:none;letter-spacing:.01em}
+#info{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}
+#bar{height:4px;background:var(--line);border-radius:2px;flex:1 1 200px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--acc)}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+aside h2{font-size:14px;font-weight:500;margin:4px 0 8px;color:var(--mut)}
+#zab{list-style:none;margin:0 0 14px;padding:0;max-height:330px;overflow:auto}
+#zab li{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:5px 4px;border-radius:6px;cursor:pointer;font-size:13px}
+#zab li:hover{background:var(--bg)}#zab li.on{background:var(--bg);outline:1px solid var(--line)}
+#zab .n{font-weight:500;text-align:center;border-radius:4px;color:#fff}
+#zab .t{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+#zab button{min-height:28px;padding:0 8px;font-size:12px}
+.f{display:grid;grid-template-columns:70px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px;font-size:13px}
+.f input,.f textarea,.f select{font:inherit;font-size:14px;width:100%;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.f input[type=color]{padding:0;height:32px}
+.hint{font-size:12px;color:var(--mut);margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+textarea#json{width:100%;height:120px;font:12px/1.3 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+ <h1 id="nazev">Načítám…</h1>
+ <span class="seg"><button id="mEdit" class="on">Plátno</button><button id="mPlay">Přehrát</button></span>
+ <button id="bPlay">▶ Přehrát od začátku</button>
+ <button id="bStop">■ Zastavit</button>
+ <label style="font-size:13px;color:var(--mut)">Ruka <select id="sRuka"><option value="fix">fix</option><option value="tuzka">tužka</option><option value="pero">pero</option></select></label>
+ <span class="sp"></span>
+ <button id="bUndo" title="Ctrl+Z">↶ Zpět</button>
+ <button id="bCopy">Kopírovat scena.json</button>
+ <button id="bSave">Stáhnout scena.json</button>
+</header>
+<main>
+ <section>
+  <div id="stage"><svg id="sv" xmlns="http://www.w3.org/2000/svg"><g id="W"></g><g id="O"></g></svg><div id="odkaz"></div><img id="ruka" alt=""></div>
+  <div id="info"><span id="stav">Plátno: táhněte prvky a rámečky záběrů, kolečkem zoom, tažením pozadí posun.</span><span id="bar"><i></i></span><span id="cas"></span></div>
+ </section>
+ <aside>
+  <h2>Záběry kamery</h2>
+  <ul id="zab"></ul>
+  <h2>Vybraný prvek</h2>
+  <div id="props"><p class="hint">Klikněte na prvek na plátně.</p></div>
+  <details style="margin-top:10px"><summary style="font-size:13px;color:var(--mut);cursor:pointer">scena.json</summary><textarea id="json" readonly></textarea></details>
+ </aside>
+</main>
+<div id="toast"></div>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const sv=$('sv'),W=$('W'),O=$('O'),stage=$('stage'),rukaImg=$('ruka');
+const FONT={nadpis:["'Baloo 2'",800],text:['Rubik',400],psane:['Caveat',500],podpis:['Atma',600]};
+const BARVY=['#d91b26','#5fbb46','#507dbf','#f15a29','#ee3483','#4f2b83','#0f8b8d','#b2192a','#8a6d1d','#2b7a3d','#7b3fa0'];
+let S=null,RUKY=null,HLAS={},mode='edit',sel=null,selCam=null,view={x:0,y:0,w:3200},undo=[],T=0,parts={};
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||W).appendChild(e);return e}
+function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)}
+function setView(v){view=v;sv.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.w*9/16}`);const h=stage.clientHeight;$('odkaz').style.fontSize=(h*0.0157)+'px'}
+function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift()}
+function sync(){$('json').value=JSON.stringify(S,null,1)}
+
+/* ---------- stavba prvků ---------- */
+function headPath(p,s){const L=p.getTotalLength(),a=p.getPointAtLength(L),b=p.getPointAtLength(Math.max(0,L-10)),an=Math.atan2(a.y-b.y,a.x-b.x);
+ return `M${a.x+s*Math.cos(an+2.55)} ${a.y+s*Math.sin(an+2.55)} L${a.x} ${a.y} L${a.x+s*Math.cos(an-2.55)} ${a.y+s*Math.sin(an-2.55)}`}
+function clipFor(g,text){const id='c'+Math.random().toString(36).slice(2);const cp=E('clipPath',{id},g);const r=E('rect',{x:0,y:0,width:0,height:0},cp);
+ const w=E('g',{'clip-path':`url(#${id})`},g);w.appendChild(text);return r}
+function build(){W.innerHTML='';parts={};
+ for(const p of S.prvky){const g=E('g',{'data-id':p.id});const P=[];
+  if(p.typ==='kresba'){g.setAttribute('transform',`translate(${p.x},${p.y}) scale(${p.mer||1})`);
+   for(const c of p.cary){const e=E('path',{d:c.d,fill:'none',stroke:c.barva||'#1a1a1a','stroke-width':c.sirka||5.5,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e})}}
+  else if(p.typ==='sipka'){g.setAttribute('transform',`translate(${p.x||0},${p.y||0})`);
+   const e=E('path',{d:p.d,fill:'none',stroke:p.barva||'#1a1a1a','stroke-width':p.tloustka||10,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e});
+   if(p.hrot!==false){const h=E('path',{d:headPath(e,(p.tloustka||10)*3.2),fill:'none',stroke:p.barva||'#1a1a1a','stroke-width':p.tloustka||10,'stroke-linecap':'round','stroke-linejoin':'round'},g);P.push({k:'path',e:h})}}
+  else if(p.typ==='text'){const [f,wt]=FONT[p.pismo]||FONT.text;const t=document.createElementNS(NS,'text');
+   Object.entries({x:p.x,y:p.y,'text-anchor':'middle',fill:p.barva||'#1a1a1a',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
+   t.textContent=p.text;const r=clipFor(g,t);P.push({k:'text',e:t,r})}
+  else if(p.typ==='pruh'){const r=E('rect',{x:p.x-p.sirka/2,y:p.y-p.vyska/2,width:p.sirka,height:p.vyska,fill:p.barva,rx:4},g);P.push({k:'bar',e:r,w:p.sirka});
+   const [f,wt]=FONT.nadpis;const t=document.createElementNS(NS,'text');
+   Object.entries({x:p.x,y:p.y+p.vel*0.36,'text-anchor':'middle',fill:'#fff',style:`font-family:${f};font-weight:${wt};font-size:${p.vel}px`}).forEach(([k,v])=>t.setAttribute(k,v));
+   t.textContent=p.text;const cr=clipFor(g,t);P.push({k:'text',e:t,r:cr})}
+  for(const q of P){q.s=p.typ==='kresba'?(p.mer||1):1;if(q.k==='path'){q.L=q.e.getTotalLength();q.e.style.strokeDasharray=q.L+' '+(q.L+2)}
+   if(q.k==='text'){q.b=q.e.getBBox()}}
+  parts[p.id]=P}
+ showAll(mode==='edit')}
+function showAll(v){for(const id in parts)for(const q of parts[id])setPart(q,v?1:0)}
+function setPart(q,k){if(q.k==='path')q.e.style.strokeDashoffset=k>=1?0:k<=0?q.L+2:q.L*(1-k);
+ if(q.k==='text'){const b=q.b;q.r.setAttribute('x',b.x-4);q.r.setAttribute('y',b.y-30);q.r.setAttribute('height',b.height+60);q.r.setAttribute('width',k>=1?b.width+8:b.width*k)}
+ if(q.k==='bar'){q.e.setAttribute('width',q.w*k)}}
+
+/* ---------- překryv: rámečky záběrů, výběr ---------- */
+function overlay(){O.innerHTML="";if(!S||mode!=="edit")return;const sw=view.w/700;
+ S.zabery.forEach((z,i)=>{const c=z.kamera,col=BARVY[i%BARVY.length],on=selCam===i;
+  E('rect',{class:'camrect','data-cam':i,x:c.x,y:c.y,width:c.w,height:c.w*9/16,fill:'none',stroke:col,'stroke-width':sw*(on?2.4:1.3),'stroke-dasharray':`${sw*8} ${sw*5}`,style:'cursor:move;pointer-events:stroke'},O);
+  E('text',{x:c.x+sw*6,y:c.y+sw*22,fill:col,style:`font:500 ${sw*18}px Rubik;pointer-events:none`},O).textContent=i+1;
+  if(on)E('rect',{class:'camh','data-cam':i,x:c.x+c.w-sw*7,y:c.y+c.w*9/16-sw*7,width:sw*14,height:sw*14,fill:col,style:'cursor:nwse-resize'},O)});
+ if(sel){const g=W.querySelector(`[data-id="${CSS.escape(sel)}"]`);if(g){const b=bboxW(g);E('rect',{x:b.x-sw*6,y:b.y-sw*6,width:b.width+sw*12,height:b.height+sw*12,fill:'none',stroke:'#2e7bd6','stroke-width':sw*1.5,'stroke-dasharray':`${sw*4} ${sw*3}`,style:'pointer-events:none'},O)}}}
+function bboxW(g){const b=g.getBBox(),m=g.getCTM(),wm=W.getCTM().inverse().multiply(m);const pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>new DOMPoint(x,y).matrixTransform(wm));
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)}}
+
+/* ---------- panel ---------- */
+function dur(z){return z.hlas&&HLAS[z.hlas]?HLAS[z.hlas].dur:null}
+function zabList(){$('zab').innerHTML=S.zabery.map((z,i)=>{const d=dur(z);return `<li data-i="${i}" class="${selCam===i?'on':''}"><span class="n" style="background:${BARVY[i%BARVY.length]}">${i+1}</span><span>${esc(z.id)}${z.hlas?'':' <span class="t">(bez hlasu)</span>'}</span><span class="t">${d?d.toFixed(1)+' s':''}</span><button data-play="${i}" aria-label="Přehrát od záběru ${i+1}">▶</button></li>`}).join('')}
+function props(){const p=S.prvky.find(q=>q.id===sel);const el=$('props');if(!p){el.innerHTML='<p class="hint">Klikněte na prvek na plátně.</p>';return}
+ const F=[];const inp=(k,lab,type='number',step=1)=>F.push(`<label class="f"><span>${lab}</span><input data-k="${k}" type="${type}" step="${step}" value="${esc(p[k]??'')}"></label>`);
+ F.push(`<p class="hint" style="margin:0 0 8px">${esc(p.typ)} · <b>${esc(p.id)}</b></p>`);
+ if(p.typ==='text'||p.typ==='pruh')F.push(`<label class="f"><span>Text</span><textarea data-k="text" rows="2">${esc(p.text)}</textarea></label>`);
+ if(p.typ==='text')F.push(`<label class="f"><span>Písmo</span><select data-k="pismo">${Object.keys(FONT).map(f=>`<option ${p.pismo===f?'selected':''}>${f}</option>`).join('')}</select></label>`);
+ inp('x','X');inp('y','Y');
+ if(p.typ==='text'||p.typ==='pruh')inp('vel','Velikost');
+ if(p.typ==='pruh'){inp('sirka','Šířka');inp('vyska','Výška')}
+ if(p.typ==='kresba')inp('mer','Měřítko','number',0.05);
+ if(p.typ==='sipka')inp('tloustka','Tloušťka');
+ if(p.typ!=='kresba')F.push(`<label class="f"><span>Barva</span><input data-k="barva" type="color" value="${esc(p.barva||'#1a1a1a')}"></label>`);
+ el.innerHTML=F.join('')+'<p class="hint">Šipky a stmívání posunete tažením, X/Y je u nich posun.</p>'}
+$('props').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;const p=S.prvky.find(q=>q.id===sel);snap();
+ let v=e.target.value;if(e.target.type==='number')v=parseFloat(v)||0;p[k]=v;build();overlay();sync()});
+$('zab').addEventListener('click',e=>{const pb=e.target.closest('[data-play]');if(pb){play(+pb.dataset.play);return}
+ const li=e.target.closest('li');if(!li)return;selCam=+li.dataset.i;sel=null;props();zabList();
+ if(mode==='edit'){const c=S.zabery[selCam].kamera;const w=c.w*1.35;setView({x:c.x+c.w/2-w/2,y:c.y+c.w*9/32-w*9/32,w});overlay()}});
+
+/* ---------- myš na plátně ---------- */
+function toW(ev){const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(sv.getScreenCTM().inverse());return pt}
+let drag=null;
+sv.addEventListener('pointerdown',ev=>{if(mode!=='edit')return;const p0=toW(ev);sv.setPointerCapture(ev.pointerId);
+ const h=ev.target.closest('.camh'),cr=ev.target.closest('.camrect'),g=ev.target.closest('[data-id]');
+ if(h){const i=+h.dataset.cam;snap();drag={t:'res',i,p0,c:{...S.zabery[i].kamera}}}
+ else if(cr){const i=+cr.dataset.cam;selCam=i;sel=null;snap();drag={t:'cam',i,p0,c:{...S.zabery[i].kamera}};zabList();props()}
+ else if(g){sel=g.dataset.id;selCam=null;const p=S.prvky.find(q=>q.id===sel);snap();drag={t:'el',p,p0,x:p.x||0,y:p.y||0,moved:false};props();zabList()}
+ else{drag={t:'pan',s:{x:ev.clientX,y:ev.clientY},v:{...view}};sel=null;selCam=null;props();zabList()}
+ overlay()});
+sv.addEventListener('pointermove',ev=>{if(!drag)return;
+ if(drag.t==='pan'){const k=view.w/stage.clientWidth;setView({x:drag.v.x-(ev.clientX-drag.s.x)*k,y:drag.v.y-(ev.clientY-drag.s.y)*k,w:drag.v.w});overlay();return}
+ const p=toW(ev),dx=p.x-drag.p0.x,dy=p.y-drag.p0.y;
+ if(drag.t==='el'){drag.p.x=Math.round(drag.x+dx);drag.p.y=Math.round(drag.y+dy);drag.moved=true;const g=W.querySelector(`[data-id="${CSS.escape(drag.p.id)}"]`);
+  if(drag.p.typ==='kresba')g.setAttribute('transform',`translate(${drag.p.x},${drag.p.y}) scale(${drag.p.mer||1})`);else g.setAttribute('transform',`translate(${drag.p.typ==='sipka'?drag.p.x:dx},${drag.p.typ==='sipka'?drag.p.y:dy})`)}
+ if(drag.t==='cam'){const c=S.zabery[drag.i].kamera;c.x=Math.round(drag.c.x+dx);c.y=Math.round(drag.c.y+dy)}
+ if(drag.t==='res'){const c=S.zabery[drag.i].kamera;c.w=Math.max(200,Math.round(drag.c.w+dx))}
+ overlay()});
+sv.addEventListener('pointerup',()=>{if(!drag)return;if(drag.t==='el'&&!drag.moved)undo.pop();if(drag.t!=='pan'){build();sync();props()}overlay();drag=null});
+sv.addEventListener('wheel',ev=>{if(mode!=='edit')return;ev.preventDefault();const p=toW(ev),f=Math.exp(ev.deltaY*0.0015),w=Math.min(9000,Math.max(300,view.w*f)),k=w/view.w;
+ setView({x:p.x-(p.x-view.x)*k,y:p.y-(p.y-view.y)*k,w});overlay()},{passive:false});
+function fit(){const xs=[],ys=[];for(const z of S.zabery){xs.push(z.kamera.x,z.kamera.x+z.kamera.w);ys.push(z.kamera.y,z.kamera.y+z.kamera.w*9/16)}
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const w=Math.max(x1-x0,(y1-y0)*16/9)*1.05;setView({x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*9/32,w})}
+
+/* ---------- přehrávání ---------- */
+const ez=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+function tw(ms,f){const tok=T;return new Promise((res,rej)=>{const t0=performance.now();(function s(n){if(tok!==T)return rej('stop');const k=Math.min(1,(n-t0)/ms);f(k);k<1?requestAnimationFrame(s):res()})(t0)})}
+function wait(ms){return tw(ms,()=>{})}
+let handAt=null;
+function handTo(wx,wy){const sw=stage.clientWidth,sh=stage.clientHeight,info=RUKY[S.ruka].web;const s=sw*0.5/info.sirka;
+ const sx=(wx-view.x)/view.w*sw,sy=(wy-view.y)/(view.w*9/16)*sh;rukaImg.style.width=(info.sirka*s)+'px';
+ rukaImg.style.transform=`translate(${sx-info.hrot.x*s}px,${sy-info.hrot.y*s}px)`;rukaImg.style.opacity=1;handAt={x:wx,y:wy}}
+function handOut(){rukaImg.style.opacity=0;handAt=null}
+async function travel(x,y){if(!handAt){handTo(x+view.w*0.25,y+view.w*0.25)}const a={...handAt};await tw(220,k=>{k=ez(k);handTo(a.x+(x-a.x)*k,a.y+(y-a.y)*k)})}
+function wpt(e,l){const pt=e.getPointAtLength(l),wm=W.getCTM().inverse().multiply(e.getCTM());return new DOMPoint(pt.x,pt.y).matrixTransform(wm)}
+function partStart(q){if(q.k==='path')return wpt(q.e,0);const b=q.k==='text'?q.b:q.e.getBBox();return{x:b.x,y:b.y+b.height*0.6}}
+function partMs(q){if(q.k==='path')return Math.max(250,Math.min(2200,q.L*(q.s||1)*1.1));
+ if(q.k==='text')return Math.max(500,q.e.textContent.length*85);return 500}
+async function drawPart(q,ms){const s=partStart(q);await travel(s.x,s.y);
+ if(q.k==='path')await tw(ms,k=>{setPart(q,k);const p=wpt(q.e,q.L*k);handTo(p.x,p.y)});
+ else if(q.k==='text'){const b=q.b,n=Math.max(1,q.e.textContent.length);await tw(ms,k=>{setPart(q,k);handTo(b.x+b.width*k,b.y+b.height*(0.55+0.22*Math.sin(k*n*Math.PI*1.3)))})}
+ else{const b=q.e.getBBox();await tw(ms,k=>{setPart(q,k);handTo(b.x+q.w*k,b.y+b.height*(0.5+0.35*Math.sin(k*Math.PI*6)))})}}
+async function moveCam(c,ms){handOut();const a={...view};await tw(ms,k=>{k=ez(k);setView({x:a.x+(c.x-a.x)*k,y:a.y+(c.y-a.y)*k,w:a.w+(c.w-a.w)*k})})}
+let audio=null;
+async function play(from=0){T++;const tok=T;if(audio){audio.pause();audio=null}
+ setMode('play',true);build();showAll(false);
+ for(let i=0;i<from;i++)for(const id of S.zabery[i].prvky)for(const q of parts[id]||[])setPart(q,1);
+ const tot=S.zabery.reduce((a,z)=>a+(dur(z)||1.5)+S.prejezd,0);let done=S.zabery.slice(0,from).reduce((a,z)=>a+(dur(z)||1.5)+S.prejezd,0);
+ const bar=$('bar').firstElementChild;
+ try{if(from===0)setView(S.zabery[0].kamera);
+  for(let i=from;i<S.zabery.length;i++){const z=S.zabery[i];selCam=i;zabList();$('stav').textContent=`Záběr ${i+1}/${S.zabery.length}: ${z.id}`;
+   if(i>from||from>0)await moveCam(z.kamera,S.prejezd*1000);else setView(z.kamera);
+   const Q=z.prvky.flatMap(id=>parts[id]||[]);const base=Q.map(partMs),sum=base.reduce((a,b)=>a+b,0)+Q.length*220;
+   const d=dur(z);let k=1;if(d)k=Math.min(2.2,Math.max(0.45,(d*1000*0.9-300)/sum));
+   if(d){audio=HLAS[z.hlas].a;audio.currentTime=0;audio.play().catch(()=>toast('Prohlížeč zablokoval zvuk, klikněte znovu na Přehrát.'))}
+   const t0=performance.now();
+   for(let j=0;j<Q.length;j++)await drawPart(Q[j],base[j]*k);
+   handOut();const rest=d?d*1000-(performance.now()-t0):0;await wait(Math.max(0,rest)+(z.pauza??0.6)*1000);
+   done+=(d||1.5)+S.prejezd;bar.style.width=Math.min(100,done/tot*100)+'%'}
+  $('stav').textContent='Konec. Celkem asi '+Math.round(tot)+' s.'}
+ catch(e){if(e!=='stop')throw e}
+ if(tok===T)handOut()}
+function stop(){T++;if(audio){audio.pause();audio=null}handOut()}
+
+/* ---------- režimy a tlačítka ---------- */
+function setMode(m,keep){mode=m;$('mEdit').classList.toggle('on',m==='edit');$('mPlay').classList.toggle('on',m==='play');
+ if(m==='edit'){stop();build();fit();$('stav').textContent='Plátno: táhněte prvky a rámečky záběrů, kolečkem zoom, tažením pozadí posun.'}
+ else if(!keep){build();showAll(true);setView(S.zabery[selCam??0].kamera)}
+ overlay()}
+$('mEdit').onclick=()=>setMode('edit');$('mPlay').onclick=()=>{setMode('play');$('stav').textContent='Náhled. Spusťte ▶ Přehrát od začátku nebo ▶ u záběru.'};
+$('bPlay').onclick=()=>play(0);$('bStop').onclick=()=>{stop();$('stav').textContent='Zastaveno.'};
+$('sRuka').onchange=e=>{S.ruka=e.target.value;rukaImg.src=RUKY[S.ruka].web.soubor_url;sync()};
+$('bUndo').onclick=()=>{if(!undo.length)return toast('Není co vracet');S=JSON.parse(undo.pop());build();overlay();props();zabList();sync()};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('bUndo').click()}});
+$('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S,null,1));toast('scena.json zkopírován, vložte ho do chatu')}catch{$('json').closest('details').open=true;$('json').select();toast('Zkopírujte text z pole scena.json')}};
+$('bSave').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='scena.json';a.click()}catch{}toast('Pokud se stahování nespustilo, použijte Kopírovat')};
+new ResizeObserver(()=>{setView(view);overlay()}).observe(stage);
+
+/* ---------- načtení ---------- */
+(async()=>{try{
+ const [sc,ru]=await Promise.all([fetch('scena.json').then(r=>r.json()),fetch('ruce/ruky.json').then(r=>r.json())]);S=sc;RUKY=ru;
+ for(const h in RUKY)if(RUKY[h].web)RUKY[h].web.soubor_url='ruce/'+RUKY[h].web.soubor;
+ $('nazev').textContent=S.nazev;document.title=S.nazev;$('odkaz').textContent=S.odkaz||'';$('sRuka').value=S.ruka;rukaImg.src=RUKY[S.ruka].web.soubor_url;
+ await Promise.all(Object.entries(FONT).map(([k,[f,w]])=>document.fonts.load(`${w} 40px ${f}`,'ÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ')));
+ const ids=[...new Set(S.zabery.filter(z=>z.hlas).map(z=>z.hlas))];
+ await Promise.all(ids.map(async id=>{try{const t=await fetch(`hlas/${id}.timing.json`).then(r=>r.json());const a=new Audio(`hlas/${id}.mp3`);a.preload='auto';
+  HLAS[id]={a,dur:t.character_end_times_seconds.at(-1)}}catch{}}));
+ build();fit();overlay();zabList();sync()}
+ catch(e){$('nazev').textContent='Nepodařilo se načíst scénu';$('stav').textContent=String(e)}})();
+}
+</script>
+</body>
+</html>

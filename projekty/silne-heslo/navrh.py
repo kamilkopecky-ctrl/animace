@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""První návrh plátna pro cvičnou animaci Silné heslo -> scena.json.
+Další úpravy se dělají v editoru (tools/prehravac), ten ukládá přímo scena.json."""
+import json
+from pathlib import Path
+
+INK = "#1a1a1a"
+ORANZ, MODRA, ZELENA, RUZOVA = "#f15a29", "#507dbf", "#5fbb46", "#ee3483"
+
+
+def kruh(cx, cy, r):
+    return f"M{cx - r} {cy} a{r} {r} 0 1 0 {2 * r} 0 a{r} {r} 0 1 0 {-2 * r} 0"
+
+
+def klic(dx, dy, zuby):
+    d = kruh(dx - 60, dy, 22) + f" M{dx - 38} {dy} h112"
+    for zx, zl in zuby:
+        d += f" M{dx + zx} {dy} v{zl}"
+    return d
+
+
+prvky = []
+
+
+def add(**p):
+    prvky.append(p)
+    return p["id"]
+
+
+# --- střed ---
+add(id="zamek", typ="kresba", x=1600, y=650, mer=2.2, cary=[
+    {"d": "M-75 -5 h150 v115 h-150 Z"},
+    {"d": "M-48 -5 v-45 a48 48 0 0 1 96 0 v45"},
+    {"d": kruh(0, 38, 13), "barva": ORANZ},
+    {"d": "M0 51 v28", "barva": ORANZ},
+])
+add(id="nadpis", typ="text", text="SILNÉ HESLO", x=1600, y=1045, pismo="nadpis", vel=150, barva=INK)
+add(id="podnadpis", typ="text", text="jak ochránit svůj účet", x=1600, y=1115, pismo="text", vel=58, barva=ORANZ)
+
+# --- kapitoly ---
+KAP = [
+    dict(k="delka", x=700, y=450, barva=ORANZ, nadpis="DÉLKA", sipka="M1280 640 Q1190 585 1135 525",
+         ikona=[
+             {"d": "M-130 -35 h260 v70 h-260 Z"},
+             *[{"d": kruh(-95 + i * 38, 0, 9), "barva": ORANZ} for i in range(6)],
+             {"d": "M-130 65 h260"}, {"d": "M-112 53 l-18 12 l18 12"}, {"d": "M112 53 l18 12 l-18 12"},
+         ],
+         radky=[("text", "Čím delší, tím lepší."), ("text", "Aspoň 12 znaků, ideálně víc.")]),
+    dict(k="veta", x=2500, y=450, barva=MODRA, nadpis="CELÁ VĚTA", sipka="M1920 640 Q2010 585 2065 525",
+         ikona=[
+             {"d": "M-110 -70 h220 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-130 l-45 38 v-38 h-45 "
+                   "a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20 Z"},
+             {"d": "M-85 -30 h170", "barva": MODRA}, {"d": "M-85 5 h120", "barva": MODRA},
+         ],
+         radky=[("text", "Místo slova použij větu:"), ("psane", "kocour jí rohlík na střeše")]),
+    dict(k="kazdy-ucet", x=2500, y=1380, barva=ZELENA, nadpis="PRO KAŽDÝ ÚČET JINÉ",
+         sipka="M1920 1150 Q2010 1205 2065 1265",
+         ikona=[
+             {"d": klic(0, -60, [(52, 22), (70, 14)])},
+             {"d": klic(0, 0, [(44, 14), (60, 24), (76, 12)]), "barva": ZELENA},
+             {"d": klic(0, 60, [(50, 18), (72, 22)])},
+         ],
+         radky=[("text", "Když jedno unikne,"), ("text", "ostatní jsou v bezpečí."), ("text", "Pomůže správce hesel.")]),
+    dict(k="dvoufazove", x=700, y=1380, barva=RUZOVA, nadpis="DVOUFÁZOVÉ OVĚŘENÍ",
+         sipka="M1280 1150 Q1190 1205 1135 1265",
+         ikona=[
+             {"d": "M-55 -95 h110 a14 14 0 0 1 14 14 v172 a14 14 0 0 1 -14 14 h-110 "
+                   "a14 14 0 0 1 -14 -14 v-172 a14 14 0 0 1 14 -14 Z"},
+             {"d": "M-20 -80 h40"}, {"d": kruh(0, 78, 7)},
+             {"d": "M-30 0 l20 22 l42 -48", "barva": RUZOVA},
+         ],
+         radky=[("text", "Heslo + kód z mobilu."), ("text", "Samotné heslo útočníkovi nestačí.")]),
+]
+
+for c in KAP:
+    k = c["k"]
+    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=12, barva=INK)
+    add(id=f"{k}-ikona", typ="kresba", x=c["x"], y=c["y"] - 215, mer=1.1, cary=c["ikona"])
+    add(id=f"{k}-pruh", typ="pruh", text=c["nadpis"], x=c["x"], y=c["y"], sirka=760, vyska=104, vel=60, barva=c["barva"])
+    for i, (pismo, t) in enumerate(c["radky"]):
+        add(id=f"{k}-r{i + 1}", typ="text", text=t, x=c["x"], y=c["y"] + 125 + i * 62,
+            pismo=pismo, vel=58 if pismo == "psane" else 44, barva=c["barva"] if pismo == "psane" else INK)
+
+# --- závěr ---
+add(id="podtrzeni", typ="sipka", d="M1250 1145 Q1600 1175 1950 1137", tloustka=9, barva=ORANZ, hrot=False)
+add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=4000, y=820, pismo="nadpis", vel=96, barva=INK)
+add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=4000, y=920, pismo="text", vel=46, barva=ORANZ)
+add(id="konec-kk", typ="text", text="KK", x=4000, y=1060, pismo="podpis", vel=90, barva=INK)
+
+
+def kam(cx, cy, w):
+    return {"x": round(cx - w / 2), "y": round(cy - w * 9 / 32), "w": w}
+
+
+PREHLED = {"x": 300, "y": 120, "w": 2600}
+zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 790, 1300), "prvky": ["zamek", "nadpis", "podnadpis"]}]
+for i, c in enumerate(KAP, 1):
+    k = c["k"]
+    zabery.append({"id": f"{k}-sipka", "kamera": PREHLED, "prvky": [f"{k}-sipka"], "pauza": 0.3})
+    zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], c["y"] + 10, 1120),
+                   "prvky": [f"{k}-ikona", f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]})
+zabery.append({"id": "prehled", "hlas": "05-zaver", "kamera": {"x": 0, "y": 0, "w": 3200}, "prvky": ["podtrzeni"]})
+zabery.append({"id": "konec", "kamera": kam(4000, 930, 1150), "prvky": ["konec-diky", "konec-yt", "konec-kk"], "pauza": 3})
+
+scena = {
+    "nazev": "Silné heslo (cvičná animace)",
+    "format": {"sirka": 1920, "vyska": 1080, "fps": 30},
+    "pozadi": "#ffffff",
+    "ruka": "fix",
+    "odkaz": "www.kopeckykamil.cz",
+    "prejezd": 1.0,
+    "prvky": prvky,
+    "zabery": zabery,
+}
+Path(__file__).with_name("scena.json").write_text(json.dumps(scena, ensure_ascii=False, indent=1), encoding="utf-8")
+print(len(prvky), "prvků,", len(zabery), "záběrů")

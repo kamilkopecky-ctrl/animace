@@ -1,5 +1,75 @@
 {
- "pozn": "hrot = bod v obrázku (px), který se kryje s koncem kreslené čáry; ruka přichází zprava dole",
- "tuzka": {"soubor": "ruka-tuzka.png", "nahled": "ruka-tuzka_768.webp", "sirka": 1260, "vyska": 950, "hrot": {"x": 0, "y": 744}, "hodi_se": "tenká grafitová linka"},
- "fix":   {"soubor": "ruka-fix.png",   "nahled": "ruka-fix_768.webp",   "sirka": 1242, "vyska": 946, "hrot": {"x": 0, "y": 734}, "hodi_se": "tlustá černá linka, šipky, nadpisy"}
+ "pozn": "hrot = bod v obrázku (px), který se kryje s koncem kreslené čáry; ruka přichází zprava dole; *-dlouha = prodloužené předloktí (vybíhá za okraj obrazu), *-web = poloviční velikost pro přehrávač",
+ "tuzka": {
+  "soubor": "ruka-tuzka.png",
+  "sirka": 1260,
+  "vyska": 950,
+  "hrot": {
+   "x": 0,
+   "y": 744
+  },
+  "hodi_se": "tenká grafitová linka",
+  "dlouha": {
+   "soubor": "ruka-tuzka-dlouha.png",
+   "sirka": 2487,
+   "vyska": 2287
+  },
+  "web": {
+   "soubor": "ruka-tuzka-web.webp",
+   "sirka": 1243,
+   "vyska": 1143,
+   "hrot": {
+    "x": 0,
+    "y": 371
+   }
+  }
+ },
+ "fix": {
+  "soubor": "ruka-fix.png",
+  "sirka": 1242,
+  "vyska": 946,
+  "hrot": {
+   "x": 0,
+   "y": 734
+  },
+  "hodi_se": "tlustá černá linka, šipky, nadpisy",
+  "dlouha": {
+   "soubor": "ruka-fix-dlouha.png",
+   "sirka": 2464,
+   "vyska": 2286
+  },
+  "web": {
+   "soubor": "ruka-fix-web.webp",
+   "sirka": 1232,
+   "vyska": 1143,
+   "hrot": {
+    "x": 0,
+    "y": 366
+   }
+  }
+ },
+ "pero": {
+  "soubor": "ruka-pero.png",
+  "sirka": 1279,
+  "vyska": 908,
+  "hrot": {
+   "x": 0,
+   "y": 743
+  },
+  "hodi_se": "tenké pero, čistý moderní vzhled",
+  "dlouha": {
+   "soubor": "ruka-pero-dlouha.png",
+   "sirka": 2646,
+   "vyska": 2141
+  },
+  "web": {
+   "soubor": "ruka-pero-web.webp",
+   "sirka": 1323,
+   "vyska": 1070,
+   "hrot": {
+    "x": 0,
+    "y": 371
+   }
+  }
+ }
 }
