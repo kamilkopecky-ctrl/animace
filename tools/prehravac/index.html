@@ -255,7 +255,7 @@ function editText(){drag=null;const p=S.prvky.find(q=>q.id===sel);if(!p||!('text
 $('props').addEventListener('change',e=>{if(e.target.dataset.k==='text')return;const k=e.target.dataset.k;if(!k)return;const p=S.prvky.find(q=>q.id===sel);snap();
  let v=e.target.value;if(e.target.type==='number')v=parseFloat(v)||0;p[k]=v;build();overlay();sync();zabList()});
 $('pas').addEventListener('click',e=>{const pb=e.target.closest('[data-play]');if(pb){play(+pb.dataset.play);return}
- const li=e.target.closest('.th');if(!li)return;selCam=+li.dataset.i;sel=null;props();zabList();
+ const li=e.target.closest('.th');if(!li)return;if(running){skokNa(+li.dataset.i);return}selCam=+li.dataset.i;sel=null;props();zabList();
  if(mode==='edit'){const c=S.zabery[selCam].kamera;const w=c.w*1.35;setView({x:c.x+c.w/2-w/2,y:c.y+c.w*9/32-w*9/32,w});overlay()}else showShot(selCam)});
 
 /* ---------- myš na plátně ---------- */
@@ -351,7 +351,7 @@ async function play(from=0){T++;const tok=T;running=true;if(audio){audio.pause()
   try{if(from===0)setView(S.zabery[0].kamera);
   const last=only!=null?only:S.zabery.length-1;only=null;
   for(let i=from;i<=last;i++){const z=S.zabery[i];selCam=i;zabList();$('stav').textContent=`Záběr ${i+1}/${S.zabery.length}: ${z.id}`;
-   if(i>from||from>0)await moveCam(z.kamera,S.prejezd*1000);else setView(z.kamera);
+   if(i===from&&skok){skok=false;setView(z.kamera)}else if(i>from||from>0)await moveCam(z.kamera,S.prejezd*1000);else setView(z.kamera);
    const {Q,k}=kresleni(z),base=Q.map(partMs),d=dur(z);
    if(d&&HLAS[z.hlas].a){audio=HLAS[z.hlas].a;audio.currentTime=0;audio.play().catch(()=>toast('Prohlížeč zablokoval zvuk, klikněte znovu na Přehrát.'))}
    const t0=clk();
@@ -374,6 +374,9 @@ function hudbaKonec(ms){if(!MUS||!MUSon)return;clearInterval(MUSt);MUSon=false;c
 let only=null;
 window.__hud=()=>({v:MUS?+MUS.volume.toFixed(3):null,t:MUS?+MUS.currentTime.toFixed(1):null,hraje:MUS?!MUS.paused:false,mluvi:!!(audio&&!audio.paused&&!audio.ended)});
 async function playOne(i){only=i;await play(i)}
+/* klik na záběr během přehrávání: hraje se dál od něj (kamera skočí hned); při pauze se zastaví a ukáže záběr */
+let skok=false;
+function skokNa(i){selCam=i;sel=null;if(running&&!paused){skok=true;play(i);return}stop();setMode('play',true);showShot(i);props();zabList();camPrev()}
 function stop(){T++;running=false;paused=false;if(audio){audio.pause();audio=null}hudbaKonec(400);handOut();ctl()}
 function pause(){if(!running)return;if(!paused){paused=true;pAt=performance.now();if(audio)audio.pause();if(MUS)MUS.pause();$('stav').textContent='Pozastaveno.'}
  else{pSum+=performance.now()-pAt;paused=false;if(audio&&audio.currentTime<audio.duration)audio.play().catch(()=>{});if(MUS&&MUSon)MUS.play().catch(()=>{});$('stav').textContent='Přehrávám…'}ctl()}
@@ -389,7 +392,7 @@ $('bRam').onclick=e=>{ram=!ram;e.target.textContent='Rámečky: '+(ram?'ano':'ne
 $('mEdit').onclick=()=>setMode('edit');$('mPlay').onclick=()=>setMode('play');
 $('bPlay').onclick=()=>play(0);$('bPause').onclick=pause;
 document.addEventListener('keydown',e=>{if(e.code!=='Space'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;e.preventDefault();running?pause():play(selCam??0)});$('bFrom').onclick=()=>play(selCam??0);
-$('bar').addEventListener('click',e=>{if(!S)return;const r=$('bar').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*total(),st=starts();let i=0;st.forEach((a,k)=>{if(a<=t)i=k});selCam=i;play(i)});$('bStop').onclick=()=>{stop();$('stav').textContent='Zastaveno.'};
+$('bar').addEventListener('click',e=>{if(!S)return;const r=$('bar').getBoundingClientRect(),t=(e.clientX-r.left)/r.width*total(),st=starts();let i=0;st.forEach((a,k)=>{if(a<=t)i=k});selCam=i;skok=running;play(i)});$('bStop').onclick=()=>{stop();$('stav').textContent='Zastaveno.'};
 $('rVel').oninput=e=>{S.velikost_ruky=+e.target.value;if(handAt)handTo(handAt.x,handAt.y);else{const c=S.zabery[selCam??0].kamera;if(mode==='play'){setView(c);handTo(c.x+c.w*0.4,c.y+c.w*9/16*0.45)}}sync()};
 $('rHud').oninput=e=>{const v=+e.target.value;S.hudba=Object.assign(hudbaCfg(),{hlasitost:v,pod_hlasem:+(v*0.45).toFixed(3)});sync()};
 $('rChv').oninput=e=>{S.chveni_ruky=+e.target.value;sync()};
@@ -443,7 +446,7 @@ $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.string
 $('bSave').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='scena.json';a.click()}catch{}toast('Pokud se stahování nespustilo, použijte Kopírovat')};
 new ResizeObserver(()=>{setView(view);overlay()}).observe(stage);
 new ResizeObserver(()=>camPrev()).observe($('kam'));
-function goCam(d){if(!S)return;selCam=Math.max(0,Math.min(S.zabery.length-1,(selCam??0)+d));sel=null;props();zabList();
+function goCam(d){if(!S)return;if(running){skokNa(Math.max(0,Math.min(S.zabery.length-1,(selCam??0)+d)));return}selCam=Math.max(0,Math.min(S.zabery.length-1,(selCam??0)+d));sel=null;props();zabList();
  if(mode==='edit'){const c=S.zabery[selCam].kamera;const w=c.w*1.35;setView({x:c.x+c.w/2-w/2,y:c.y+c.w*9/32-w*9/32,w})}else{showShot(selCam);return}overlay()}
 $('kPrev').onclick=()=>goCam(-1);$('kNext').onclick=()=>goCam(1);
 $('kPlay').onclick=()=>playOne(selCam??0);
