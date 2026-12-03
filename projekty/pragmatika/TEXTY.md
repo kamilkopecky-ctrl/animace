@@ -4,7 +4,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 
 ## 1. uvod
 **Na obrazovce:**
-- PRAGMATIKA  _(nadpis v rámečku)_
+- PRAGMATIKA ČEŠTINY  _(nadpis v rámečku)_
 - Jak jazyk užíváme v kontextu  _(text)_
 
 **Hlas** (`hlas/00-uvod.txt`):
@@ -84,4 +84,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 94, v mluveném slově: 176.
+Celkem slov na obrazovce: 95, v mluveném slově: 176.

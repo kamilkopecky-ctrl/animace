@@ -24,12 +24,12 @@
   {
    "id": "nadpis",
    "typ": "ramecek",
-   "text": "PRAGMATIKA",
+   "text": "PRAGMATIKA ČEŠTINY",
    "x": 1600,
    "y": 1000,
-   "sirka": 880,
+   "sirka": 1260,
    "vyska": 170,
-   "vel": 110,
+   "vel": 100,
    "barva": "#1a1a1a",
    "tloustka": 5
   },

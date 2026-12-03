@@ -50,7 +50,7 @@ def bublina(cx, cy, w, h, ocasek=1):
 
 # --- střed: úvodní obrázek ---
 add(id="uvod-obr", typ="obrazek", soubor="obrazky/uvod.webp", x=1600, y=640, sirka=470, vyska=480)
-add(id="nadpis", typ="ramecek", text="PRAGMATIKA", x=1600, y=1000, sirka=880, vyska=170, vel=110, barva=INK, tloustka=5)
+add(id="nadpis", typ="ramecek", text="PRAGMATIKA ČEŠTINY", x=1600, y=1000, sirka=1260, vyska=170, vel=100, barva=INK, tloustka=5)
 add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=1600, y=1150, pismo="text", vel=44, barva=INK)
 
 # --- kapitoly ---
