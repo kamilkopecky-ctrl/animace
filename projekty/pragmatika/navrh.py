@@ -447,7 +447,7 @@ konec = [add(id="konec-ohen-l", typ="ohnostroj", x=KX - 570, y=CY - 60, sirka=34
          add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=KX, y=CY - 270, pismo="nadpis", vel=96, barva=INK),
          add(id="konec-kamil", typ="obrazek", soubor="obrazky/kamil.webp", x=KX, y=round(CY - 200 + kh / 2), sirka=kw,
              vyska=kh),
-         add(id="konec-yt1", typ="text", text="další videa:", x=KX, y=round(CY - 200 + kh + 80), pismo="text", vel=44,
+         add(id="konec-yt1", typ="text", text="Další vzdělávací videa najdete na:", x=KX, y=round(CY - 200 + kh + 80), pismo="text", vel=44,
              barva=INK),
          add(id="konec-yt", typ="text", text="youtube.com/kopeckyk", x=KX, y=round(CY - 200 + kh + 150), pismo="nadpis",
              vel=56, barva=ORANZ),

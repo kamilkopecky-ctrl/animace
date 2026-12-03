@@ -317,9 +317,9 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 ## 29. konec
 **Na obrazovce:**
 - Děkuji za pozornost  _(text)_
-- další videa:  _(text)_
+- Další vzdělávací videa najdete na:  _(text)_
 - youtube.com/kopeckyk  _(text)_
 - Zdroje: Lucie Saicová Římalová: Pragmatika · Milada Hirschová: Pragmatika v češtině  _(text)_
 
 ---
-Celkem slov na obrazovce: 530, v mluveném slově: 1082.
+Celkem slov na obrazovce: 533, v mluveném slově: 1082.
