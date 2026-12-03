@@ -54,8 +54,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;padding:14p
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 #stage{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line);touch-action:none;user-select:none}
 #stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#ruka{position:absolute;left:0;top:0;pointer-events:none;opacity:0;will-change:transform}
-#odkaz{position:absolute;right:2.5%;bottom:2.2%;color:#8a8a8a;font-family:Rubik;pointer-events:none;letter-spacing:.01em}
+#ruka{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;will-change:transform}
+#odkaz{position:absolute;right:2.5%;bottom:2.2%;z-index:3;color:#8a8a8a;font-family:Rubik;pointer-events:none;letter-spacing:.01em}
 #info{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}
 #bar{position:relative;height:14px;background:var(--line);border-radius:7px;flex:1 1 260px;overflow:hidden;cursor:pointer}#bar i{display:block;height:100%;width:0;background:var(--acc)}#bar b{position:absolute;top:0;bottom:0;width:1px;background:var(--panel)}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
