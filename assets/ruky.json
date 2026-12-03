@@ -94,5 +94,24 @@
     "y": 58
    }
   }
+ },
+ "fix2": {
+  "soubor": "ruka-fix2.png",
+  "sirka": 1039,
+  "vyska": 1006,
+  "hrot": {
+   "x": 3,
+   "y": 104
+  },
+  "hodi_se": "černý fix (plstěný hrot), předloktí ke spodnímu okraji",
+  "web": {
+   "soubor": "ruka-fix2-web.webp",
+   "sirka": 519,
+   "vyska": 503,
+   "hrot": {
+    "x": 2,
+    "y": 52
+   }
+  }
  }
 }

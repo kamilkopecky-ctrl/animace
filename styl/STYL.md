@@ -15,7 +15,7 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
 - Při kreslení se ruka maličko třese (chvění kolem hrotu, čára zůstává čistá); síla `chveni_ruky` ve scéně, výchozí 1.
 - **Výchozí ruka: `assets/ruka-pero2.png`** (bílé pero, předloktí končí spodním okrajem obrázku), velikost
   `velikost_ruky` 0.54 (šířka obrázku jako podíl šířky obrazu) = předloktí odchází spodem, i když hrot je u horního okraje.
-- Stejně stavěná tužka: `assets/ruka-tuzka2.png` (stejná velikost 0.54).
+- Stejně stavěná tužka `assets/ruka-tuzka2.png` a fix `assets/ruka-fix2.png` (stejná velikost 0.54; u fixu je hrot uprostřed zaobleného konce plsti).
 - Starší ruce (fix, tužka, pero) jsou na šířku a končí zápěstím; jen pro zkoušky.
 - Dvě realistické ruce (průhledné pozadí): s tužkou `assets/ruka-tuzka.png` a s černým fixem `assets/ruka-fix.png`; hroty v `assets/ruky.json`. Ve videu se používá vždy jedna (výchozí: fix, odpovídá tlusté černé lince).
 - Ruka přichází zprava dole a její oříznutý okraj musí být vždy mimo záběr.
