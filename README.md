@@ -12,6 +12,7 @@ mluvené slovo (ElevenLabs) a hudba v pozadí (Suno). Obrázky připravuje ChatG
 | `projekty/<nazev>/hlas/*.txt` | texty k namluvení, jeden soubor = jeden úsek |
 | `projekty/<nazev>/hlas/*.mp3` | hotové nahrávky (vytváří GitHub Actions) |
 | `projekty/<nazev>/hlas/*.timing.json` | časy znaků pro synchronizaci textu s hlasem |
+| `sablona/` + `tools/nova_animace.sh <nazev>` | šablona nové animace (navrh.py s automatickou mapou, README se seznamem obrázků) |
 | `tools/tts.py` | namluvení textů přes ElevenLabs |
 | `tools/prehled_textu.py` | přehled textů animace po záběrech → `projekty/<nazev>/TEXTY.md` (v editoru tlačítko Texty) |
 | `.github/workflows/hlas.yml` | automatické namlouvání na GitHubu |

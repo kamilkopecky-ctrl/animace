@@ -33,6 +33,15 @@ Přečti `styl/STYL.md` (grafický styl převzatý z Kamilových animací) a `RE
      posouvá a upravuje v editoru; uložení = `projekty/<nazev>/scena.json`.
   3. **Animace**: pořadí kreslení, záběry kamery, časy navázané na hlas; náhled přehrávání.
   4. **Výroba MP4** až po odsouhlasení náhledu.
+- **Nová animace ze šablony:** `./tools/nova_animace.sh <nazev>` zkopíruje `sablona/` (README se seznamem obrázků,
+  `navrh.py` se slovníkem `TEMA` a automatickým rozvržením mapy pro 2–10 kapitol, ustálený styl, závěr i varianta
+  E-Bezpečí). Vyplnit `TEMA` (jen ze zdroje) → `python3 projekty/<nazev>/navrh.py` → `./tools/nahled.sh <nazev>`.
+  Šablonou pro všechny animace je i společný editor/přehrávač `tools/prehravac/index.html` – vylepšení dělat tam.
+- **Tlačítko „🎙 Vygenerovat hlas“ v editoru:** Kamil upraví texty hlasu v panelu Texty a pošle do chatu žádost
+  („Vygeneruj hlas pro animaci <nazev>“ + upravené texty `hlas_upravy` + scena.json). Postup: texty z `hlas_upravy`
+  zapsat do `projekty/<nazev>/hlas/<id>.txt`, klíč `hlas_upravy` ze scény odstranit, uložit `scena.json`, commit
+  + push, spustit workflow s `-f 'inputs[projekt]=<nazev>' -f 'inputs[force]=true'`, počkat, `git pull`,
+  přestavět a zveřejnit náhled.
 - **Každá animace = samostatný adresář `projekty/<nazev>/`** (krátký název bez diakritiky, např. `silne-heslo`):
   - `README.md` – téma, zdroj obsahu, stav (rozpracováno / hotovo), odkaz na náhled
   - `navrh.py` – první návrh plátna, `scena.json` – aktuální scéna (po Kamilových úpravách)
