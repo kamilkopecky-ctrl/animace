@@ -1,34 +1,27 @@
 #!/usr/bin/env python3
-"""Návrh plátna pro animaci Pragmatika češtiny -> scena.json.
-Další úpravy se dělají v editoru (tools/prehravac), ten ukládá přímo scena.json."""
+"""Návrh plátna: PRAGMATIKA ČEŠTINY (rozšířená verze, cca 8 minut) -> scena.json + hlas/*.txt
+
+Zdroj: Lucie Saicová Římalová, Pragmatika (Karolinum 2014),
+https://ucjtk.ff.cuni.cz/wp-content/uploads/sites/57/2015/11/pragmatika.pdf
+Dějová nit (zadání Kamila): třída plánuje školní výlet – Tereza, Ondra, Marek, Ema, paní učitelka.
+
+Rozvržení: mřížka 3 × 3, uprostřed úvod, kolem dokola 7 kapitol + závěr (po směru hodin od levého horního).
+Každá kapitola má dvě poloviny (A, B) = dva záběry kamery a dva úseky mluveného slova.
+Další úpravy dělá Kamil v editoru; po nich se scena.json už negeneruje znovu z tohoto souboru.
+"""
 import json
+import math
 from pathlib import Path
 
+from PIL import Image
+
+DIR = Path(__file__).resolve().parent
 INK = "#1a1a1a"
-ORANZ, MODRA, ZELENA, RUZOVA = "#f15a29", "#507dbf", "#5fbb46", "#ee3483"
+ORANZ, MODRA, ZELENA, RUZOVA, FIALOVA, CERVENA, TYRKYS, HNEDA = (
+    "#f15a29", "#507dbf", "#5fbb46", "#ee3483", "#4f2b83", "#d91b26", "#0f8b8d", "#8a5a2b")
 
-
-def vlnka(x1, y, x2, amp=3, krok=110):
-    """Rovná, jen mírně zvlněná čára (podtržení, spojnice) – jako tažená rukou."""
-    n = max(2, round((x2 - x1) / krok)); d = f"M{x1} {y}"
-    for i in range(1, n + 1):
-        x = x1 + (x2 - x1) * i / n; cx = x - (x2 - x1) / n / 2
-        d += f" Q{cx:.0f} {y + (amp if i % 2 else -amp)} {x:.0f} {y}"
-    return d
-
-
-def kruh(cx, cy, r):
-    return f"M{cx - r} {cy} a{r} {r} 0 1 0 {2 * r} 0 a{r} {r} 0 1 0 {-2 * r} 0"
-
-
-def klic(dx, dy, zuby):
-    d = kruh(dx - 60, dy, 22) + f" M{dx - 38} {dy} h112"
-    for zx, zl in zuby:
-        d += f" M{dx + zx} {dy} v{zl}"
-    return d
-
-
-prvky = []
+prvky, zabery = [], []
+HLAS = {}
 
 
 def add(**p):
@@ -36,108 +29,355 @@ def add(**p):
     return p["id"]
 
 
-def bublina(cx, cy, w, h, ocasek=1):
-    """Řečová bublina se zaoblenými rohy; ocasek 1 = vlevo dole, -1 = vpravo dole."""
-    x0, y0, r = cx - w / 2, cy - h / 2, 20
-    d = (f"M{x0 + r} {y0} h{w - 2 * r} a{r} {r} 0 0 1 {r} {r} v{h - 2 * r} a{r} {r} 0 0 1 {-r} {r} ")
-    if ocasek == 1:
-        d += f"h{-(w - 2 * r - 70)} l-40 35 v-35 h{-(30)} "
+def kam(cx, cy, w):
+    return {"x": round(cx - w / 2), "y": round(cy - w * 9 / 32), "w": round(w)}
+
+
+def kam_box(b, minw=1250, okraj=1.18, nahore=False):
+    """Záběr na box; nahore=True: horní okraj boxu kousek pod horním okrajem záběru (nevidět obsah nad ním)."""
+    x0, y0, x1, y1 = b
+    w = max(minw, (x1 - x0) * okraj, (y1 - y0) * okraj * 16 / 9)
+    cy = y0 - 40 + w * 9 / 32 if nahore else (y0 + y1) / 2
+    return kam((x0 + x1) / 2, cy, w)
+
+
+SIRKA_ZNAKU = {"text": 0.54, "psane": 0.44, "nadpis": 0.64}
+
+
+def zalom(text, vel, maxw, pismo):
+    """Ruční zalomení textu do řádků (přehrávač píše jen jednořádkové texty)."""
+    na_radek = max(8, int(maxw / (vel * SIRKA_ZNAKU[pismo])))
+    radky, r = [], ""
+    for slovo in text.split():
+        if r and len(r) + 1 + len(slovo) > na_radek:
+            radky.append(r)
+            r = slovo
+        else:
+            r = f"{r} {slovo}".strip()
+    if r:
+        radky.append(r)
+    return radky
+
+
+def velikost_obrazku(soubor, maxw, maxh):
+    w, h = Image.open(DIR / soubor).size
+    k = min(maxw / w, maxh / h)
+    return round(w * k), round(h * k)
+
+
+# styly řádků: (písmo, velikost, barva None = barva kapitoly)
+STYL = {
+    "def": ("text", 38, INK),      # krátká definice / vysvětlení
+    "tx": ("text", 44, INK),       # důležitý text
+    "pr": ("psane", 56, None),     # příklad (replika postavy) psacím písmem
+    "lbl": ("nadpis", 42, None),   # štítek VERZÁLKAMI
+}
+
+
+def blok_textu(pref, polozky, x, y, maxw, barva):
+    """Vypíše položky pod sebe od y. polozka = (styl, text[, podtržená část]). Vrací (ids, spodní y, šířka)."""
+    ids, sirka = [], 0
+    for i, pol in enumerate(polozky):
+        st, text = pol[0], pol[1]
+        podtrh = pol[2] if len(pol) > 2 else None
+        pismo, vel, b = STYL[st]
+        b = b or barva
+        y += vel * 1.0
+        for j, radek in enumerate(zalom(text, vel, maxw, pismo)):
+            if j:
+                y += vel * 1.25
+            pid = add(id=f"{pref}-t{i + 1}{'' if not j else '-' + str(j + 1)}", typ="text", text=radek, x=round(x),
+                      y=round(y), pismo=pismo, vel=vel, barva=b)
+            ids.append(pid)
+            sirka = max(sirka, len(radek) * vel * SIRKA_ZNAKU[pismo])
+            if podtrh and podtrh in radek:
+                ids.append(add(id=f"{pid}-podtrh", typ="podtrzeni", k=pid, cast=podtrh, barva=barva))
+                podtrh = None
+        y += vel * 0.45
+    return ids, y, sirka
+
+
+def polovina(pref, x0, y0, barva, texty, obrazek=None, rozlozeni="vedle"):
+    """Polovina kapitoly: texty vlevo a obrázek vpravo ("vedle"), nebo obrázek pod texty ("pod")."""
+    ids = []
+    if rozlozeni == "vedle" and obrazek:
+        t_ids, ty, _ = blok_textu(pref, texty, x0 - 300, y0, 760, barva)
+        ow, oh = velikost_obrazku(obrazek, 500, 480)
+        oy = y0 + max(oh / 2 + 10, (ty - y0) / 2)
+        ids = t_ids + [add(id=f"{pref}-obr", typ="obrazek", soubor=obrazek, x=x0 + 400, y=round(oy), sirka=ow, vyska=oh)]
+        spodek = max(ty, oy + oh / 2)
+        box = (x0 - 720, y0 - 20, x0 + 400 + max(ow, 300) / 2 + 40, spodek + 30)
     else:
-        d += f"h-30 v35 l-40 -35 h{-(w - 2 * r - 70)} "
-    d += f"a{r} {r} 0 0 1 {-r} {-r} v{-(h - 2 * r)} a{r} {r} 0 0 1 {r} {-r} Z"
-    return d
+        t_ids, ty, sirka = blok_textu(pref, texty, x0, y0, 1300, barva)
+        ids = t_ids
+        spodek = ty
+        if obrazek:
+            ow, oh = velikost_obrazku(obrazek, 1300, 440)
+            ids.append(add(id=f"{pref}-obr", typ="obrazek", soubor=obrazek, x=x0, y=round(ty + 20 + oh / 2), sirka=ow, vyska=oh))
+            spodek = ty + 20 + oh
+        box = (x0 - 700, y0 - 20, x0 + 700, spodek + 30)
+    return ids, spodek, box
 
 
-# --- střed: úvodní obrázek ---
-add(id="uvod-obr", typ="obrazek", soubor="obrazky/uvod.webp", x=1600, y=640, sirka=470, vyska=480)
-add(id="nadpis", typ="ramecek", text="PRAGMATIKA ČEŠTINY", x=1600, y=1000, sirka=1260, vyska=170, vel=100, barva=INK, tloustka=5)
-add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=1600, y=1150, pismo="text", vel=44, barva=INK)
-
-# --- kapitoly ---
-KAP = [
-    dict(k="kontext", obr=("obrazky/kontext.webp", 300, 383), x=700, y=450, barva=ORANZ, nadpis="KONTEXT", sipka="M1300 780 Q1160 560 950 470",
-         ikona=[  # špendlík na mapě + hodiny
-             {"d": "M-60 40 c-50 -60 -50 -110 0 -110 c50 0 50 50 0 110 Z"},
-             {"d": kruh(-60, -35, 16), "barva": ORANZ},
-             {"d": kruh(70, -15, 50)},
-             {"d": "M70 -15 v-32 M70 -15 h24", "barva": ORANZ},
-         ],
-         radky=[("def", "Význam slov závisí na tom, kdo mluví, kde a kdy."),
-                ("def", "Tomuto jevu se říká deixe."),
-                ("psane", "„tady“, „my“, „už běžím“")], podtrh=(2, "deixe")),
-    dict(k="mluvni-akty", obr=("obrazky/mluvni-akty.webp", 380, 366), x=2500, y=450, barva=MODRA, nadpis="MLUVNÍ AKTY", sipka="M1900 780 Q2040 560 2250 470",
-         ikona=[  # bublina s vykřičníkem
-             {"d": bublina(0, 0, 220, 130, 1)},
-             {"d": "M0 -40 v45", "barva": MODRA}, {"d": kruh(0, 30, 6), "barva": MODRA},
-         ],
-         radky=[("def", "Mluvením také jednáme: slibujeme, prosíme, žádáme."),
-                ("psane", "„Slibuji, že přijdu.“"),
-                ("psane", "„Můžeš mi podat sůl?“")]),
-    dict(k="spoluprace", obr=("obrazky/podane-ruce.webp", 420, 197), x=2500, y=1380, barva=ZELENA, nadpis="SPOLUPRÁCE",
-         sipka="M2020 1110 Q2100 1260 2250 1330",
-         ikona=[  # seznam se čtyřmi zaškrtnutími (4 maximy)
-             *[{"d": f"M-80 {-60 + i * 40} l10 12 l20 -24", "barva": ZELENA} for i in range(4)],
-             *[{"d": f"M-35 {-60 + i * 40} h{120 - (i % 2) * 30}"} for i in range(4)],
-         ],
-         radky=[("def", "V rozhovoru se řídíme kooperačním principem."),
-                ("text", "Množství, pravdivost, relevance, způsob"),
-                ("def", "Co sdělíme nad rámec doslovného významu, je implikatura.")],
-         podtrh=(3, "implikatura")),
-    dict(k="zdvorilost", obr=("obrazky/srdce.webp", 300, 269), x=700, y=1380, barva=RUZOVA, nadpis="ZDVOŘILOST",
-         sipka="M1180 1110 Q1100 1260 950 1330",
-         ikona=[  # usměvavý obličej
-             {"d": kruh(0, 0, 75)},
-             {"d": kruh(-26, -20, 6)}, {"d": kruh(26, -20, 6)},
-             {"d": "M-35 20 Q0 55 35 20", "barva": RUZOVA},
-         ],
-         radky=[("def", "Stejnou prosbu můžeme vyjádřit různě."),
-                ("psane", "„Mohl byste mi napsat mail?“"),
-                ("def", "Patří sem i volba mezi tykáním a vykáním.")], podtrh=(3, "tykáním a vykáním")),
+# ============================== OBSAH (scénář) ==============================
+KAPITOLY = [
+    dict(k="mluvime", nadpis="JAK SPOLU MLUVÍME", barva=ORANZ,
+         a=dict(texty=[("tx", "Každé sdělení má obsahovou a vztahovou stránku."),
+                       ("def", "Obsah: co říkáme. Vztah: jak to máme brát a jaký k sobě máme vztah."),
+                       ("pr", "„No, to jsi dorazil brzo.“", "brzo"),
+                       ("def", "Marek to myslí ironicky, Ondra to vezme doslova.")],
+                obrazek="obrazky/pozde.webp"),
+         b=dict(texty=[("tx", "Působí i tón hlasu, mimika, gesta, pohled a vzdálenost."),
+                       ("def", "I mlčení nebo odvrácený pohled si ostatní mohou nějak vyložit."),
+                       ("lbl", "VŽDY ROZHODUJE SITUACE")],
+                obrazek="obrazky/odvraceny-pohled.webp"),
+         hlas_a="Když spolu mluvíme, nepředáváme si jen informace. Každé sdělení má stránku obsahovou, tedy co "
+                "říkáme, a stránku vztahovou, která napovídá, jak to máme brát a jaký k sobě máme vztah. Ondra přijde "
+                "pozdě a Marek prohodí: No, to jsi dorazil brzo. Ondra odpoví: Díky, spěchal jsem. Marek to myslel "
+                "ironicky, ale Ondra to vzal doslova. Obsah slyšel, vztahovou rovinu přeslechl.",
+         hlas_b="Vedle slov přitom působí i tón hlasu, mimika, gesta, pohled nebo vzdálenost mezi lidmi. Někdy "
+                "promluví i mlčení: když Ema na návrh jen odvrátí pohled, ostatní to mohou vyložit jako nesouhlas. "
+                "Může to ale znamenat i něco úplně jiného. Vždycky rozhoduje situace."),
+    dict(k="zamer", nadpis="ZÁMĚR MLUVČÍHO", barva=MODRA,
+         a=dict(texty=[("tx", "Mluvením nejen popisujeme svět, ale také jednáme."),
+                       ("pr", "„Slibuji, že zjistím ceny vlaku.“", "Slibuji"),
+                       ("def", "Co se doslova říká – co tím mluvčí zamýšlí – jak to zapůsobí."),
+                       ("lbl", "CO ŘÍKÁM × CO TÍM DĚLÁM")],
+                obrazek="obrazky/chat.webp"),
+         b=dict(texty=[("pr", "„Můžeš mi poslat odkaz?“"),
+                       ("def", "Gramaticky otázka, ve skutečnosti žádost."),
+                       ("pr", "„To je krásné počasí na výlet.“"),
+                       ("def", "Řečeno při lijáku: ironie."),
+                       ("tx", "Posluchač musí záměr odhadnout – a může se splést.")],
+                obrazek="obrazky/lijak.webp"),
+         hlas_a="Další otázka zní: co mluvčí svou větou dělá? Mluvením totiž nejen popisujeme svět, ale také jednáme. "
+                "Když Tereza řekne: Slibuji, že zjistím ceny vlaku, tím slib přímo dává. U každé výpovědi můžeme "
+                "rozlišit, co se doslova říká, co tím mluvčí zamýšlí a jak to na posluchače zapůsobí.",
+         hlas_b="Ondra napíše do skupiny: Můžeš mi poslat odkaz? Gramaticky je to otázka, ale ve skutečnosti žádost. "
+                "Nikdo mu neodpoví jen ano, můžu. A když Marek při lijáku utrousí: To je krásné počasí na výlet, je to "
+                "ironie. Při plánování zazní i varování: Pozor, poslední vlak jede v šest. Ozve se omluva i poděkování. "
+                "Posluchač musí záměr odhadnout, a někdy se splete."),
+    dict(k="perspektiva", nadpis="PERSPEKTIVA A STRATEGIE", barva=ZELENA,
+         a=dict(texty=[("tx", "Mluvčí volí slova podle toho, komu je řeč určena."),
+                       ("pr", "„Lidi, potřebuju odpověď do pátku.“"),
+                       ("pr", "„Paní učitelko, mohla byste nám schválit termín?“", "Paní učitelko"),
+                       ("pr", "„Mami, dáš mi pět stovek?“"),
+                       ("def", "Sebestylizace: jak se mluvčí sám představuje.")],
+                obrazek="obrazky/tri-role.webp", rozlozeni="pod"),
+         b=dict(texty=[("pr", "„jen pět set“ × „celých pět set“", "jen"),
+                       ("def", "Komunikační perspektiva: úhel pohledu, ze kterého o věci mluvíme."),
+                       ("tx", "Strategie: postup, kterým mluvčí míří k cíli."),
+                       ("def", "Získat souhlas, uklidnit spor, vyhnout se odpovědi. Záleží na cíli a způsobu.")],
+                obrazek="obrazky/cenovky.webp"),
+         hlas_a="V každém rozhovoru je někdo, kdo mluví, a někdo, komu je řeč určena. Oba mají své role a vztahy a podle "
+                "nich mluvčí volí slova. Tereza před třídou vystupuje jako organizátorka: Lidi, potřebuju od vás do pátku "
+                "odpověď. Paní učitelce řekne: Paní učitelko, mohla byste nám prosím schválit termín? A doma u večeře: "
+                "Mami, jedeme na výlet, dáš mi pět stovek? Tomu, jak se mluvčí sám představuje, se říká sebestylizace. "
+                "Mluvčí ale ztvárňuje i adresáta, třeba tím, jestli mu tyká, nebo vyká, a jak ho oslovuje.",
+         hlas_b="Důležitá je také komunikační perspektiva, tedy úhel pohledu, ze kterého o věci mluvíme. Výlet stojí "
+                "jen pět set zní jinak než výlet stojí celých pět set, přestože cena je stejná. A komunikační strategie "
+                "je postup, kterým mluvčí míří ke svému cíli: chce získat souhlas, uklidnit spor, nebo se vyhnout "
+                "odpovědi. Strategie sama o sobě není nic nečestného. Záleží na cíli a na způsobu."),
+    dict(k="presvedcovani", nadpis="PŘESVĚDČOVÁNÍ A ARGUMENTACE", barva=RUZOVA,
+         a=dict(texty=[("tx", "Přesvědčování: ovlivnit rozhodnutí, ale tak, aby se druzí rozhodli sami."),
+                       ("def", "Argumentace: uvádím důvody."),
+                       ("pr", "„Navrhuju Olomouc, protože tam můžeme do muzea a vlak jede přímo.“", "protože")],
+                obrazek="obrazky/mapa-olomouc.webp"),
+         b=dict(texty=[("pr", "„A kolik stojí jízdenka?“"),
+                       ("tx", "Dobrý argument souvisí s tvrzením a dá se ověřit."),
+                       ("lbl", "HLASITOST NENÍ DŮKAZ"),
+                       ("def", "Chybné argumenty: citové vydírání, falešná autorita, urážka.")],
+                obrazek="obrazky/vahy.webp"),
+         hlas_a="Teď se rozhoduje, kam se pojede. Ondra se snaží ostatní přesvědčit, tedy ovlivnit, jak se rozhodnou, "
+                "ale tak, aby se rozhodli sami a dobrovolně. Pomáhá si argumentací, to znamená, že uvádí důvody: "
+                "Navrhuju Olomouc, protože tam můžeme do muzea a vlak jede přímo.",
+         hlas_b="Ema se zeptá: A kolik stojí jízdenka? A jak dlouho jede vlak? A dělá dobře. Dobrý argument souvisí s tím, "
+                "co tvrdíme, a dá se ověřit: cena, čas jízdy, otevírací doba. To, že někdo mluví nahlas nebo velmi "
+                "sebejistě, ještě nic nedokazuje. Chybné jsou naopak argumenty, které místo důvodů nabízejí citové "
+                "vydírání, falešnou autoritu nebo urážku."),
+    dict(k="manipulace", nadpis="MANIPULACE A ASERTIVITA", barva=FIALOVA,
+         a=dict(texty=[("pr", "„Jestli s námi nepojedeš, všem zkazíš výlet.“", "všem zkazíš výlet"),
+                       ("tx", "Manipulace: skrytý nátlak místo důvodů."),
+                       ("def", "Přesvědčování dává důvody a nechává prostor k rozhodnutí. Manipulace ten prostor bere."),
+                       ("def", "Obrana: manipulaci poznat, pak se doptat, nevšímat si jí, nebo reagovat asertivně.")],
+                obrazek="obrazky/marek-natlak.webp"),
+         b=dict(texty=[("lbl", "AGRESE"), ("pr", "„Ty jsi ale sobec!“"),
+                       ("lbl", "PASIVITA"), ("pr", "„No… tak dobře, jak chceš.“"),
+                       ("lbl", "ASERTIVITA"), ("pr", "„Ráda pojedu, ale pojďme porovnat možnosti.“", "porovnat možnosti")],
+                obrazek="obrazky/tri-odpovedi.webp"),
+         hlas_a="Marek chce jet jinam a sáhne po jiné zbrani: Jestli s námi nepojedeš, všem zkazíš výlet. Tohle není "
+                "argument. Neříká nic o tom, které místo je lepší, jen tlačí na pocit viny. To je manipulace. Mluvčí "
+                "skrývá svůj záměr a snaží se druhého ovlivnit, často i proti jeho zájmu. Přesvědčování dává důvody a "
+                "nechává prostor k rozhodnutí. Manipulace ten prostor bere. Jak se bránit? Nejdřív manipulaci poznat. "
+                "Pak se lze doptat, nevšímat si jí, nebo reagovat asertivně.",
+         hlas_b="Asertivita znamená prosadit svůj názor přiměřeně a bez útoku na druhé. Ema řekne: Ráda pojedu, ale "
+                "nechci, abys rozhodoval za všechny. Pojďme porovnat možnosti. Srovnejte to s agresivní odpovědí: Ty jsi "
+                "ale sobec! Nebo s pasivní: No, tak dobře, jak chceš. Jen asertivní odpověď jasně říká, co Ema chce, a "
+                "přitom nikoho neuráží."),
+    dict(k="presupozice", nadpis="PRESUPOZICE", barva=CERVENA,
+         a=dict(texty=[("pr", "„Kdy konečně přestaneš měnit místo výletu?“", "přestaneš"),
+                       ("tx", "Presupozice: skrytý předpoklad, který věta podává jako samozřejmý."),
+                       ("def", "Tady: že Ondra místo už několikrát měnil.")],
+                obrazek="obrazky/krabice.webp"),
+         b=dict(texty=[("def", "Test: předpoklad platí, i když větu popřeme."),
+                       ("pr", "„Nepřestal jsi měnit místo.“"),
+                       ("def", "Spouštějí ji slova jako „přestat“ nebo „znovu“."),
+                       ("pr", "„Místo jsem změnil jen jednou.“", "jen jednou"),
+                       ("tx", "Předpoklad lze vytáhnout na světlo a odmítnout.")]),
+         hlas_a="Marek to nevzdá a zeptá se Ondry: Kdy konečně přestaneš měnit místo výletu? Na takovou otázku se nedá "
+                "dobře odpovědět, protože v sobě nese skrytý předpoklad: že Ondra místo už několikrát měnil. Takovému "
+                "předpokladu se říká presupozice. Je to něco, co věta podává jako samozřejmé, aniž to řekne přímo.",
+         hlas_b="Poznáte ji tak, že platí, i když větu popřeme. Nepřestal jsi měnit místo pořád předpokládá, že jsi ho "
+                "měnil. Presupozice často spouštějí určitá slova, třeba přestat nebo znovu. Ondra se může ohradit: Místo "
+                "jsem změnil jen jednou. Tím skrytý předpoklad vytáhne na světlo a může ho odmítnout."),
+    dict(k="deixe", nadpis="REFERENCE A DEIXE", barva=TYRKYS,
+         a=dict(texty=[("tx", "Reference: slovy odkazujeme na věci, lidi a místa."),
+                       ("def", "„Ten autobus“ funguje, jen když posluchač pozná, který autobus."),
+                       ("pr", "„Sejdeme se tady zítra v osm.“", "tady zítra"),
+                       ("def", "Deixe: význam slov jako já, tady, zítra se mění podle toho, kdo, kde a kdy mluví.")],
+                obrazek="obrazky/kalendar-hodiny.webp"),
+         b=dict(texty=[("def", "Středem deixe bývá mluvčí. Patří sem i tykání, vykání a oslovení."),
+                       ("pr", "„Tam se sejdeme.“", "Tam"),
+                       ("tx", "Ondra čeká u nádraží, Ema u školy. Kde tedy?")],
+                obrazek="obrazky/dve-mista.webp", rozlozeni="pod"),
+         hlas_a="Poslední zprávy ve skupině. Když řekneme ten autobus, odkazujeme na konkrétní věc ve světě. Tomu se říká "
+                "reference. Funguje ale jen tehdy, když posluchač pozná, o který autobus jde. Tereza napíše: Sejdeme se "
+                "tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se "
+                "jim deiktické výrazy.",
+         hlas_b="Jejich středem bývá mluvčí. Tady je místo, kde stojí Tereza, zítra je den po tom, kdy zprávu píše. Kdo "
+                "si ji přečte až druhý den, přijde o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, "
+                "vykání nebo oslovení pane řediteli. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra "
+                "čeká u nádraží, Ema u školy. Kde tedy?"),
 ]
 
-for c in KAP:
+HLAS_UVOD_A = ("Představte si třídu, která plánuje společný školní výlet. Tereza, Ondra, Marek a Ema sedí v lavicích a "
+               "otevřeným oknem dovnitř fouká. Tereza řekne: Je tu zima. Je to jen poznámka o teplotě? Nebo tím Tereza "
+               "vlastně prosí, ať někdo okno zavře?")
+HLAS_UVOD_B = ("Slova jsou pořád stejná, ale co znamenají, záleží na situaci. A právě tím se zabývá pragmatika. Zkoumá "
+               "jazyk v užívání: kdo mluví, komu, kde a kdy, čeho chce dosáhnout a jak mu rozumí posluchač. Věta je to, "
+               "co je napsané na papíře. Výpověď je táž věta ve chvíli, kdy ji někdo opravdu řekne, v konkrétní situaci "
+               "a s konkrétním záměrem.")
+HLAS_ZAVER_A = ("Vraťme se do třídy, kde Tereza řekla: Je tu zima. Teď už víme, že taková věta může popisovat počasí, "
+                "být prosbou, nebo třeba ironickou poznámkou. Rozhoduje situace, vztah mezi mluvčími a jejich záměr.")
+HLAS_ZAVER_B = ("Pragmatika nám pomáhá rozumět nejen slovům, ale i tomu, co jimi lidé dělají a jak spolu význam "
+                "vytvářejí. Až příště uslyšíte nějakou větu, zkuste si všimnout nejen toho, co říká, ale také kdo ji "
+                "říká, komu, kdy a proč.")
+
+# ============================== ROZVRŽENÍ ==============================
+CX, CY = 3200, 2400
+DX, DY = 2050, 1900
+SLOTY = [(-1, -1), (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0)]   # po směru hodin, poslední = závěr
+
+
+def hlas(hid, text):
+    HLAS[hid] = text.strip()
+    return hid
+
+
+# --- střed: úvod ---
+ow, oh = velikost_obrazku("obrazky/trida-okno.webp", 680, 680)
+uvod_a = [add(id="uvod-obr", typ="obrazek", soubor="obrazky/trida-okno.webp", x=CX, y=CY - 440, sirka=ow, vyska=oh),
+          add(id="nadpis", typ="ramecek", text="PRAGMATIKA ČEŠTINY", x=CX, y=CY + 10, sirka=1260, vyska=170, vel=100,
+              barva=INK, tloustka=5),
+          add(id="podnadpis", typ="text", text="Jak jazyk užíváme v kontextu", x=CX, y=CY + 150, pismo="text", vel=44,
+              barva=INK)]
+uvod_b = [add(id="uvod-zima", typ="text", text="„Je tu zima.“", x=CX, y=CY + 300, pismo="psane", vel=76, barva=ORANZ),
+          add(id="uvod-s1", typ="sipka", d=f"M{CX - 150} {CY + 330} Q{CX - 300} {CY + 350} {CX - 400} {CY + 400}",
+              tloustka=6, barva=INK),
+          add(id="uvod-s2", typ="sipka", d=f"M{CX + 150} {CY + 330} Q{CX + 300} {CY + 350} {CX + 400} {CY + 400}",
+              tloustka=6, barva=INK),
+          add(id="uvod-l1", typ="text", text="konstatování?", x=CX - 480, y=CY + 470, pismo="text", vel=44, barva=INK),
+          add(id="uvod-l2", typ="text", text="prosba?", x=CX + 480, y=CY + 470, pismo="text", vel=44, barva=INK),
+          add(id="uvod-veta", typ="text", text="VĚTA = co je napsáno", x=CX, y=CY + 590, pismo="nadpis", vel=46, barva=ORANZ),
+          add(id="uvod-vyp", typ="text", text="VÝPOVĚĎ = věta řečená v konkrétní situaci", x=CX, y=CY + 665, pismo="nadpis",
+              vel=46, barva=ORANZ)]
+uvod_b.append(add(id="uvod-vyp-podtrh", typ="podtrzeni", k="uvod-vyp", cast="v konkrétní situaci", barva=ORANZ))
+STRED_BOX = (CX - 700, CY - 440 - oh / 2, CX + 700, CY + 700)
+zabery.append({"id": "uvod", "hlas": hlas("00a-uvod", HLAS_UVOD_A), "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 190)),
+               "prvky": uvod_a})
+zabery.append({"id": "uvod-2", "hlas": hlas("00b-uvod", HLAS_UVOD_B), "kamera": kam_box((CX - 650, CY - 40, CX + 650, CY + 710)),
+               "prvky": uvod_b})
+
+
+def sipka_mezi(pid, a, b):
+    """Zakřivená šipka od okraje boxu a k okraji boxu b."""
+    acx, acy = (a[0] + a[2]) / 2, (a[1] + a[3]) / 2
+    bcx, bcy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    dx, dy = bcx - acx, bcy - acy
+    L = math.hypot(dx, dy)
+    ux, uy = dx / L, dy / L
+
+    def kraj(box, cx, cy, sx, sy):
+        t = min(abs((box[2] - cx) / sx) if sx else 9e9, abs((box[3] - cy) / sy) if sy else 9e9)
+        return cx + sx * t, cy + sy * t
+
+    sx, sy = kraj(a, acx, acy, ux, uy)
+    ex, ey = kraj(b, bcx, bcy, -ux, -uy)
+    sx, sy, ex, ey = sx + ux * 50, sy + uy * 50, ex - ux * 70, ey - uy * 70
+    mx, my = (sx + ex) / 2 - uy * 70, (sy + ey) / 2 + ux * 70
+    return add(id=pid, typ="sipka", d=f"M{sx:.0f} {sy:.0f} Q{mx:.0f} {my:.0f} {ex:.0f} {ey:.0f}", tloustka=12, barva=INK)
+
+
+boxy = [STRED_BOX]
+for n, c in enumerate(KAPITOLY, 1):
+    gx, gy = SLOTY[n - 1]
+    x0, y0 = CX + gx * DX, CY + gy * DY - 600
     k = c["k"]
-    add(id=f"{k}-sipka", typ="sipka", d=c["sipka"], tloustka=10, barva=INK)
-    sirka = round(len(c["nadpis"]) * 34 + 110)
-    add(id=f"{k}-pruh", typ="ramecek", text=c["nadpis"], x=c["x"], y=c["y"], sirka=sirka, vyska=100, vel=54,
-        barva=c["barva"], tloustka=4)
-    y = c["y"] + 105
-    for i, (pismo, t) in enumerate(c["radky"]):
-        vel = {"def": 34, "text": 48, "psane": 60}[pismo]
-        y += vel * 1.35
-        add(id=f"{k}-r{i + 1}", typ="text", text=t, x=c["x"], y=round(y),
-            pismo="text" if pismo == "def" else pismo, vel=vel, barva=c["barva"] if pismo == "psane" else INK)
-        y += 20 if pismo == "def" else 10
-    f, w, h = c["obr"]
-    c["dole"] = round(y + 40 + h)
-    add(id=f"{k}-obr", typ="obrazek", soubor=f, x=c["x"], y=round(y + 40 + h / 2), sirka=w, vyska=h)
-    if c.get("podtrh"):
-        r, slova = c["podtrh"]
-        add(id=f"{k}-podtrh", typ="podtrzeni", k=f"{k}-r{r}", cast=slova, barva=c["barva"])
+    nad = add(id=f"{k}-nadpis", typ="ramecek", text=c["nadpis"], x=x0, y=y0,
+              sirka=round(len(c["nadpis"]) * 54 * 0.66 + 120), vyska=100, vel=54, barva=c["barva"], tloustka=4)
+    a_ids, a_spodek, a_box = polovina(f"{k}-a", x0, y0 + 60, c["barva"], c["a"]["texty"], c["a"].get("obrazek"),
+                                      c["a"].get("rozlozeni", "vedle"))
+    b_ids, b_spodek, b_box = polovina(f"{k}-b", x0, a_spodek + 60, c["barva"], c["b"]["texty"], c["b"].get("obrazek"),
+                                      c["b"].get("rozlozeni", "vedle"))
+    box = (min(a_box[0], b_box[0]), y0 - 60, max(a_box[2], b_box[2]), b_spodek + 30)
+    boxy.append(box)
+    s = sipka_mezi(f"{k}-sipka", STRED_BOX, box)
+    a_box = (a_box[0], y0 - 70, a_box[2], a_box[3])
+    zabery.append({"id": f"{k}-sipka", "kamera": kam_box((min(STRED_BOX[0], box[0]), min(STRED_BOX[1], box[1]),
+                                                          max(STRED_BOX[2], box[2]), max(STRED_BOX[3], box[3])), okraj=1.05),
+                   "prvky": [s], "pauza": 0.3})
+    zabery.append({"id": k, "hlas": hlas(f"{n:02d}a-{k}", c["hlas_a"]), "kamera": kam_box(a_box), "prvky": [nad] + a_ids})
+    zabery.append({"id": f"{k}-2", "hlas": hlas(f"{n:02d}b-{k}", c["hlas_b"]), "kamera": kam_box(b_box, nahore=True), "prvky": b_ids})
 
-# --- závěr ---
-add(id="podtrzeni", typ="podtrzeni", k="podnadpis", cast="v kontextu", barva=ORANZ)
-add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=4000, y=820, pismo="nadpis", vel=96, barva=INK)
-add(id="konec-zdroj", typ="text", text="Zdroj: Pragmatika, studijní příručka (FF UK, Karolinum 2014)", x=4000, y=920, pismo="text", vel=34, barva=INK)
-add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=4000, y=990, pismo="text", vel=46, barva=ORANZ)
-add(id="konec-kk", typ="text", text="KK", x=4000, y=1120, pismo="podpis", vel=90, barva=INK)
+# --- závěr: návrat do třídy, pak poslední pole mapy ---
+zabery.append({"id": "zaver", "hlas": hlas("08a-zaver", HLAS_ZAVER_A),
+               "kamera": kam_box((CX - 650, CY - 800, CX + 650, CY + 720)),
+               "prvky": [add(id="zaver-podtrh", typ="podtrzeni", k="uvod-zima", cast="zima", barva=ORANZ)]})
+gx, gy = SLOTY[7]
+zx, zy = CX + gx * DX, CY + gy * DY
+zaver = [add(id="zaver-nadpis", typ="ramecek", text="CO SI ODNÉST", x=zx, y=zy - 380, sirka=600, vyska=100, vel=54,
+             barva=HNEDA, tloustka=4)]
+for i, (slovo, barva) in enumerate([("KDO?", ORANZ), ("KOMU?", MODRA), ("KDY?", ZELENA), ("PROČ?", RUZOVA)]):
+    zaver.append(add(id=f"zaver-{i + 1}", typ="text", text=slovo, x=zx - 330 + (i % 2) * 660, y=zy - 140 + (i // 2) * 170,
+                     pismo="nadpis", vel=110, barva=barva))
+zaver.append(add(id="zaver-veta", typ="text", text="Všímejte si nejen toho, co věta říká,", x=zx, y=zy + 230,
+                 pismo="text", vel=44, barva=INK))
+zaver.append(add(id="zaver-veta2", typ="text", text="ale i kdo ji říká, komu, kdy a proč.", x=zx, y=zy + 295,
+                 pismo="text", vel=44, barva=INK))
+zbox = (zx - 650, zy - 450, zx + 650, zy + 340)
+zaver.insert(0, sipka_mezi("zaver-sipka", STRED_BOX, zbox))
+zabery.append({"id": "zaver-2", "hlas": hlas("08b-zaver", HLAS_ZAVER_B), "kamera": kam_box(zbox), "prvky": zaver})
 
+boxy.append(zbox)
+mx0, my0 = min(b[0] for b in boxy), min(b[1] for b in boxy)
+mx1, my1 = max(b[2] for b in boxy), max(b[3] for b in boxy)
+zabery.append({"id": "prehled", "kamera": kam_box((mx0, my0, mx1, my1), okraj=1.03), "prvky": [], "pauza": 4})
 
-def kam(cx, cy, w):
-    return {"x": round(cx - w / 2), "y": round(cy - w * 9 / 32), "w": w}
+# --- poděkování ---
+KX = mx1 + 1600
+konec = [add(id="konec-diky", typ="text", text="Děkuji za pozornost", x=KX, y=CY - 120, pismo="nadpis", vel=96, barva=INK),
+         add(id="konec-zdroj", typ="text", text="Zdroj: Lucie Saicová Římalová, Pragmatika (Karolinum, 2014)", x=KX,
+             y=CY - 20, pismo="text", vel=34, barva=INK),
+         add(id="konec-yt", typ="text", text="další videa: youtube.com/kopeckyk", x=KX, y=CY + 60, pismo="text", vel=46,
+             barva=ORANZ),
+         add(id="konec-kk", typ="text", text="KK", x=KX, y=CY + 220, pismo="podpis", vel=90, barva=INK)]
+zabery.append({"id": "konec", "kamera": kam(KX, CY + 40, 1500), "prvky": konec, "pauza": 3})
 
-
-PREHLED = {"x": 300, "y": 120, "w": 2600}
-zabery = [{"id": "uvod", "hlas": "00-uvod", "kamera": kam(1600, 785, 1560), "prvky": ["uvod-obr", "nadpis", "podnadpis"]}]
-for i, c in enumerate(KAP, 1):
-    k = c["k"]
-    zabery.append({"id": f"{k}-sipka", "kamera": PREHLED, "prvky": [f"{k}-sipka"], "pauza": 0.3})
-    hore, dole = c["y"] - 60, c["dole"] + 40
-    zabery.append({"id": k, "hlas": f"0{i}-{k}", "kamera": kam(c["x"], (hore + dole) / 2, max(1250, round((dole - hore) * 16 / 9))),
-                   "prvky": [f"{k}-pruh"] + [f"{k}-r{j + 1}" for j in range(len(c["radky"]))]
-                   + ([f"{k}-podtrh"] if c.get("podtrh") else []) + [f"{k}-obr"]})
-zabery.append({"id": "prehled", "hlas": "05-zaver", "kamera": {"x": -300, "y": 10, "w": 3800}, "prvky": ["podtrzeni"]})
-zabery.append({"id": "konec", "kamera": kam(4000, 960, 1250), "prvky": ["konec-diky", "konec-zdroj", "konec-yt", "konec-kk"], "pauza": 3})
+# --- zápis ---
+hd = DIR / "hlas"
+hd.mkdir(exist_ok=True)
+for hid, text in HLAS.items():
+    (hd / f"{hid}.txt").write_text(text + "\n", encoding="utf-8")
 
 scena = {
     "nazev": "Pragmatika češtiny",
@@ -146,10 +386,12 @@ scena = {
     "ruka": "pero2",
     "velikost_ruky": 0.54,
     "chveni_ruky": 1.0,
+    "hudba": {"soubor": "exploring-the-unknown.mp3", "hlasitost": 0.25, "pod_hlasem": 0.11},
     "odkaz": "www.kopeckykamil.cz",
     "prejezd": 1.0,
     "prvky": prvky,
     "zabery": zabery,
 }
-Path(__file__).with_name("scena.json").write_text(json.dumps(scena, ensure_ascii=False, indent=1), encoding="utf-8")
-print(len(prvky), "prvků,", len(zabery), "záběrů")
+(DIR / "scena.json").write_text(json.dumps(scena, ensure_ascii=False, indent=1), encoding="utf-8")
+slov = sum(len(t.split()) for t in HLAS.values())
+print(f"{len(prvky)} prvků, {len(zabery)} záběrů, {slov} slov hlasu (~{slov * 0.42 / 60:.1f} min)")

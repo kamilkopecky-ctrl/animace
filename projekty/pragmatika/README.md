@@ -1,14 +1,21 @@
 # Pragmatika češtiny
 
-- **Stav:** první návrh – scénář, hlas a plátno hotové, čeká na úpravy v editoru a odsouhlasení náhledu.
-- **Zdroj obsahu:** Pragmatika, studijní příručka (Karolinum 2014), https://ucjtk.ff.cuni.cz/wp-content/uploads/sites/57/2015/11/pragmatika.pdf
+- **Stav:** rozpracováno – rozšířená verze (cca 9–10 min podle odhadu editoru), čeká na Kamilovy úpravy plátna
+  a schválení; **hlas zatím nenamluven** (namluvit až po schválení, 18 úseků v `hlas/`).
+- **Zdroj obsahu:** Lucie Saicová Římalová, Pragmatika (Karolinum 2014),
+  https://ucjtk.ff.cuni.cz/wp-content/uploads/sites/57/2015/11/pragmatika.pdf
+- **Zadání (Kamil, 3. 12.):** dějová nit = třída plánuje školní výlet (Tereza, Ondra, Marek, Ema, paní učitelka);
+  osnova: úvod („Je tu zima“), jak spolu mluvíme, záměr mluvčího, perspektiva a strategie, přesvědčování
+  a argumentace, manipulace a asertivita, presupozice, reference a deixe, závěr.
 - **Náhled:** https://claude.ai/artifact/TvPSTGDADjMkTEiNFJmdGp
-- **Délka:** cca 88 s hlasu (úvod, 4 kapitoly: kontext, mluvní akty, spolupráce, zdvořilost; přehled, poděkování)
+- **Rozvržení:** mřížka 3 × 3 – uprostřed úvod, kolem 7 kapitol a „Co si odnést“; každá kapitola má dva záběry
+  (A, B) a dva úseky hlasu (`NNa-…`, `NNb-…`).
 
 | Soubor | Co to je |
 |---|---|
-| `navrh.py` | první návrh plátna → `scena.json` |
+| `navrh.py` | návrh plátna a texty hlasu → `scena.json` + `hlas/*.txt` |
 | `scena.json` | scéna pro editor a přehrávač |
-| `hlas/` | texty k namluvení, MP3 a časy znaků z ElevenLabs |
-| `obrazky/` | komiksové obrázky z Drive (složka animace, `pragmatika-*.png`), oříznuté a zmenšené do WebP: uvod, kontext, mluvni-akty, podane-ruce (spolupráce), srdce (zdvořilost) |
+| `TEXTY.md` | přehled textů po záběrech |
+| `hlas/` | texty k namluvení (18 úseků) |
+| `obrazky/` | 14 komiksových obrázků z Drive (`pragmatika-*.png`), oříznuté do WebP, + tahy ruky `.tahy.json` |
 | `video/` | hotové MP4 (zatím žádné) |
