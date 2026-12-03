@@ -34,7 +34,8 @@ def synth(text, key, voice, model):
     body = json.dumps({
         "text": text,
         "model_id": model,
-        "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+        "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITY") or 0.35), "similarity_boost": 0.75,
+                           "style": float(os.environ.get("ELEVENLABS_STYLE") or 0.4), "use_speaker_boost": True},
     }).encode()
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
