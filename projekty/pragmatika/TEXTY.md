@@ -179,17 +179,30 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - podtrženo: „všem zkazíš výlet“
 - Manipulace: skrytý nátlak  _(text)_
 - místo důvodů.  _(text)_
-- Přesvědčování dává důvody a  _(text)_
-- nechává prostor k rozhodnutí.  _(text)_
-- Manipulace ten prostor bere.  _(text)_
-- Obrana: manipulaci poznat, pak  _(text)_
-- se doptat, nevšímat si jí, nebo  _(text)_
-- reagovat asertivně.  _(text)_
+- Přesvědčování hraje otevřeně:  _(text)_
+- druhý se rozhodne sám.  _(text)_
+- Manipulace mu volbu bere.  _(text)_
 
 **Hlas** (`hlas/05a-manipulace.txt`):
-> Marek chce jet jinam a sáhne po jiné zbrani: Jestli s námi nepojedeš, všem zkazíš výlet. Tohle není argument. Neříká nic o tom, které místo je lepší, jen tlačí na pocit viny. To je manipulace. Mluvčí skrývá svůj záměr a snaží se druhého ovlivnit, často i proti jeho zájmu. Přesvědčování dává důvody a nechává prostor k rozhodnutí. Manipulace ten prostor bere. Jak se bránit? Nejdřív manipulaci poznat. Pak se lze doptat, nevšímat si jí, nebo reagovat asertivně.
+> Marek chce jet jinam a sáhne po jiné zbrani: Jestli s námi nepojedeš, všem zkazíš výlet. Tohle není argument. Neříká nic o tom, které místo je lepší, jen tlačí na pocit viny. To je manipulace. Mluvčí skrývá svůj záměr a snaží se druhého ovlivnit, často i proti jeho zájmu. Přesvědčování hraje otevřeně: druhý ví, o co jde, a rozhodne se sám. Manipulace mu tuhle volbu bere.
 
-## 18. manipulace-2
+## 18. manipulace-1b
+**Na obrazovce:**
+- JAK SE BRÁNIT MANIPULACI?  _(text)_
+- Nejdřív manipulaci poznat.  _(text)_
+- podtrženo: „poznat“
+- Pak máme na výběr:  _(text)_
+- – doptat se, co je podstatné  _(text)_
+- podtrženo: „doptat se“
+- – nevšímat si jí  _(text)_
+- podtrženo: „nevšímat si“
+- – odpovědět asertivně  _(text)_
+- podtrženo: „asertivně“
+
+**Hlas** (`hlas/05a2-manipulace.txt`):
+> Jak se tedy manipulaci bránit? Nejdřív ji musíme poznat. Pak máme na výběr: můžeme se doptat a oddělit podstatné od nepodstatného, můžeme si jí nevšímat, nebo můžeme odpovědět asertivně. Jak taková odpověď zní, ukáže Ema.
+
+## 19. manipulace-2
 **Na obrazovce:**
 - AGRESE  _(text)_
 - „Ty jsi ale sobec!“  _(psací písmo)_
@@ -204,11 +217,11 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/05b-manipulace.txt`):
 > Asertivita znamená prosadit svůj názor přiměřeně a bez útoku na druhé. Ema řekne: Ráda pojedu, ale nechci, abys rozhodoval za všechny. Pojďme porovnat možnosti. Srovnejte to s agresivní odpovědí: Ty jsi ale sobec! Nebo s pasivní: No, tak dobře, jak chceš. Jen asertivní odpověď jasně říká, co Ema chce, a přitom nikoho neuráží.
 
-## 19. presupozice-sipka
+## 20. presupozice-sipka
 **Na obrazovce:**
 - (bez textu)
 
-## 20. presupozice
+## 21. presupozice
 **Na obrazovce:**
 - PRESUPOZICE  _(nadpis v rámečku)_
 - „Kdy konečně přestaneš  _(psací písmo)_
@@ -223,7 +236,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/06a-presupozice.txt`):
 > Marek to nevzdá a zeptá se Ondry: Kdy konečně přestaneš měnit místo výletu? Na takovou otázku se nedá dobře odpovědět, protože v sobě nese skrytý předpoklad: že Ondra místo už několikrát měnil. Takovému předpokladu se říká presupozice. Je to něco, co věta podává jako samozřejmé, aniž to řekne přímo.
 
-## 21. presupozice-2
+## 22. presupozice-2
 **Na obrazovce:**
 - Test: předpoklad platí, i když větu  _(text)_
 - popřeme.  _(text)_
@@ -238,11 +251,11 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/06b-presupozice.txt`):
 > Poznáte ji tak, že platí, i když větu popřeme. Nepřestal jsi měnit místo pořád předpokládá, že jsi ho měnil. Presupozice často spouštějí určitá slova, třeba přestat nebo znovu. Ondra se může ohradit: Místo jsem změnil jen jednou. Tím skrytý předpoklad vytáhne na světlo a může ho odmítnout.
 
-## 22. deixe-sipka
+## 23. deixe-sipka
 **Na obrazovce:**
 - (bez textu)
 
-## 23. deixe
+## 24. deixe
 **Na obrazovce:**
 - REFERENCE A DEIXE  _(nadpis v rámečku)_
 - Reference: slovy odkazujeme  _(text)_
@@ -259,7 +272,7 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/07a-deixe.txt`):
 > Poslední zprávy ve skupině. Když řekneme ten autobus, odkazujeme na konkrétní věc ve světě. Tomu se říká reference. Funguje ale jen tehdy, když posluchač pozná, o který autobus jde. Tereza napíše: Sejdeme se tady zítra v osm. Slova jako já, tady nebo zítra mění význam podle toho, kdo, kde a kdy mluví. Říká se jim deiktické výrazy.
 
-## 24. deixe-2
+## 25. deixe-2
 **Na obrazovce:**
 - Středem deixe bývá mluvčí. Patří sem i  _(text)_
 - tykání, vykání a oslovení.  _(text)_
@@ -271,14 +284,14 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/07b-deixe.txt`):
 > Jejich středem bývá mluvčí. Tady je místo, kde stojí Tereza, zítra je den po tom, kdy zprávu píše. Kdo si ji přečte až druhý den, přijde o den později. Do deixe patří i to, jak vyjadřujeme vztahy: tykání, vykání nebo oslovení pane řediteli. A k nedorozumění stačí málo. Marek napíše: Tam se sejdeme. Ondra čeká u nádraží, Ema u školy. Kde tedy?
 
-## 25. zaver
+## 26. zaver
 **Na obrazovce:**
 - podtrženo: „zima“
 
 **Hlas** (`hlas/08a-zaver.txt`):
 > Vraťme se do třídy, kde Tereza řekla: Je tu zima. Teď už víme, že taková věta může popisovat počasí, být prosbou, nebo třeba ironickou poznámkou. Rozhoduje situace, vztah mezi mluvčími a jejich záměr.
 
-## 26. zaver-2
+## 27. zaver-2
 **Na obrazovce:**
 - CO SI ODNÉST  _(nadpis v rámečku)_
 - KDO?  _(text)_
@@ -291,11 +304,11 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 **Hlas** (`hlas/08b-zaver.txt`):
 > Pragmatika nám pomáhá rozumět nejen slovům, ale i tomu, co jimi lidé dělají a jak spolu význam vytvářejí. Až příště uslyšíte nějakou větu, zkuste si všimnout nejen toho, co říká, ale také kdo ji říká, komu, kdy a proč.
 
-## 27. prehled
+## 28. prehled
 **Na obrazovce:**
 - (bez textu)
 
-## 28. konec
+## 29. konec
 **Na obrazovce:**
 - Děkuji za pozornost  _(text)_
 - Zdroj: Lucie Saicová Římalová, Pragmatika (Karolinum, 2014)  _(text)_
@@ -303,4 +316,4 @@ Vygenerováno ze `scena.json` a `hlas/*.txt` (needitovat ručně, upravuje se sc
 - KK  _(text)_
 
 ---
-Celkem slov na obrazovce: 493, v mluveném slově: 1025.
+Celkem slov na obrazovce: 504, v mluveném slově: 1049.

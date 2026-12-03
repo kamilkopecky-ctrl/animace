@@ -211,18 +211,26 @@ KAPITOLY = [
     dict(k="manipulace", nadpis="MANIPULACE A ASERTIVITA", barva=FIALOVA,
          a=dict(texty=[("pr", "„Jestli s námi nepojedeš, všem zkazíš výlet.“", "všem zkazíš výlet"),
                        ("tx", "Manipulace: skrytý nátlak místo důvodů."),
-                       ("def", "Přesvědčování dává důvody a nechává prostor k rozhodnutí. Manipulace ten prostor bere."),
-                       ("def", "Obrana: manipulaci poznat, pak se doptat, nevšímat si jí, nebo reagovat asertivně.")],
+                       ("def", "Přesvědčování hraje otevřeně: druhý se rozhodne sám. Manipulace mu volbu bere.")],
                 obrazek="obrazky/marek-natlak.webp"),
+         a2=dict(texty=[("lbl", "JAK SE BRÁNIT MANIPULACI?"),
+                        ("tx", "Nejdřív manipulaci poznat.", "poznat"),
+                        ("def", "Pak máme na výběr:"),
+                        ("tx", "– doptat se, co je podstatné", "doptat se"),
+                        ("tx", "– nevšímat si jí", "nevšímat si"),
+                        ("tx", "– odpovědět asertivně", "asertivně")],
+                 rozlozeni="pod"),
          b=dict(texty=[("lbl", "AGRESE"), ("pr", "„Ty jsi ale sobec!“"),
                        ("lbl", "PASIVITA"), ("pr", "„No… tak dobře, jak chceš.“"),
                        ("lbl", "ASERTIVITA"), ("pr", "„Ráda pojedu, ale pojďme porovnat možnosti.“", "porovnat možnosti")],
                 obrazek="obrazky/tri-odpovedi.webp"),
          hlas_a="Marek chce jet jinam a sáhne po jiné zbrani: Jestli s námi nepojedeš, všem zkazíš výlet. Tohle není "
                 "argument. Neříká nic o tom, které místo je lepší, jen tlačí na pocit viny. To je manipulace. Mluvčí "
-                "skrývá svůj záměr a snaží se druhého ovlivnit, často i proti jeho zájmu. Přesvědčování dává důvody a "
-                "nechává prostor k rozhodnutí. Manipulace ten prostor bere. Jak se bránit? Nejdřív manipulaci poznat. "
-                "Pak se lze doptat, nevšímat si jí, nebo reagovat asertivně.",
+                "skrývá svůj záměr a snaží se druhého ovlivnit, často i proti jeho zájmu. Přesvědčování hraje otevřeně: "
+                "druhý ví, o co jde, a rozhodne se sám. Manipulace mu tuhle volbu bere.",
+         hlas_a2="Jak se tedy manipulaci bránit? Nejdřív ji musíme poznat. Pak máme na výběr: můžeme se doptat a oddělit "
+                 "podstatné od nepodstatného, můžeme si jí nevšímat, nebo můžeme odpovědět asertivně. Jak taková "
+                 "odpověď zní, ukáže Ema.",
          hlas_b="Asertivita znamená prosadit svůj názor přiměřeně a bez útoku na druhé. Ema řekne: Ráda pojedu, ale "
                 "nechci, abys rozhodoval za všechny. Pojďme porovnat možnosti. Srovnejte to s agresivní odpovědí: Ty jsi "
                 "ale sobec! Nebo s pasivní: No, tak dobře, jak chceš. Jen asertivní odpověď jasně říká, co Ema chce, a "

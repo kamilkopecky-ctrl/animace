@@ -1101,7 +1101,7 @@
   {
    "id": "manipulace-a-t3",
    "typ": "text",
-   "text": "Přesvědčování dává důvody a",
+   "text": "Přesvědčování hraje otevřeně:",
    "x": 5050,
    "y": 4717,
    "pismo": "text",
@@ -1111,7 +1111,7 @@
   {
    "id": "manipulace-a-t3-2",
    "typ": "text",
-   "text": "nechává prostor k rozhodnutí.",
+   "text": "druhý se rozhodne sám.",
    "x": 5050,
    "y": 4772,
    "pismo": "text",
@@ -1121,39 +1121,9 @@
   {
    "id": "manipulace-a-t3-3",
    "typ": "text",
-   "text": "Manipulace ten prostor bere.",
+   "text": "Manipulace mu volbu bere.",
    "x": 5050,
    "y": 4827,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "manipulace-a-t4",
-   "typ": "text",
-   "text": "Obrana: manipulaci poznat, pak",
-   "x": 5050,
-   "y": 4891,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "manipulace-a-t4-2",
-   "typ": "text",
-   "text": "se doptat, nevšímat si jí, nebo",
-   "x": 5050,
-   "y": 4946,
-   "pismo": "text",
-   "vel": 44,
-   "barva": "#1a1a1a"
-  },
-  {
-   "id": "manipulace-a-t4-3",
-   "typ": "text",
-   "text": "reagovat asertivně.",
-   "x": 5050,
-   "y": 5001,
    "pismo": "text",
    "vel": 44,
    "barva": "#1a1a1a"
@@ -1163,16 +1133,104 @@
    "typ": "obrazek",
    "soubor": "obrazky/marek-natlak.webp",
    "x": 5750,
-   "y": 4693,
+   "y": 4606,
    "sirka": 500,
    "vyska": 459
+  },
+  {
+   "id": "manipulace-a2-t1",
+   "typ": "text",
+   "text": "JAK SE BRÁNIT MANIPULACI?",
+   "x": 5350,
+   "y": 4955,
+   "pismo": "nadpis",
+   "vel": 48,
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "manipulace-a2-t2",
+   "typ": "text",
+   "text": "Nejdřív manipulaci poznat.",
+   "x": 5350,
+   "y": 5026,
+   "pismo": "text",
+   "vel": 50,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "manipulace-a2-t2-podtrh",
+   "typ": "podtrzeni",
+   "k": "manipulace-a2-t2",
+   "cast": "poznat",
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "manipulace-a2-t3",
+   "typ": "text",
+   "text": "Pak máme na výběr:",
+   "x": 5350,
+   "y": 5093,
+   "pismo": "text",
+   "vel": 44,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "manipulace-a2-t4",
+   "typ": "text",
+   "text": "– doptat se, co je podstatné",
+   "x": 5350,
+   "y": 5163,
+   "pismo": "text",
+   "vel": 50,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "manipulace-a2-t4-podtrh",
+   "typ": "podtrzeni",
+   "k": "manipulace-a2-t4",
+   "cast": "doptat se",
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "manipulace-a2-t5",
+   "typ": "text",
+   "text": "– nevšímat si jí",
+   "x": 5350,
+   "y": 5235,
+   "pismo": "text",
+   "vel": 50,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "manipulace-a2-t5-podtrh",
+   "typ": "podtrzeni",
+   "k": "manipulace-a2-t5",
+   "cast": "nevšímat si",
+   "barva": "#4f2b83"
+  },
+  {
+   "id": "manipulace-a2-t6",
+   "typ": "text",
+   "text": "– odpovědět asertivně",
+   "x": 5350,
+   "y": 5308,
+   "pismo": "text",
+   "vel": 50,
+   "barva": "#1a1a1a"
+  },
+  {
+   "id": "manipulace-a2-t6-podtrh",
+   "typ": "podtrzeni",
+   "k": "manipulace-a2-t6",
+   "cast": "asertivně",
+   "barva": "#4f2b83"
   },
   {
    "id": "manipulace-b-t1",
    "typ": "text",
    "text": "AGRESE",
    "x": 5050,
-   "y": 5128,
+   "y": 5438,
    "pismo": "nadpis",
    "vel": 48,
    "barva": "#4f2b83"
@@ -1182,7 +1240,7 @@
    "typ": "text",
    "text": "„Ty jsi ale sobec!“",
    "x": 5050,
-   "y": 5214,
+   "y": 5524,
    "pismo": "psane",
    "vel": 64,
    "barva": "#4f2b83"
@@ -1192,7 +1250,7 @@
    "typ": "text",
    "text": "PASIVITA",
    "x": 5050,
-   "y": 5291,
+   "y": 5600,
    "pismo": "nadpis",
    "vel": 48,
    "barva": "#4f2b83"
@@ -1202,7 +1260,7 @@
    "typ": "text",
    "text": "„No… tak dobře, jak",
    "x": 5050,
-   "y": 5376,
+   "y": 5686,
    "pismo": "psane",
    "vel": 64,
    "barva": "#4f2b83"
@@ -1212,7 +1270,7 @@
    "typ": "text",
    "text": "chceš.“",
    "x": 5050,
-   "y": 5456,
+   "y": 5766,
    "pismo": "psane",
    "vel": 64,
    "barva": "#4f2b83"
@@ -1222,7 +1280,7 @@
    "typ": "text",
    "text": "ASERTIVITA",
    "x": 5050,
-   "y": 5533,
+   "y": 5843,
    "pismo": "nadpis",
    "vel": 48,
    "barva": "#4f2b83"
@@ -1232,7 +1290,7 @@
    "typ": "text",
    "text": "„Ráda pojedu, ale pojďme",
    "x": 5050,
-   "y": 5619,
+   "y": 5928,
    "pismo": "psane",
    "vel": 64,
    "barva": "#4f2b83"
@@ -1242,7 +1300,7 @@
    "typ": "text",
    "text": "porovnat možnosti.“",
    "x": 5050,
-   "y": 5699,
+   "y": 6008,
    "pismo": "psane",
    "vel": 64,
    "barva": "#4f2b83"
@@ -1259,14 +1317,14 @@
    "typ": "obrazek",
    "soubor": "obrazky/tri-odpovedi.webp",
    "x": 5750,
-   "y": 5404,
+   "y": 5714,
    "sirka": 500,
    "vyska": 355
   },
   {
    "id": "manipulace-sipka",
    "typ": "sipka",
-   "d": "M3932 3320 Q4225 3773 4625 4137",
+   "d": "M3897 3329 Q4187 3804 4586 4191",
    "tloustka": 12,
    "barva": "#1a1a1a"
   },
@@ -2058,9 +2116,9 @@
   {
    "id": "manipulace-sipka",
    "kamera": {
-    "x": 411,
-    "y": 1519,
-    "w": 7719
+    "x": 122,
+    "y": 1511,
+    "w": 8297
    },
    "prvky": [
     "manipulace-sipka"
@@ -2071,9 +2129,9 @@
    "id": "manipulace",
    "hlas": "05a-manipulace",
    "kamera": {
-    "x": 4468,
-    "y": 4128,
-    "w": 1733
+    "x": 4545,
+    "y": 4084,
+    "w": 1579
    },
    "prvky": [
     "manipulace-nadpis",
@@ -2085,10 +2143,28 @@
     "manipulace-a-t3",
     "manipulace-a-t3-2",
     "manipulace-a-t3-3",
-    "manipulace-a-t4",
-    "manipulace-a-t4-2",
-    "manipulace-a-t4-3",
     "manipulace-a-obr"
+   ]
+  },
+  {
+   "id": "manipulace-1b",
+   "hlas": "05a2-manipulace",
+   "kamera": {
+    "x": 4775,
+    "y": 4847,
+    "w": 1150
+   },
+   "prvky": [
+    "manipulace-a2-t1",
+    "manipulace-a2-t2",
+    "manipulace-a2-t2-podtrh",
+    "manipulace-a2-t3",
+    "manipulace-a2-t4",
+    "manipulace-a2-t4-podtrh",
+    "manipulace-a2-t5",
+    "manipulace-a2-t5-podtrh",
+    "manipulace-a2-t6",
+    "manipulace-a2-t6-podtrh"
    ]
   },
   {
@@ -2096,7 +2172,7 @@
    "hlas": "05b-manipulace",
    "kamera": {
     "x": 4545,
-    "y": 5020,
+    "y": 5330,
     "w": 1579
    },
    "prvky": [
@@ -2252,9 +2328,9 @@
   {
    "id": "prehled",
    "kamera": {
-    "x": -2832,
-    "y": -809,
-    "w": 12034
+    "x": -3020,
+    "y": -812,
+    "w": 12410
    },
    "prvky": [],
    "pauza": 4
