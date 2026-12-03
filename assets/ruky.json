@@ -56,5 +56,24 @@
     "y": 371
    }
   }
+ },
+ "pero2": {
+  "soubor": "ruka-pero2.png",
+  "sirka": 954,
+  "vyska": 1004,
+  "hrot": {
+   "x": 0,
+   "y": 122
+  },
+  "hodi_se": "bílé pero, předloktí ke spodnímu okraji (výchozí)",
+  "web": {
+   "soubor": "ruka-pero2-web.webp",
+   "sirka": 477,
+   "vyska": 502,
+   "hrot": {
+    "x": 0,
+    "y": 61
+   }
+  }
  }
 }

@@ -13,7 +13,9 @@ Převzato z rozboru 9 Kamilových projektů (repozitář Videoscribe, `docs/STYL
   odchází spodním okrajem obrazu – konec ruky nesmí být nikdy vidět. Ruka se nikdy nenatahuje ani nedokresluje.
 - Ruce z knihovny VideoScribe (Rosie, Matt) nepoužívat – licence platí jen pro VideoScribe.
 - Při kreslení se ruka maličko třese (chvění kolem hrotu, čára zůstává čistá); síla `chveni_ruky` ve scéně, výchozí 1.
-- Současné ruce níže jsou na šířku a končí zápěstím; slouží jen pro zkoušky, než budou nové z ChatGPT.
+- **Výchozí ruka: `assets/ruka-pero2.png`** (bílé pero, předloktí končí spodním okrajem obrázku), velikost
+  `velikost_ruky` 0.54 (šířka obrázku jako podíl šířky obrazu) = předloktí odchází spodem, i když hrot je u horního okraje.
+- Starší ruce (fix, tužka, pero) jsou na šířku a končí zápěstím; jen pro zkoušky.
 - Dvě realistické ruce (průhledné pozadí): s tužkou `assets/ruka-tuzka.png` a s černým fixem `assets/ruka-fix.png`; hroty v `assets/ruky.json`. Ve videu se používá vždy jedna (výchozí: fix, odpovídá tlusté černé lince).
 - Ruka přichází zprava dole a její oříznutý okraj musí být vždy mimo záběr.
 
